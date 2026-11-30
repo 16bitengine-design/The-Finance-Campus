@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-29T14:28:17.895838+00:00",
+  "generated_at": "2026-11-30T17:17:47.676478+00:00",
   "target": 3,
   "added_count": 3,
-  "library_count": 21,
+  "library_count": 24,
   "library_path": "production/topic-library.json",
   "blueprint_catalogue_count": 66,
-  "unused_blueprints_remaining": 45,
-  "estimated_weeks_of_catalogue_cover_at_21_per_week": 2.1,
+  "unused_blueprints_remaining": 42,
+  "estimated_weeks_of_catalogue_cover_at_21_per_week": 2.0,
   "catalogue_exhaustion_warning": null,
   "added": [
     {
-      "id": "TFC-F5DE45C63D",
-      "title": "Saving money does not mean you must stop enjoying life",
-      "category": "Saving and Emergency Funds",
+      "id": "TFC-3BCD1864EF",
+      "title": "Why avoiding money conversations can damage relationships",
+      "category": "Financial Psychology",
       "target_audience": [
         "global adults",
         "young adults",
@@ -25,80 +25,22 @@
         "East Africa"
       ],
       "related_concepts": [
-        "saving",
-        "emergency"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
-          "final_url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
-          "matched_keywords": [
-            "saving",
-            "emergency"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-11-29T14:28:17.895838+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-11-29T14:28:17.895838+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "Saving can feel like constant sacrifice, especially when income is already limited.",
-        "stakes": "An all-or-nothing approach can make a saving plan feel impossible and lead people to abandon it.",
-        "explanation": "A sustainable habit balances today's needs with future protection and should be realistic for the income available.",
-        "action": "Choose a modest savings target that leaves essential needs covered and review it when your circumstances change."
-      },
-      "topic_slug": "saving-is-not-self-denial",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-CDAC06726B",
-      "title": "Why mixing business money with personal spending creates confusion",
-      "category": "Entrepreneurship and Business Finance",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "cash",
-        "income"
+        "financial",
+        "decisions"
       ],
       "research_sources": [
         {
           "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
           "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
           "matched_keywords": [
-            "cash",
-            "income"
+            "financial",
+            "decisions"
           ],
           "keyword_match_threshold": 2,
           "publisher": "Consumer Financial Protection Bureau",
           "domain": "consumerfinance.gov",
           "http_status": 200,
-          "checked_at": "2026-11-29T14:28:17.895838+00:00",
+          "checked_at": "2026-11-30T17:17:47.676478+00:00",
           "page_title": "",
           "verification": "reachable_and_keyword_checked",
           "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
@@ -108,16 +50,16 @@
         "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
       ],
       "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-11-29T14:28:17.895838+00:00",
+      "research_checked_at": "2026-11-30T17:17:47.676478+00:00",
       "production_status": "not_started",
       "publication_status": "not_published",
       "editorial_brief": {
-        "problem": "Small business owners may use the same cash for stock, household needs, transport and personal purchases.",
-        "stakes": "It becomes difficult to know whether the business is earning, losing money or simply running out of working cash.",
-        "explanation": "Separating business and personal records creates a clearer picture of cash flow, even when the business is very small.",
-        "action": "Start a simple daily record of business money received, business costs and money taken for personal use."
+        "problem": "Partners or family members may avoid discussing spending, debt and responsibilities because the conversation feels uncomfortable.",
+        "stakes": "Unspoken expectations can lead to mistrust, surprise obligations and repeated conflict.",
+        "explanation": "Respectful money conversations help people understand shared responsibilities and agree on boundaries before problems grow.",
+        "action": "Set aside a calm time to discuss one shared financial priority without blame or accusation."
       },
-      "topic_slug": "separate-business-and-personal-money",
+      "topic_slug": "talk-about-money-early",
       "content_focus": "money_mindset_and_behaviour",
       "research_role": "verify_educational_principles_not_report_financial_news",
       "discovery_metadata": {
@@ -126,9 +68,9 @@
       }
     },
     {
-      "id": "TFC-76B3672565",
-      "title": "Your business income is not automatically your personal income",
-      "category": "Entrepreneurship and Business Finance",
+      "id": "TFC-6EC5D04180",
+      "title": "Children learn money habits from what adults do",
+      "category": "Financial Psychology",
       "target_audience": [
         "global adults",
         "young adults",
@@ -141,22 +83,22 @@
         "East Africa"
       ],
       "related_concepts": [
-        "business",
-        "cash"
+        "financial",
+        "education"
       ],
       "research_sources": [
         {
           "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
           "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
           "matched_keywords": [
-            "business",
-            "cash"
+            "financial",
+            "education"
           ],
           "keyword_match_threshold": 2,
           "publisher": "Consumer Financial Protection Bureau",
           "domain": "consumerfinance.gov",
           "http_status": 200,
-          "checked_at": "2026-11-29T14:28:17.895838+00:00",
+          "checked_at": "2026-11-30T17:17:47.676478+00:00",
           "page_title": "",
           "verification": "reachable_and_keyword_checked",
           "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
@@ -166,16 +108,74 @@
         "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
       ],
       "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-11-29T14:28:17.895838+00:00",
+      "research_checked_at": "2026-11-30T17:17:47.676478+00:00",
       "production_status": "not_started",
       "publication_status": "not_published",
       "editorial_brief": {
-        "problem": "When money enters a business, the owner may treat the full amount as available for personal spending.",
-        "stakes": "Using sales money before covering stock, operating costs and obligations can leave the business unable to continue.",
-        "explanation": "Sales revenue must cover business costs before the owner can understand what is available to take out.",
-        "action": "Record sales and business expenses separately, then decide on a consistent and affordable owner withdrawal."
+        "problem": "Adults may teach children to save while regularly modelling impulsive spending or money secrecy.",
+        "stakes": "Mixed messages can make it harder for young people to connect money lessons with everyday behaviour.",
+        "explanation": "Age-appropriate conversations and consistent examples can help children understand choices, patience and priorities.",
+        "action": "Explain one everyday spending decision to a child and show how you compare a want with a need."
       },
-      "topic_slug": "small-business-owner-is-not-cash-register",
+      "topic_slug": "teach-by-example",
+      "content_focus": "money_mindset_and_behaviour",
+      "research_role": "verify_educational_principles_not_report_financial_news",
+      "discovery_metadata": {
+        "method": "evergreen_money_mindset_blueprint",
+        "candidate_only": true
+      }
+    },
+    {
+      "id": "TFC-D815ACA3CD",
+      "title": "A financial setback does not erase the progress you made",
+      "category": "Financial Psychology",
+      "target_audience": [
+        "global adults",
+        "young adults",
+        "households",
+        "entrepreneurs"
+      ],
+      "geographic_relevance": [
+        "global",
+        "Uganda",
+        "East Africa"
+      ],
+      "related_concepts": [
+        "goals",
+        "financial"
+      ],
+      "research_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+          "matched_keywords": [
+            "goals",
+            "financial"
+          ],
+          "keyword_match_threshold": 2,
+          "publisher": "Consumer Financial Protection Bureau",
+          "domain": "consumerfinance.gov",
+          "http_status": 200,
+          "checked_at": "2026-11-30T17:17:47.676478+00:00",
+          "page_title": "",
+          "verification": "reachable_and_keyword_checked",
+          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+        }
+      ],
+      "sources": [
+        "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+      ],
+      "research_status": "source_checked_needs_claim_review",
+      "research_checked_at": "2026-11-30T17:17:47.676478+00:00",
+      "production_status": "not_started",
+      "publication_status": "not_published",
+      "editorial_brief": {
+        "problem": "An emergency or missed goal can make someone feel that all previous effort was wasted.",
+        "stakes": "That feeling can lead to giving up on useful habits or making rushed decisions to catch up.",
+        "explanation": "Plans need to adapt when circumstances change. Progress can include responding wisely to a setback, not only reaching a target on time.",
+        "action": "Review what changed, reset one realistic next step and restart without trying to recover everything at once."
+      },
+      "topic_slug": "financial-setback-not-failure",
       "content_focus": "money_mindset_and_behaviour",
       "research_role": "verify_educational_principles_not_report_financial_news",
       "discovery_metadata": {
