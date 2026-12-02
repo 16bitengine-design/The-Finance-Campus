@@ -1390,5 +1390,179 @@
       "method": "evergreen_money_mindset_blueprint",
       "candidate_only": true
     }
+  },
+  {
+    "id": "TFC-5F74BFAE3B",
+    "title": "Make one money decision your future self will thank you for",
+    "category": "Wealth Creation",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "goals",
+      "saving"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "matched_keywords": [
+          "goals",
+          "saving"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-02T00:09:20.249989+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-02T00:09:20.249989+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "Future needs can feel distant compared with the pressure or pleasure of today.",
+      "stakes": "Repeatedly ignoring tomorrow can reduce the choices available when circumstances change.",
+      "explanation": "Thinking about your future self makes long-term goals more concrete and can help balance immediate wants with future needs.",
+      "action": "Write a short note describing one thing you want your future finances to make possible, then choose one small step toward it."
+    },
+    "topic_slug": "future-self-is-real",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-3ED0AFB7AB",
+    "title": "A small money habit you repeat beats a perfect plan you never start",
+    "category": "Saving and Emergency Funds",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "saving",
+      "emergency"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+        "final_url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+        "matched_keywords": [
+          "saving",
+          "emergency"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-02T00:09:20.249989+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-02T00:09:20.249989+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "People sometimes wait for the ideal budget, income or moment before changing a money habit.",
+      "stakes": "Waiting for perfect conditions can keep useful actions from becoming part of everyday life.",
+      "explanation": "A realistic, repeatable action can build momentum and can be adjusted as circumstances change.",
+      "action": "Pick one action small enough to repeat this week and schedule the next time you will do it."
+    },
+    "topic_slug": "small-steps-beat-perfect-plans",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-A1F27907EE",
+    "title": "Your financial goals should reflect your values, not public pressure",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "goals",
+      "financial"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "matched_keywords": [
+          "goals",
+          "financial"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-02T00:09:20.249989+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-02T00:09:20.249989+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "People may pursue expensive milestones because they are treated as proof of success by their community.",
+      "stakes": "Goals chosen for approval can consume resources without improving the life the person actually wants.",
+      "explanation": "A meaningful financial goal is connected to your needs, responsibilities and values, not simply what other people celebrate.",
+      "action": "Choose one goal that matters privately to you and write why it matters beyond other people's approval."
+    },
+    "topic_slug": "do-not-let-status-set-your-goals",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
   }
 ]
