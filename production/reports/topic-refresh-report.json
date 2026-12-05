@@ -1,153 +1,17 @@
 {
-  "generated_at": "2026-12-04T06:14:36.053917+00:00",
+  "generated_at": "2026-12-05T14:37:23.114480+00:00",
   "target": 3,
   "added_count": 3,
-  "library_count": 33,
+  "library_count": 36,
   "library_path": "production/topic-library.json",
   "blueprint_catalogue_count": 66,
-  "unused_blueprints_remaining": 33,
-  "estimated_weeks_of_catalogue_cover_at_21_per_week": 1.6,
+  "unused_blueprints_remaining": 30,
+  "estimated_weeks_of_catalogue_cover_at_21_per_week": 1.4,
   "catalogue_exhaustion_warning": null,
   "added": [
     {
-      "id": "TFC-4B09FD2129",
-      "title": "Why you should pay yourself first",
-      "category": "Saving and Emergency Funds",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "saving",
-        "emergency"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
-          "final_url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
-          "matched_keywords": [
-            "saving",
-            "emergency"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-04T06:14:36.053917+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-04T06:14:36.053917+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "When income arrives, urgent requests and everyday spending can claim it before a person has decided what to keep for future needs.",
-        "stakes": "If saving is always left until the end, there may be nothing left consistently, even when the intention to save is genuine.",
-        "explanation": "Paying yourself first means treating a realistic saving contribution as an intentional priority when income arrives, while still protecting essential needs. It is a habit, not a promise that every person can save the same amount.",
-        "action": "When your next income arrives, decide whether a small, affordable amount can be set aside before optional spending."
-      },
-      "topic_slug": "pay-yourself-first",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "inspiration": {
-        "kind": "paraphrase",
-        "author": "George S. Clason",
-        "work": "The Richest Man in Babylon",
-        "source_url": "https://www.penguinrandomhouse.com/books/294317/the-richest-man-in-babylon-by-george-s-clason/",
-        "text": "treating saving as a priority when income arrives can help prevent every other expense from claiming the money first",
-        "verification": "author_and_original_work_verified",
-        "original_wording_reused": false,
-        "use": "paraphrased_idea_no_direct_quote"
-      },
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-9D78D3EAB0",
-      "title": "Every purchase costs more than money",
-      "category": "Financial Psychology",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "spending",
-        "goals"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
-          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
-          "matched_keywords": [
-            "spending",
-            "goals"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-04T06:14:36.053917+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-04T06:14:36.053917+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "People often judge a purchase only by its price and may overlook the time and effort required to earn that money.",
-        "stakes": "Without considering the trade-off, it can be easy to exchange hours of work for things that matter less than the goals being postponed.",
-        "explanation": "A purchase can be viewed in terms of the work time and personal energy used to earn its price. This perspective can help people compare spending with their own priorities; it does not mean every purchase is wrong.",
-        "action": "Before one non-essential purchase, consider how much work time it represents and whether you would still choose it over another priority."
-      },
-      "topic_slug": "every-purchase-costs-time",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "inspiration": {
-        "kind": "paraphrase",
-        "author": "Vicki Robin and Joe Dominguez",
-        "work": "Your Money or Your Life",
-        "source_url": "https://www.penguinrandomhouse.com/books/303637/your-money-or-your-life-by-vicki-robin-and-joe-dominguez-foreword-by-mr-money-mustache/9780143115762/",
-        "text": "considering the life energy represented by a purchase can help people compare spending with what matters most to them",
-        "verification": "author_and_original_work_verified",
-        "original_wording_reused": false,
-        "use": "paraphrased_idea_no_direct_quote"
-      },
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-A004CDEA97",
-      "title": "When you have already spent money, walking away can still be wise",
+      "id": "TFC-C686E89049",
+      "title": "A good money decision can still have a bad outcome",
       "category": "Financial Psychology",
       "target_audience": [
         "global adults",
@@ -174,7 +38,7 @@
           "publisher": "Consumer Financial Protection Bureau",
           "domain": "consumerfinance.gov",
           "http_status": 200,
-          "checked_at": "2026-12-04T06:14:36.053917+00:00",
+          "checked_at": "2026-12-05T14:37:23.114480+00:00",
           "page_title": "",
           "verification": "reachable_and_keyword_checked",
           "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
@@ -184,28 +48,152 @@
         "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
       ],
       "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-04T06:14:36.053917+00:00",
+      "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
       "production_status": "not_started",
       "publication_status": "not_published",
       "editorial_brief": {
-        "problem": "People sometimes continue paying for a plan, purchase or business idea mainly because they have already spent money, time or effort on it.",
-        "stakes": "Continuing only to avoid admitting a past loss can turn one disappointing decision into a much larger burden.",
-        "explanation": "Past spending cannot be recovered simply by spending more. A fresh decision should compare the realistic future costs and benefits of continuing with the alternatives available now.",
-        "action": "Pause and ask: if I had not already spent anything, would I choose to spend this next amount today?"
+        "problem": "When a decision turns out badly, people may assume the decision itself was foolish; when it turns out well, they may assume the process was excellent.",
+        "stakes": "Judging decisions only by their outcomes can teach the wrong lesson and encourage repeated risks or unnecessary fear.",
+        "explanation": "Uncertainty means a thoughtful decision can still end badly, while a careless decision can sometimes succeed by chance. Reviewing the information, risks and reasoning available at the time gives a fairer lesson.",
+        "action": "After an important money decision, write down what you knew, what risks you considered and what you would improve next time—separately from the result."
       },
-      "topic_slug": "know-when-to-walk-away",
+      "topic_slug": "judge-the-decision-not-only-the-result",
       "content_focus": "money_mindset_and_behaviour",
       "research_role": "verify_educational_principles_not_report_financial_news",
       "inspiration": {
         "kind": "paraphrase",
-        "author": "Daniel Kahneman",
-        "work": "Thinking, Fast and Slow",
-        "source_url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow/",
-        "text": "our attachment to a previous choice can distort how we judge the next decision, so it helps to assess the future on its own merits",
+        "author": "Annie Duke",
+        "work": "Thinking in Bets",
+        "source_url": "https://www.penguinrandomhouse.com/books/552885/thinking-in-bets-by-annie-duke/",
+        "text": "decision quality should be judged by the reasoning available at the time, not simply by whether the outcome was favourable",
         "verification": "author_and_original_work_verified",
         "original_wording_reused": false,
         "use": "paraphrased_idea_no_direct_quote"
       },
+      "discovery_metadata": {
+        "method": "evergreen_money_mindset_blueprint",
+        "candidate_only": true
+      }
+    },
+    {
+      "id": "TFC-D2B80D5ECC",
+      "title": "Do not mistake a lucky result for a reliable money strategy",
+      "category": "Financial Psychology",
+      "target_audience": [
+        "global adults",
+        "young adults",
+        "households",
+        "entrepreneurs"
+      ],
+      "geographic_relevance": [
+        "global",
+        "Uganda",
+        "East Africa"
+      ],
+      "related_concepts": [
+        "financial"
+      ],
+      "research_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+          "matched_keywords": [
+            "financial"
+          ],
+          "keyword_match_threshold": 1,
+          "publisher": "Consumer Financial Protection Bureau",
+          "domain": "consumerfinance.gov",
+          "http_status": 200,
+          "checked_at": "2026-12-05T14:37:23.114480+00:00",
+          "page_title": "",
+          "verification": "reachable_and_keyword_checked",
+          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+        }
+      ],
+      "sources": [
+        "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+      ],
+      "research_status": "source_checked_needs_claim_review",
+      "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
+      "production_status": "not_started",
+      "publication_status": "not_published",
+      "editorial_brief": {
+        "problem": "A person may see someone make money once and assume that the same approach will keep working for everyone.",
+        "stakes": "Confusing luck with skill can create overconfidence, imitation and exposure to risks that are not properly understood.",
+        "explanation": "Outcomes are influenced by both decisions and events outside anyone's control. One success does not prove that a method is reliable or that its risks are acceptable.",
+        "action": "Before copying a money-making story, ask what could have gone wrong, what role chance played and whether there is evidence the approach works consistently."
+      },
+      "topic_slug": "luck-is-not-a-repeatable-money-plan",
+      "content_focus": "money_mindset_and_behaviour",
+      "research_role": "verify_educational_principles_not_report_financial_news",
+      "inspiration": {
+        "kind": "paraphrase",
+        "author": "Nassim Nicholas Taleb",
+        "work": "Fooled by Randomness",
+        "source_url": "https://www.penguinrandomhouse.com/books/176225/fooled-by-randomness-by-nassim-nicholas-taleb/",
+        "text": "chance can make an uncertain outcome look like proof of skill, so a single success should not be treated as a dependable formula",
+        "verification": "author_and_original_work_verified",
+        "original_wording_reused": false,
+        "use": "paraphrased_idea_no_direct_quote"
+      },
+      "discovery_metadata": {
+        "method": "evergreen_money_mindset_blueprint",
+        "candidate_only": true
+      }
+    },
+    {
+      "id": "TFC-1B10B66E38",
+      "title": "Your money needs a regular check-in, not an annual resolution",
+      "category": "Budgeting and Money Management",
+      "target_audience": [
+        "global adults",
+        "young adults",
+        "households",
+        "entrepreneurs"
+      ],
+      "geographic_relevance": [
+        "global",
+        "Uganda",
+        "East Africa"
+      ],
+      "related_concepts": [
+        "control",
+        "goals"
+      ],
+      "research_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+          "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+          "matched_keywords": [
+            "control",
+            "goals"
+          ],
+          "keyword_match_threshold": 2,
+          "publisher": "Consumer Financial Protection Bureau",
+          "domain": "consumerfinance.gov",
+          "http_status": 200,
+          "checked_at": "2026-12-05T14:37:23.114480+00:00",
+          "page_title": "",
+          "verification": "reachable_and_keyword_checked",
+          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+        }
+      ],
+      "sources": [
+        "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
+      ],
+      "research_status": "source_checked_needs_claim_review",
+      "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
+      "production_status": "not_started",
+      "publication_status": "not_published",
+      "editorial_brief": {
+        "problem": "People may make a money plan once, then avoid reviewing it until a problem forces their attention back to it.",
+        "stakes": "Without regular check-ins, changing bills, priorities and habits can quietly push a plan away from real life.",
+        "explanation": "Financial control is maintained through small, repeated decisions. A short review helps people notice changes early and adjust without treating every change as failure.",
+        "action": "Choose one day each week or month to review what came in, what went out and whether your priorities still make sense."
+      },
+      "topic_slug": "money-needs-a-regular-check-in",
+      "content_focus": "money_mindset_and_behaviour",
+      "research_role": "verify_educational_principles_not_report_financial_news",
       "discovery_metadata": {
         "method": "evergreen_money_mindset_blueprint",
         "candidate_only": true

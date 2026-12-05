@@ -1940,5 +1940,195 @@
       "method": "evergreen_money_mindset_blueprint",
       "candidate_only": true
     }
+  },
+  {
+    "id": "TFC-C686E89049",
+    "title": "A good money decision can still have a bad outcome",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "financial"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "matched_keywords": [
+          "financial"
+        ],
+        "keyword_match_threshold": 1,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-05T14:37:23.114480+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "When a decision turns out badly, people may assume the decision itself was foolish; when it turns out well, they may assume the process was excellent.",
+      "stakes": "Judging decisions only by their outcomes can teach the wrong lesson and encourage repeated risks or unnecessary fear.",
+      "explanation": "Uncertainty means a thoughtful decision can still end badly, while a careless decision can sometimes succeed by chance. Reviewing the information, risks and reasoning available at the time gives a fairer lesson.",
+      "action": "After an important money decision, write down what you knew, what risks you considered and what you would improve next time—separately from the result."
+    },
+    "topic_slug": "judge-the-decision-not-only-the-result",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "inspiration": {
+      "kind": "paraphrase",
+      "author": "Annie Duke",
+      "work": "Thinking in Bets",
+      "source_url": "https://www.penguinrandomhouse.com/books/552885/thinking-in-bets-by-annie-duke/",
+      "text": "decision quality should be judged by the reasoning available at the time, not simply by whether the outcome was favourable",
+      "verification": "author_and_original_work_verified",
+      "original_wording_reused": false,
+      "use": "paraphrased_idea_no_direct_quote"
+    },
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-D2B80D5ECC",
+    "title": "Do not mistake a lucky result for a reliable money strategy",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "financial"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+        "matched_keywords": [
+          "financial"
+        ],
+        "keyword_match_threshold": 1,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-05T14:37:23.114480+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "A person may see someone make money once and assume that the same approach will keep working for everyone.",
+      "stakes": "Confusing luck with skill can create overconfidence, imitation and exposure to risks that are not properly understood.",
+      "explanation": "Outcomes are influenced by both decisions and events outside anyone's control. One success does not prove that a method is reliable or that its risks are acceptable.",
+      "action": "Before copying a money-making story, ask what could have gone wrong, what role chance played and whether there is evidence the approach works consistently."
+    },
+    "topic_slug": "luck-is-not-a-repeatable-money-plan",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "inspiration": {
+      "kind": "paraphrase",
+      "author": "Nassim Nicholas Taleb",
+      "work": "Fooled by Randomness",
+      "source_url": "https://www.penguinrandomhouse.com/books/176225/fooled-by-randomness-by-nassim-nicholas-taleb/",
+      "text": "chance can make an uncertain outcome look like proof of skill, so a single success should not be treated as a dependable formula",
+      "verification": "author_and_original_work_verified",
+      "original_wording_reused": false,
+      "use": "paraphrased_idea_no_direct_quote"
+    },
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-1B10B66E38",
+    "title": "Your money needs a regular check-in, not an annual resolution",
+    "category": "Budgeting and Money Management",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "control",
+      "goals"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+        "matched_keywords": [
+          "control",
+          "goals"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-05T14:37:23.114480+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-05T14:37:23.114480+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "People may make a money plan once, then avoid reviewing it until a problem forces their attention back to it.",
+      "stakes": "Without regular check-ins, changing bills, priorities and habits can quietly push a plan away from real life.",
+      "explanation": "Financial control is maintained through small, repeated decisions. A short review helps people notice changes early and adjust without treating every change as failure.",
+      "action": "Choose one day each week or month to review what came in, what went out and whether your priorities still make sense."
+    },
+    "topic_slug": "money-needs-a-regular-check-in",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
   }
 ]
