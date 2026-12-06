@@ -2130,5 +2130,179 @@
       "method": "evergreen_money_mindset_blueprint",
       "candidate_only": true
     }
+  },
+  {
+    "id": "TFC-B9B2D4E349",
+    "title": "Decide what enough means before comparison moves the goalposts",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "freedom",
+      "goals"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+        "matched_keywords": [
+          "freedom",
+          "goals"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-06T14:37:24.814102+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "Without a personal definition of enough, each new example of someone else's lifestyle can make a person's own progress feel inadequate.",
+      "stakes": "The target keeps moving, so people may spend more, take on pressure or postpone satisfaction without getting closer to what actually matters.",
+      "explanation": "Financial well-being is connected to security and freedom of choice, not a universal income or lifestyle target. Personal values help define what progress should mean.",
+      "action": "Write down three things that would make your financial life feel more secure or meaningful, without comparing them with another person's possessions."
+    },
+    "topic_slug": "define-enough-before-comparison",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-F290E37331",
+    "title": "Annual expenses are not surprises if you plan for them",
+    "category": "Budgeting and Money Management",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "expenses",
+      "saving"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "final_url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "matched_keywords": [
+          "expenses",
+          "saving"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Federal Deposit Insurance Corporation",
+        "domain": "fdic.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-06T14:37:24.814102+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.fdic.gov/consumer-resource-center/money-smart-adults"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "School costs, renewals, seasonal travel, celebrations and repairs can feel like emergencies when they arrive, even if they happen regularly.",
+      "stakes": "Treating predictable costs as surprises can disrupt everyday spending plans and lead to rushed borrowing.",
+      "explanation": "Some expenses are irregular but predictable. Recognising their timing and preparing gradually can make them easier to handle than pretending they will not arrive.",
+      "action": "List three costs that usually appear once or a few times a year, note when they are due and plan how to prepare for them."
+    },
+    "topic_slug": "annual-expenses-are-not-surprises",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-E383E22EF2",
+    "title": "Keeping money records creates clarity, not a reason for guilt",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "expenses",
+      "spending"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "final_url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "matched_keywords": [
+          "expenses",
+          "spending"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Federal Deposit Insurance Corporation",
+        "domain": "fdic.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-06T14:37:24.814102+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.fdic.gov/consumer-resource-center/money-smart-adults"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "People may avoid receipts, statements or simple records because they fear what the numbers will reveal.",
+      "stakes": "Without a clear record, it is harder to recognise patterns, remember commitments or make informed adjustments.",
+      "explanation": "A record is a source of information, not a verdict on someone's character. Looking at actual activity can replace guesswork with choices.",
+      "action": "For the next seven days, keep a simple record of money received and spent; review it with curiosity rather than criticism."
+    },
+    "topic_slug": "records-create-clarity-not-guilt",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
   }
 ]
