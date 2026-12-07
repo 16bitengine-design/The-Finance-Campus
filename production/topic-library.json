@@ -2304,5 +2304,179 @@
       "method": "evergreen_money_mindset_blueprint",
       "candidate_only": true
     }
+  },
+  {
+    "id": "TFC-C9EBBCA1A9",
+    "title": "Agree on money expectations before making shared commitments",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "decisions",
+      "goals"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+        "matched_keywords": [
+          "decisions",
+          "goals"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-07T17:25:23.404462+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "Friends, partners or relatives may agree to rent, travel, purchases or support arrangements without first discussing who will pay what.",
+      "stakes": "Unspoken assumptions can turn a shared plan into conflict, missed payments or resentment.",
+      "explanation": "Clear expectations make shared financial decisions easier to understand. A respectful conversation before committing gives everyone a chance to raise limits and alternatives.",
+      "action": "Before agreeing to a shared expense, discuss the total cost, each person's contribution, the due date and what happens if circumstances change."
+    },
+    "topic_slug": "agree-on-money-before-shared-commitments",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-6C9EA7A979",
+    "title": "A simple money routine works when motivation disappears",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "habits",
+      "planning"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+        "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+        "matched_keywords": [
+          "habits",
+          "planning"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Consumer Financial Protection Bureau",
+        "domain": "consumerfinance.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-07T17:25:23.404462+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "People may wait to feel motivated before reviewing bills, saving or checking their progress.",
+      "stakes": "When motivation fades or life gets busy, important actions can be postponed repeatedly.",
+      "explanation": "A routine reduces the need to make the same decision from scratch. Small cues and repeatable steps can support habits through ordinary changes in mood.",
+      "action": "Attach one money task to an existing routine, such as reviewing expenses after a weekly planning session."
+    },
+    "topic_slug": "routine-beats-waiting-for-motivation",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
+  },
+  {
+    "id": "TFC-3E70B3E5AA",
+    "title": "Let your values guide spending more than the mood of the moment",
+    "category": "Financial Psychology",
+    "target_audience": [
+      "global adults",
+      "young adults",
+      "households",
+      "entrepreneurs"
+    ],
+    "geographic_relevance": [
+      "global",
+      "Uganda",
+      "East Africa"
+    ],
+    "related_concepts": [
+      "values",
+      "spending"
+    ],
+    "research_sources": [
+      {
+        "url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "final_url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "matched_keywords": [
+          "values",
+          "spending"
+        ],
+        "keyword_match_threshold": 2,
+        "publisher": "Federal Deposit Insurance Corporation",
+        "domain": "fdic.gov",
+        "http_status": 200,
+        "checked_at": "2026-12-07T17:25:23.404462+00:00",
+        "page_title": "",
+        "verification": "reachable_and_keyword_checked",
+        "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+      }
+    ],
+    "sources": [
+      "https://www.fdic.gov/consumer-resource-center/money-smart-adults"
+    ],
+    "research_status": "source_checked_needs_claim_review",
+    "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
+    "production_status": "not_started",
+    "publication_status": "not_published",
+    "editorial_brief": {
+      "problem": "A temporary mood can make a purchase feel more important than the priorities a person chose when thinking calmly.",
+      "stakes": "Repeated mood-led decisions can create regret and leave less room for goals that matter over time.",
+      "explanation": "Money choices are influenced by values, emotions and outside pressures. Pausing to reconnect a decision with personal priorities can make spending more intentional.",
+      "action": "Before a non-essential purchase, ask which personal value or goal it supports and whether that still feels important tomorrow."
+    },
+    "topic_slug": "spending-should-reflect-values-not-mood",
+    "content_focus": "money_mindset_and_behaviour",
+    "research_role": "verify_educational_principles_not_report_financial_news",
+    "discovery_metadata": {
+      "method": "evergreen_money_mindset_blueprint",
+      "candidate_only": true
+    }
   }
 ]

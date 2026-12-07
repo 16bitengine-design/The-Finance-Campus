@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-06T14:37:24.814102+00:00",
+  "generated_at": "2026-12-07T17:25:23.404462+00:00",
   "target": 3,
   "added_count": 3,
-  "library_count": 39,
+  "library_count": 42,
   "library_path": "production/topic-library.json",
   "blueprint_catalogue_count": 66,
-  "unused_blueprints_remaining": 27,
-  "estimated_weeks_of_catalogue_cover_at_21_per_week": 1.3,
+  "unused_blueprints_remaining": 24,
+  "estimated_weeks_of_catalogue_cover_at_21_per_week": 1.1,
   "catalogue_exhaustion_warning": null,
   "added": [
     {
-      "id": "TFC-B9B2D4E349",
-      "title": "Decide what enough means before comparison moves the goalposts",
+      "id": "TFC-C9EBBCA1A9",
+      "title": "Agree on money expectations before making shared commitments",
       "category": "Financial Psychology",
       "target_audience": [
         "global adults",
@@ -25,41 +25,41 @@
         "East Africa"
       ],
       "related_concepts": [
-        "freedom",
+        "decisions",
         "goals"
       ],
       "research_sources": [
         {
-          "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-          "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
           "matched_keywords": [
-            "freedom",
+            "decisions",
             "goals"
           ],
           "keyword_match_threshold": 2,
           "publisher": "Consumer Financial Protection Bureau",
           "domain": "consumerfinance.gov",
           "http_status": 200,
-          "checked_at": "2026-12-06T14:37:24.814102+00:00",
+          "checked_at": "2026-12-07T17:25:23.404462+00:00",
           "page_title": "",
           "verification": "reachable_and_keyword_checked",
           "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
         }
       ],
       "sources": [
-        "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
+        "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/"
       ],
       "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
+      "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
       "production_status": "not_started",
       "publication_status": "not_published",
       "editorial_brief": {
-        "problem": "Without a personal definition of enough, each new example of someone else's lifestyle can make a person's own progress feel inadequate.",
-        "stakes": "The target keeps moving, so people may spend more, take on pressure or postpone satisfaction without getting closer to what actually matters.",
-        "explanation": "Financial well-being is connected to security and freedom of choice, not a universal income or lifestyle target. Personal values help define what progress should mean.",
-        "action": "Write down three things that would make your financial life feel more secure or meaningful, without comparing them with another person's possessions."
+        "problem": "Friends, partners or relatives may agree to rent, travel, purchases or support arrangements without first discussing who will pay what.",
+        "stakes": "Unspoken assumptions can turn a shared plan into conflict, missed payments or resentment.",
+        "explanation": "Clear expectations make shared financial decisions easier to understand. A respectful conversation before committing gives everyone a chance to raise limits and alternatives.",
+        "action": "Before agreeing to a shared expense, discuss the total cost, each person's contribution, the due date and what happens if circumstances change."
       },
-      "topic_slug": "define-enough-before-comparison",
+      "topic_slug": "agree-on-money-before-shared-commitments",
       "content_focus": "money_mindset_and_behaviour",
       "research_role": "verify_educational_principles_not_report_financial_news",
       "discovery_metadata": {
@@ -68,66 +68,8 @@
       }
     },
     {
-      "id": "TFC-F290E37331",
-      "title": "Annual expenses are not surprises if you plan for them",
-      "category": "Budgeting and Money Management",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "expenses",
-        "saving"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
-          "final_url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
-          "matched_keywords": [
-            "expenses",
-            "saving"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Federal Deposit Insurance Corporation",
-          "domain": "fdic.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-06T14:37:24.814102+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.fdic.gov/consumer-resource-center/money-smart-adults"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "School costs, renewals, seasonal travel, celebrations and repairs can feel like emergencies when they arrive, even if they happen regularly.",
-        "stakes": "Treating predictable costs as surprises can disrupt everyday spending plans and lead to rushed borrowing.",
-        "explanation": "Some expenses are irregular but predictable. Recognising their timing and preparing gradually can make them easier to handle than pretending they will not arrive.",
-        "action": "List three costs that usually appear once or a few times a year, note when they are due and plan how to prepare for them."
-      },
-      "topic_slug": "annual-expenses-are-not-surprises",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-E383E22EF2",
-      "title": "Keeping money records creates clarity, not a reason for guilt",
+      "id": "TFC-6C9EA7A979",
+      "title": "A simple money routine works when motivation disappears",
       "category": "Financial Psychology",
       "target_audience": [
         "global adults",
@@ -141,7 +83,65 @@
         "East Africa"
       ],
       "related_concepts": [
-        "expenses",
+        "habits",
+        "planning"
+      ],
+      "research_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+          "matched_keywords": [
+            "habits",
+            "planning"
+          ],
+          "keyword_match_threshold": 2,
+          "publisher": "Consumer Financial Protection Bureau",
+          "domain": "consumerfinance.gov",
+          "http_status": 200,
+          "checked_at": "2026-12-07T17:25:23.404462+00:00",
+          "page_title": "",
+          "verification": "reachable_and_keyword_checked",
+          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
+        }
+      ],
+      "sources": [
+        "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/"
+      ],
+      "research_status": "source_checked_needs_claim_review",
+      "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
+      "production_status": "not_started",
+      "publication_status": "not_published",
+      "editorial_brief": {
+        "problem": "People may wait to feel motivated before reviewing bills, saving or checking their progress.",
+        "stakes": "When motivation fades or life gets busy, important actions can be postponed repeatedly.",
+        "explanation": "A routine reduces the need to make the same decision from scratch. Small cues and repeatable steps can support habits through ordinary changes in mood.",
+        "action": "Attach one money task to an existing routine, such as reviewing expenses after a weekly planning session."
+      },
+      "topic_slug": "routine-beats-waiting-for-motivation",
+      "content_focus": "money_mindset_and_behaviour",
+      "research_role": "verify_educational_principles_not_report_financial_news",
+      "discovery_metadata": {
+        "method": "evergreen_money_mindset_blueprint",
+        "candidate_only": true
+      }
+    },
+    {
+      "id": "TFC-3E70B3E5AA",
+      "title": "Let your values guide spending more than the mood of the moment",
+      "category": "Financial Psychology",
+      "target_audience": [
+        "global adults",
+        "young adults",
+        "households",
+        "entrepreneurs"
+      ],
+      "geographic_relevance": [
+        "global",
+        "Uganda",
+        "East Africa"
+      ],
+      "related_concepts": [
+        "values",
         "spending"
       ],
       "research_sources": [
@@ -149,14 +149,14 @@
           "url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
           "final_url": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
           "matched_keywords": [
-            "expenses",
+            "values",
             "spending"
           ],
           "keyword_match_threshold": 2,
           "publisher": "Federal Deposit Insurance Corporation",
           "domain": "fdic.gov",
           "http_status": 200,
-          "checked_at": "2026-12-06T14:37:24.814102+00:00",
+          "checked_at": "2026-12-07T17:25:23.404462+00:00",
           "page_title": "",
           "verification": "reachable_and_keyword_checked",
           "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
@@ -166,16 +166,16 @@
         "https://www.fdic.gov/consumer-resource-center/money-smart-adults"
       ],
       "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-06T14:37:24.814102+00:00",
+      "research_checked_at": "2026-12-07T17:25:23.404462+00:00",
       "production_status": "not_started",
       "publication_status": "not_published",
       "editorial_brief": {
-        "problem": "People may avoid receipts, statements or simple records because they fear what the numbers will reveal.",
-        "stakes": "Without a clear record, it is harder to recognise patterns, remember commitments or make informed adjustments.",
-        "explanation": "A record is a source of information, not a verdict on someone's character. Looking at actual activity can replace guesswork with choices.",
-        "action": "For the next seven days, keep a simple record of money received and spent; review it with curiosity rather than criticism."
+        "problem": "A temporary mood can make a purchase feel more important than the priorities a person chose when thinking calmly.",
+        "stakes": "Repeated mood-led decisions can create regret and leave less room for goals that matter over time.",
+        "explanation": "Money choices are influenced by values, emotions and outside pressures. Pausing to reconnect a decision with personal priorities can make spending more intentional.",
+        "action": "Before a non-essential purchase, ask which personal value or goal it supports and whether that still feels important tomorrow."
       },
-      "topic_slug": "records-create-clarity-not-guilt",
+      "topic_slug": "spending-should-reflect-values-not-mood",
       "content_focus": "money_mindset_and_behaviour",
       "research_role": "verify_educational_principles_not_report_financial_news",
       "discovery_metadata": {
