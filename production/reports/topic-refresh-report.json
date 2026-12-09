@@ -1,189 +1,14 @@
 {
-  "generated_at": "2026-12-08T17:00:13.864205+00:00",
+  "generated_at": "2026-12-09T19:16:03.858252+00:00",
   "target": 3,
-  "added_count": 3,
+  "added_count": 0,
   "library_count": 45,
   "library_path": "production/topic-library.json",
   "blueprint_catalogue_count": 66,
   "unused_blueprints_remaining": 21,
   "estimated_weeks_of_catalogue_cover_at_21_per_week": 1.0,
   "catalogue_exhaustion_warning": null,
-  "added": [
-    {
-      "id": "TFC-22C21182CC",
-      "title": "Changing your money plan is not the same as giving up",
-      "category": "Budgeting and Money Management",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "control",
-        "choices"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-          "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-          "matched_keywords": [
-            "control",
-            "choices"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-08T17:00:13.864205+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-08T17:00:13.864205+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "When income, family needs or costs change, some people see their original plan no longer fits and abandon the whole thing.",
-        "stakes": "An all-or-nothing approach can turn a temporary disruption into a longer period without direction.",
-        "explanation": "A useful plan should respond to real circumstances. Revising priorities is often more practical than pretending nothing changed or treating adjustment as failure.",
-        "action": "When something changes, update the next few priorities and restart with the resources you actually have."
-      },
-      "topic_slug": "plans-can-adapt-without-being-abandoned",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-31263BBC42",
-      "title": "One difficult month does not define your financial future",
-      "category": "Financial Psychology",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "security",
-        "goals"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-          "final_url": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-          "matched_keywords": [
-            "security",
-            "goals"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-08T17:00:13.864205+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-08T17:00:13.864205+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "A setback can make people feel that all earlier effort was wasted and that improvement is no longer possible.",
-        "stakes": "That belief can encourage avoidance or decisions made from discouragement rather than from the situation in front of them.",
-        "explanation": "Financial progress is rarely a perfectly straight line. A difficult period is important information, but it does not erase skills, learning or options that remain available.",
-        "action": "Name what changed, identify what still works and choose one manageable next step instead of trying to repair everything at once."
-      },
-      "topic_slug": "one-hard-month-is-not-your-whole-story",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    },
-    {
-      "id": "TFC-041C61DC53",
-      "title": "Pause before making important money decisions in a strong emotion",
-      "category": "Financial Psychology",
-      "target_audience": [
-        "global adults",
-        "young adults",
-        "households",
-        "entrepreneurs"
-      ],
-      "geographic_relevance": [
-        "global",
-        "Uganda",
-        "East Africa"
-      ],
-      "related_concepts": [
-        "decisions",
-        "habits"
-      ],
-      "research_sources": [
-        {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
-          "final_url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
-          "matched_keywords": [
-            "decisions",
-            "habits"
-          ],
-          "keyword_match_threshold": 2,
-          "publisher": "Consumer Financial Protection Bureau",
-          "domain": "consumerfinance.gov",
-          "http_status": 200,
-          "checked_at": "2026-12-08T17:00:13.864205+00:00",
-          "page_title": "",
-          "verification": "reachable_and_keyword_checked",
-          "evidence_note": "Official source page was reachable and matched the required mapped topic keywords; this is a relevance check, not proof of claim-level support."
-        }
-      ],
-      "sources": [
-        "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/"
-      ],
-      "research_status": "source_checked_needs_claim_review",
-      "research_checked_at": "2026-12-08T17:00:13.864205+00:00",
-      "production_status": "not_started",
-      "publication_status": "not_published",
-      "editorial_brief": {
-        "problem": "Excitement, fear, anger or embarrassment can create pressure to make a financial decision immediately.",
-        "stakes": "A rushed choice may commit money or create obligations before the person has considered alternatives and consequences.",
-        "explanation": "Strong emotions can narrow attention. A deliberate pause gives time to gather information, ask questions and decide whether the urgency is real.",
-        "action": "For a non-emergency financial decision, step away briefly and return with three questions: what do I know, what could go wrong and what alternatives do I have?"
-      },
-      "topic_slug": "pause-before-emotional-money-decisions",
-      "content_focus": "money_mindset_and_behaviour",
-      "research_role": "verify_educational_principles_not_report_financial_news",
-      "discovery_metadata": {
-        "method": "evergreen_money_mindset_blueprint",
-        "candidate_only": true
-      }
-    }
-  ],
+  "added": [],
   "rejected": [
     {
       "title": "Looking rich can keep you financially stuck",
@@ -224,12 +49,56 @@
     {
       "title": "Confidence with money comes from understanding, not pretending",
       "reason": "Source page returned too little readable text: https://bou.or.ug/financial_literacy"
+    },
+    {
+      "title": "Make your financial progress visible instead of demanding perfection",
+      "reason": "Source page matched 1 topic keywords; at least 2 are required"
+    },
+    {
+      "title": "A familiar investment is not automatically a safe investment",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Past investment performance is a record, not a promise",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "More investment activity does not automatically mean better decisions",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Panic is not an investment strategy",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "A popular investment still deserves independent research",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Owning many investments does not automatically mean you are diversified",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Do not overlook fees while focusing on investment performance",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Write down your reasons before changing an investment plan",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "title": "Check the source before sharing a money claim with others",
+      "reason": "Source page matched 1 topic keywords; at least 2 are required"
+    },
+    {
+      "title": "Asking for clarity is a strength, not a sign of weakness",
+      "reason": "Source page matched 1 topic keywords; at least 2 are required"
     }
   ],
   "discovery_method": "evergreen_money_mindset_blueprints",
   "news_feed_topics_added": 0,
-  "mindset_topics_added": 3,
-  "target_met": true,
+  "mindset_topics_added": 0,
+  "target_met": false,
   "saved_to": "production/topic-library.json",
   "research_limitations": "Topics are selected from an evergreen money-mindset library. Official source pages are checked for reachability and mapped relevance keywords; this does not prove claim-level support. Every candidate requires editorial review."
 }
