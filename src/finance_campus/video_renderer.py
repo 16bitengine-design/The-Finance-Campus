@@ -8,12 +8,13 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import random
 import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 from finance_campus.storyboard import ILLUSTRATION_TYPES, validate_storyboard
 
@@ -615,6 +616,57 @@ def _draw_element(
         _draw_arrow(draw, (x1, y1, end[0], end[1]), color, width)
 
 
+
+def _cinematic_amber_grade(image: Image.Image, elapsed: float, scene_index: int) -> Image.Image:
+    """Turn the authored illustration into a dark, glowing amber cinematic frame."""
+    source = image.convert("RGB")
+    luminance = ImageOps.grayscale(source)
+    # White canvas disappears; dark authored linework becomes the luminous artwork.
+    mask = ImageOps.invert(luminance).point(lambda value: 0 if value < 10 else min(255, int(value * 1.45)))
+    glow = mask.filter(ImageFilter.GaussianBlur(radius=max(8, round(min(image.size) * .012))))
+    width, height = image.size
+
+    background = Image.new("RGB", image.size, (7, 8, 12))
+    bg_draw = ImageDraw.Draw(background)
+    for y in range(height):
+        t = y / max(1, height - 1)
+        red = round(9 + 13 * t)
+        green = round(9 + 6 * t)
+        blue = round(13 + 1 * t)
+        bg_draw.line((0, y, width, y), fill=(red, green, blue))
+
+    # A soft overhead spotlight adds depth without obscuring the drawing.
+    spotlight_mask = Image.new("L", image.size, 0)
+    spotlight_draw = ImageDraw.Draw(spotlight_mask)
+    center_x = round(width * (.32 if scene_index % 2 == 0 else .68))
+    spotlight_draw.ellipse(
+        (center_x - width * .38, -height * .25, center_x + width * .38, height * .72),
+        fill=58,
+    )
+    spotlight_mask = spotlight_mask.filter(ImageFilter.GaussianBlur(radius=max(40, round(width * .13))))
+    spotlight = Image.new("RGB", image.size, (112, 62, 18))
+    background = Image.composite(spotlight, background, spotlight_mask)
+
+    glow_layer = Image.new("RGB", image.size, (255, 139, 25))
+    background = Image.composite(glow_layer, background, glow.point(lambda value: round(value * .58)))
+
+    crisp_layer = Image.new("RGB", image.size, (255, 194, 71))
+    background = Image.composite(crisp_layer, background, mask)
+
+    # Deterministic floating embers: the same scene renders identically on retries.
+    particles = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    particle_draw = ImageDraw.Draw(particles)
+    rng = random.Random(scene_index * 1009)
+    for index in range(34):
+        px = rng.randint(0, width - 1)
+        base_y = rng.randint(0, height - 1)
+        py = int((base_y - elapsed * (8 + index % 9)) % height)
+        radius = 1 if index % 4 else 2
+        alpha = 45 + (index * 13) % 90
+        particle_draw.ellipse((px-radius, py-radius, px+radius, py+radius), fill=(255, 184, 82, alpha))
+    background = Image.alpha_composite(background.convert("RGBA"), particles).convert("RGB")
+    return background
+
 def render_video(
     storyboard: dict[str, Any],
     output_path: str | Path,
@@ -682,7 +734,9 @@ def render_video(
                     if progress > 0:
                         animated = _motion_position(element, elapsed)
                         _draw_element(draw, animated, progress, (draw_width, draw_height), coordinate_size)
-                image = Image.new("RGB", (width, height), PALETTE["white"])
+                if storyboard.get("visual_style") == "dark_cinematic_amber_psychological_storytelling":
+                    drawing = _cinematic_amber_grade(drawing, elapsed, scene_index)
+                image = Image.new("RGB", (width, height), (7, 8, 12) if storyboard.get("visual_style") == "dark_cinematic_amber_psychological_storytelling" else PALETTE["white"])
                 image.paste(drawing, ((width - draw_width) // 2, (height - draw_height) // 2))
                 scene_path = frame_dir / f"scene_{scene_index:03d}_frame_{frame_index:06d}.png"
                 image.save(scene_path, optimize=True)
