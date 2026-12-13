@@ -10,10 +10,26 @@ class BrandTokens:
     name: str
     tagline: str
     slogan: str
-    navy: str
-    green: str
+    background: str
+    charcoal: str
+    amber: str
     gold: str
-    white: str
+    warm_white: str
+
+    @property
+    def navy(self) -> str:
+        """Legacy alias for the official dark background token."""
+        return self.background
+
+    @property
+    def green(self) -> str:
+        """Legacy alias for the official amber accent token."""
+        return self.amber
+
+    @property
+    def white(self) -> str:
+        """Legacy alias for the official warm-white typography token."""
+        return self.warm_white
 
 
 def tokens_from_config(config: dict[str, Any]) -> BrandTokens:
@@ -23,10 +39,11 @@ def tokens_from_config(config: dict[str, Any]) -> BrandTokens:
         name=brand["name"],
         tagline=brand["tagline"],
         slogan=brand["slogan"],
-        navy=palette["navy"],
-        green=palette["green"],
+        background=palette["background"],
+        charcoal=palette["charcoal"],
+        amber=palette["amber"],
         gold=palette["gold"],
-        white=palette["white"],
+        warm_white=palette["warm_white"],
     )
 
 
