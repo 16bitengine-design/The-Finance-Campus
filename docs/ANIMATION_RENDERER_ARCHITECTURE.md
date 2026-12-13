@@ -6,7 +6,7 @@ Build a coordinated animation studio for authored financial storytelling—not a
 ## Renderer responsibilities
 - **Remotion:** final frame-accurate composition, scene timing, transitions, typography, captions, narration/music placement and delivery formats.
 - **Rough.js:** hand-drawn treatment for selected SVG illustrations, charts, arrows and explanatory diagrams.
-- **SVG stroke-dash:** progressive whiteboard line reveals with deterministic frame timing.
+- **SVG stroke-dash:** optional authored path reveals for selected scene details; not the channel-wide visual identity.
 - **Canvas 2D:** deterministic moving objects, particles, compositing and camera-like transforms in frame-indexed scenes.
 - **Manim:** specialist mathematical and financial explainers—compound interest, amortization, inflation, percentages and data-driven diagrams.
 - **Blender:** genuine 3D environments, objects, lighting, camera movement and spatial interactions.
