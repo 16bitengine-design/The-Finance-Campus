@@ -31,13 +31,13 @@ def validate_branding(config: dict[str, Any]) -> list[str]:
         if not str(brand.get(key, "")).strip():
             errors.append(f"Missing brand.{key}")
     palette = brand.get("palette", {})
-    for colour in ("navy", "green", "gold", "white"):
+    for colour in ("background", "charcoal", "amber", "gold", "warm_white"):
         value = str(palette.get(colour, ""))
         if len(value) != 7 or not value.startswith("#"):
             errors.append(f"Invalid or missing brand.palette.{colour}")
     identity = brand.get("visual_identity", {})
-    if "whiteboard" not in str(identity.get("primary_style", "")).lower():
-        errors.append("Primary visual style must include whiteboard illustration")
+    if "dark cinematic" not in str(identity.get("primary_style", "")).lower():
+        errors.append("Primary visual style must include dark cinematic psychological-finance animation")
     prohibited = {str(x).lower() for x in brand.get("prohibited_visuals", [])}
     if "graduation caps" not in prohibited:
         errors.append("Graduation caps must remain explicitly prohibited")
