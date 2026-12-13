@@ -9,8 +9,8 @@ Make personal finance understandable through accurate, engaging, professionally 
 - Name: The Finance Campus
 - Tagline: Your classroom for smarter money decisions.
 - Slogan: Learn. Apply. Grow.
-- Palette: navy, green, gold, white
-- Visual language: premium whiteboard illustration and modern motion graphics. No graduation imagery.
+- Palette: near-black, charcoal, deep brown, glowing amber, gold and warm white.
+- Visual language: dark cinematic psychological-finance animation with expressive glowing characters, symbolic visual metaphors, dramatic lighting and bold captions. No graduation imagery.
 - Narration: Kokoro TTS only.
 
 ## Safety and publishing policy
@@ -26,13 +26,17 @@ Every video must include a spoken disclaimer, a readable on-screen disclaimer, a
 - Structured script validator and atomic fail-closed approval handoff.
 - GitHub Actions test/lint workflow.
 
-The progressive whiteboard renderer, Kokoro narration integration, Buffer publishing adapter, publication ledger and GitHub automation workflows are implemented in code. Their live end-to-end operation still requires successful integration runs and artifact review. Claim-level financial fact-checking, semantic visual QC, unattended daily production, verified public publishing and operational notifications are not yet production-validated. Topic discovery is mindset-first and evergreen: it selects recurring money beliefs, habits, emotional triggers and everyday decisions rather than chasing financial headlines. Official financial education sources are used to check relevance and principles, not to turn press releases into videos. All topic candidates remain unapproved until editorial and claim-level review.
+The cinematic amber renderer, Remotion story composition, Kokoro narration integration, Buffer publishing adapter, publication ledger and GitHub automation workflows are implemented in code. Their live end-to-end operation still requires successful integration runs and artifact review. Claim-level financial fact-checking, semantic visual QC, unattended daily production, verified public publishing and operational notifications are not yet production-validated. Topic discovery is mindset-first and evergreen: it selects recurring money beliefs, habits, emotional triggers and everyday decisions rather than chasing financial headlines. Official financial education sources are used to check relevance and principles, not to turn press releases into videos. All topic candidates remain unapproved until editorial and claim-level review.
 
 
 
 ## Books, quotations and public-speaker inspiration
 
 Scripts may include carefully verified ideas from classical financial books and respected speakers. Modern copyrighted material is normally paraphrased in original language with attribution; direct quotations require documented permission, a compatible licence or verified public-domain status. Attribution alone does not make a quote free to use. The script generator enforces rights metadata and a conservative 15-word internal limit for direct quotes, but human rights review remains necessary. See `docs/BOOKS_QUOTES_AND_SPEAKER_INSPIRATION.md`.
+
+## Official cinematic psychological-finance storytelling
+
+The channel teaches finance through the psychology behind money decisions. The visual identity uses dark cinematic environments, glowing amber/gold characters, symbolic metaphors, dramatic spotlights, atmospheric particles and bold warm-white/yellow captions. Characters must act out the narration and interact with props; static scene reveals and text-only scenes are not acceptable. The narration blends preacher-like conviction, motivational energy, statesperson rhetoric, superheroic agency, villain-strategist intensity, army-general command and entrepreneurial ownership. It remains evidence-led, nonpartisan, non-shaming and realistic.
 
 ## Mindset-first topic discovery
 
