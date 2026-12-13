@@ -100,11 +100,11 @@ The manually triggered `Production validation and visual samples` workflow (mode
 The automated production entry point starts from an approved structured script and creates the complete illustrated video package:
 
 1. Validate the six required editorial sections, prohibited claims and source links.
-2. Build six illustrated whiteboard scenes using a deterministic financial-visual mapping (people, wallets, bank buildings, money notes, coins, savings jars and connecting arrows).
+2. Build six illustrated psychological-finance scenes with character performances, topic-specific financial props and a psychological angle for each narration beat.
 3. Add the spoken disclaimer and a visible disclaimer scene held for at least six seconds.
 4. Synthesize every scene with Kokoro, using the selected voice and actual generated speech duration.
 5. Generate synchronized SRT captions and insert silent holds for scene transitions.
-6. Render the progressive whiteboard animation with smooth cross-dissolves, narration and burned-in captions.
+6. Render dark cinematic amber scenes with glowing character linework, dramatic lighting, scene transitions, narration and synchronized captions.
 7. Verify the MP4 dimensions and audio/video streams, append the description disclaimer, and run the fail-closed quality gate.
 8. Save a production manifest. The pipeline does not upload or publish videos.
 
@@ -131,7 +131,7 @@ The real-model Kokoro end-to-end production test is available in the consolidate
 Publishing remains disabled until the production pipeline and platform integrations pass end-to-end quality checks.
 
 ## Planned architecture
-Python orchestration; Kokoro TTS; SVG/custom whiteboard renderer; Manim for suitable mathematical scenes; Remotion for advanced motion graphics; FFmpeg for media processing; PostgreSQL with JSON topic exports; GitHub Actions for repository-native automation; YouTube Data API and TikTok Content Posting API.
+Python orchestration; Kokoro TTS; a cinematic Pillow/FFmpeg renderer; Remotion for authored character animation and motion graphics; Manim for suitable mathematical scenes; FFmpeg for media processing; PostgreSQL with JSON topic exports; GitHub Actions for repository-native automation; YouTube Data API and TikTok Content Posting API.
 
 ## Local setup
 1. Use Python 3.11 or newer.
@@ -201,19 +201,19 @@ The first calculation layer is implemented in `src/finance_campus/calculations.p
 
 Run its automated checks with `python -m pytest -q`. Inputs are validated and invalid or non-finite values are rejected. Loan estimates use nominal APR divided by 12; savings deposits are assumed to occur at month-end and the annual return is converted to an equivalent monthly rate. These are educational mathematical models, not quotes or forecasts. Actual fees, taxes, variable rates, deposit timing, and product terms may change outcomes. Any assumed return must be clearly labelled hypothetical and never presented as guaranteed.
 
-## Illustrated whiteboard storyboard pipeline
+## Cinematic psychological-finance storyboard pipeline
 
-Storyboards map each spoken scene to a duration and a sequence of visual elements. A scene containing only text is rejected. Supported visual elements include geometric primitives plus line-art people, banks, wallets, houses, coins, banknotes and savings jars. Set the storyboard canvas to 1000×1778 for native portrait composition or 1000×562 for landscape composition.
+Storyboards map each spoken scene to a duration, psychological angle and sequence of visual elements. A scene containing only text is rejected. Production storyboards carry the `dark_cinematic_amber_psychological_storytelling` style identifier; the Pillow/FFmpeg renderer grades their authored character and financial-object linework into a dark, glowing amber cinematic frame. Set the storyboard canvas to 1000×1778 for native portrait composition or 1000×562 for landscape composition.
 
 Validate a storyboard:
 
 `python -m finance_campus.cli validate-storyboard examples/storyboard.example.json`
 
-Render each scene to a standalone animated SVG whiteboard frame:
+Render a legacy SVG storyboard preview (the SVG preview command remains a low-level illustration diagnostic):
 
 `python -m finance_campus.cli render-storyboard examples/storyboard.example.json production/storyboards/debt-example`
 
-The SVG renderer produces scene assets at the storyboard canvas aspect ratio. The MP4 renderer in `src/finance_campus/video_renderer.py` progressively reveals the line-art illustrations into raster frames with Pillow, then encodes and validates a playable H.264 MP4 with FFmpeg. It supports vertical 1080×1920 Shorts and horizontal 1920×1080 long-form layouts, preserving the composition rather than stretching it. The built-in person and financial-object drawings are intentionally simple reusable line-art assets; richer custom character artwork remains a visual-quality upgrade.
+The MP4 renderer in `src/finance_campus/video_renderer.py` progressively reveals authored scene elements, applies the deterministic dark/amber cinematic grade, then encodes and validates a playable H.264 MP4 with FFmpeg. It supports vertical 1080×1920 Shorts and horizontal 1920×1080 long-form layouts, preserving the composition rather than stretching it. The built-in person and financial-object drawings remain reusable authored assets; richer story-specific character rigs and deeper action choreography are still being developed and must pass visual review.
 
 Render an MP4:
 
@@ -223,7 +223,7 @@ Use `--format long` for 16:9. FFmpeg and Pillow are required. Narration audio an
 
 `python -m finance_campus.cli render-video storyboard.json output.mp4 --format short --audio narration.wav --captions captions.srt`
 
-The renderer validates the requested audio stream and the final MP4 playback. Drawing defaults to 24 progressive frames per second, with 30 fps output; tune it using `--draw-fps` and `--fps`. Tune scene fades using `--transition-seconds`. Kokoro narration generation is available as a separate command and is also integrated into the end-to-end `produce-video` command. Captions are generated from the synthesized narration and burned into the rendered video. A gentle whiteboard cross-dissolve is applied at scene boundaries and can be tuned with `--transition-seconds`. More advanced hand-drawn character animation and broader audiovisual quality checks remain outstanding. CI renders and stores a sample illustrated portrait video as a workflow artifact.
+The renderer validates the requested audio stream and the final MP4 playback. Drawing defaults to 24 progressive frames per second, with 30 fps output; tune it using `--draw-fps` and `--fps`. Tune scene fades using `--transition-seconds`. Kokoro narration generation is available as a separate command and is also integrated into the end-to-end `produce-video` command. Captions are generated from the synthesized narration and burned into the rendered video. A cinematic cross-dissolve is applied at scene boundaries and can be tuned with `--transition-seconds`. CI renders and stores the dark cinematic psychological-finance sample and review frames as workflow artifacts.
 
 
 ## Automated topic research and script drafting
