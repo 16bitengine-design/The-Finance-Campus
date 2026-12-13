@@ -34,7 +34,7 @@ A topic qualifies when it can answer all four:
 
 ## Creative execution
 
-Use a relatable story, escalating but truthful consequences, a plain-language explanation, a practical step and a hopeful close. The whiteboard should illustrate the behaviour and its consequences—not display walls of financial facts. Every important spoken idea should have a meaningful visual explanation.
+Use a relatable story, escalating but truthful consequences, a plain-language explanation, a practical step and a hopeful close. The dark cinematic animation should dramatise the behaviour and its consequences through glowing characters, props and symbolic metaphors—not display walls of financial facts. Every important spoken idea should have a meaningful visual explanation. Use animated action, dramatic lighting and narration-synchronized captions; never substitute a static full-scene illustration for character performance.
 
 ## What this is not
 
