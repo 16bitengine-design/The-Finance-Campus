@@ -617,43 +617,44 @@ def _draw_element(
 
 
 
+_CINEMATIC_BACKDROP_CACHE: dict[tuple[int, int, int], Image.Image] = {}
+
+
 def _cinematic_amber_grade(image: Image.Image, elapsed: float, scene_index: int) -> Image.Image:
-    """Turn the authored illustration into a dark, glowing amber cinematic frame."""
+    """Turn authored illustration into a dark, glowing amber cinematic frame."""
     source = image.convert("RGB")
     luminance = ImageOps.grayscale(source)
-    # White canvas disappears; dark authored linework becomes the luminous artwork.
     mask = ImageOps.invert(luminance).point(lambda value: 0 if value < 10 else min(255, int(value * 1.45)))
-    glow = mask.filter(ImageFilter.GaussianBlur(radius=max(8, round(min(image.size) * .012))))
     width, height = image.size
+    cache_key = (width, height, scene_index)
+    base = _CINEMATIC_BACKDROP_CACHE.get(cache_key)
+    if base is None:
+        gradient = Image.new("RGB", (1, 2))
+        gradient.putpixel((0, 0), (9, 9, 13))
+        gradient.putpixel((0, 1), (22, 15, 11))
+        base = gradient.resize((width, height), Image.Resampling.BICUBIC)
+        spotlight_mask = Image.new("L", image.size, 0)
+        spotlight_draw = ImageDraw.Draw(spotlight_mask)
+        center_x = round(width * (.32 if scene_index % 2 == 0 else .68))
+        spotlight_draw.ellipse(
+            (center_x - width * .38, -height * .25, center_x + width * .38, height * .72),
+            fill=58,
+        )
+        spotlight_mask = spotlight_mask.filter(
+            ImageFilter.GaussianBlur(radius=max(40, round(width * .13)))
+        )
+        spotlight = Image.new("RGB", image.size, (112, 62, 18))
+        base = Image.composite(spotlight, base, spotlight_mask)
+        if len(_CINEMATIC_BACKDROP_CACHE) >= 6:
+            _CINEMATIC_BACKDROP_CACHE.clear()
+        _CINEMATIC_BACKDROP_CACHE[cache_key] = base
 
-    background = Image.new("RGB", image.size, (7, 8, 12))
-    bg_draw = ImageDraw.Draw(background)
-    for y in range(height):
-        t = y / max(1, height - 1)
-        red = round(9 + 13 * t)
-        green = round(9 + 6 * t)
-        blue = round(13 + 1 * t)
-        bg_draw.line((0, y, width, y), fill=(red, green, blue))
-
-    # A soft overhead spotlight adds depth without obscuring the drawing.
-    spotlight_mask = Image.new("L", image.size, 0)
-    spotlight_draw = ImageDraw.Draw(spotlight_mask)
-    center_x = round(width * (.32 if scene_index % 2 == 0 else .68))
-    spotlight_draw.ellipse(
-        (center_x - width * .38, -height * .25, center_x + width * .38, height * .72),
-        fill=58,
-    )
-    spotlight_mask = spotlight_mask.filter(ImageFilter.GaussianBlur(radius=max(40, round(width * .13))))
-    spotlight = Image.new("RGB", image.size, (112, 62, 18))
-    background = Image.composite(spotlight, background, spotlight_mask)
-
+    glow = mask.filter(ImageFilter.GaussianBlur(radius=max(8, round(min(image.size) * .012))))
     glow_layer = Image.new("RGB", image.size, (255, 139, 25))
-    background = Image.composite(glow_layer, background, glow.point(lambda value: round(value * .58)))
-
+    graded = Image.composite(glow_layer, base, glow.point(lambda value: round(value * .58)))
     crisp_layer = Image.new("RGB", image.size, (255, 194, 71))
-    background = Image.composite(crisp_layer, background, mask)
+    graded = Image.composite(crisp_layer, graded, mask)
 
-    # Deterministic floating embers: the same scene renders identically on retries.
     particles = Image.new("RGBA", image.size, (0, 0, 0, 0))
     particle_draw = ImageDraw.Draw(particles)
     rng = random.Random(scene_index * 1009)
@@ -663,9 +664,12 @@ def _cinematic_amber_grade(image: Image.Image, elapsed: float, scene_index: int)
         py = int((base_y - elapsed * (8 + index % 9)) % height)
         radius = 1 if index % 4 else 2
         alpha = 45 + (index * 13) % 90
-        particle_draw.ellipse((px-radius, py-radius, px+radius, py+radius), fill=(255, 184, 82, alpha))
-    background = Image.alpha_composite(background.convert("RGBA"), particles).convert("RGB")
-    return background
+        particle_draw.ellipse(
+            (px-radius, py-radius, px+radius, py+radius),
+            fill=(255, 184, 82, alpha),
+        )
+    return Image.alpha_composite(graded.convert("RGBA"), particles).convert("RGB")
+
 
 def render_video(
     storyboard: dict[str, Any],
