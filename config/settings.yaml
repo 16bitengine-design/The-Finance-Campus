@@ -131,7 +131,7 @@ editorial:
       villain_strategist: "controlled intensity, calculated pauses and sharp strategic framing; never glorify exploitation"
       army_general: "commanding brevity, discipline and decisive calls to action"
       entrepreneur: "ownership, opportunity, cash flow, trade-offs and execution"
-    safeguards:
+    guardrails:
       require_financial_accuracy: true
       prohibit_manipulative_panic: true
       prohibit_shaming_low_income_viewers: true
