@@ -72,22 +72,22 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             raise ValueError("inspiration kind must be paraphrase or direct_quote")
     if duration == "short":
         sections = {
-            "relatable_financial_problem": f"Have you ever found yourself in this situation? {problem}",
-            "escalating_real_world_stakes": f"Here is the part people often miss: {stakes}",
-            "clear_explanation_of_why_it_matters": f"Here is the money lesson: {explanation}{inspiration_line}",
-            "hopeful_and_realistic_possibility": "This pattern does not have to define your future. You may not control every circumstance, but you can learn to recognise the pattern and make a more deliberate next decision.",
-            "practical_action_viewers_can_take": f"Try this: {action}",
-            "empowering_close": "Do not measure your progress by appearances or someone else's timeline. Make the next decision with intention. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Have you ever found yourself in this situation? {problem} Listen closely: this is not just about money. It is about the decision happening underneath the transaction.",
+            "escalating_real_world_stakes": f"Here is the part people often miss: {stakes} And this is where the pattern tightens its grip. What feels small today can shape tomorrow's choices.",
+            "clear_explanation_of_why_it_matters": f"Here is the money lesson: {explanation}{inspiration_line} Understand the mechanism. Name the trade-off. Then decide with your eyes open.",
+            "hopeful_and_realistic_possibility": "Hear this clearly: your present circumstances are not your identity. You do not need a perfect income or a heroic overnight transformation. You need one honest decision, repeated with discipline and adapted to real life.",
+            "practical_action_viewers_can_take": f"Try this: {action} Make it your next move. Keep it realistic. Execute it consistently.",
+            "empowering_close": "Stand by your priorities. Do not measure your progress by appearances or someone else's timeline. You are not here to impress the crowd; you are here to build options. Learn, apply, and grow.",
         }
         target_seconds = [45, 90]
     else:
         sections = {
-            "relatable_financial_problem": f"Start with an honest question: have you ever recognised this pattern in your own life? {problem} This can happen to people with different incomes and responsibilities.",
-            "escalating_real_world_stakes": f"The problem is not always obvious at first. {stakes} Over time, the pattern can influence confidence, choices and the options available when life changes.",
-            "clear_explanation_of_why_it_matters": f"The key idea is simple: {explanation} The point is not to judge anyone. It is to understand the behaviour and see where a different choice may help.",
-            "hopeful_and_realistic_possibility": "Change does not require a perfect income, perfect discipline or an overnight transformation. It can begin with noticing one trigger, setting one boundary or repeating one manageable habit. Progress should fit real circumstances.",
-            "practical_action_viewers_can_take": f"Here is a practical place to begin: {action} Review what happens, adjust the approach to your circumstances and seek qualified help when a decision is complex.",
-            "empowering_close": "Your current financial situation is not your identity. You can learn, question old habits and make the next decision more deliberately. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Start with an honest question: have you ever recognised this pattern in your own life? {problem} Look beyond the transaction. What belief, fear, habit or pressure is driving the decision? This can happen at many income levels and in very different households.",
+            "escalating_real_world_stakes": f"The problem is not always obvious at first. {stakes} And when the pattern repeats, it can influence confidence, relationships, choices and the options available when life changes. Do not ignore the pattern; understand it.",
+            "clear_explanation_of_why_it_matters": f"The key idea is simple: {explanation} This is not a verdict on your character. It is a mechanism you can learn to recognise. Once you can name the behaviour and understand the financial trade-off, you can choose a more deliberate response.",
+            "hopeful_and_realistic_possibility": "Now hear this: change does not require a perfect income, perfect discipline or an overnight transformation. It can begin with noticing one trigger, setting one boundary or repeating one manageable habit. Progress should fit real circumstances. The objective is not perfection; it is greater control over the next decision.",
+            "practical_action_viewers_can_take": f"Here is your next move: {action} Put the step on a calendar, make it small enough to repeat and review what happens. If the decision is complex, seek qualified help before acting.",
+            "empowering_close": "You are not defined by your current balance or your past mistakes. Take responsibility without taking on shame. Set your priorities, protect your options and measure progress against your own starting point. Do not surrender your future to appearances or someone else's timeline. Learn, apply, and grow.",
         }
         target_seconds = [300, 600]
 
@@ -108,6 +108,15 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
         "geographic_relevance": topic.get("geographic_relevance", ["global"]),
         "target_audience": topic.get("target_audience", []),
         "format": duration,
+        "editorial_lens": "psychological_finance",
+        "narrative_voice": {
+            "blend": [
+                "preacher_conviction", "motivational_energy", "statesperson_rhetoric",
+                "superheroic_agency", "villain_strategist_intensity",
+                "army_general_command", "entrepreneurial_ownership",
+            ],
+            "delivery_notes": "Commanding, cinematic, deliberate and emotionally forceful; vary sentence length, use purposeful pauses and memorable repetition. Remain evidence-led, nonpartisan and non-shaming.",
+        },
         "target_duration_seconds": target_seconds,
         "sections": sections,
         "sources": [item["url"] for item in source_records],
@@ -127,7 +136,7 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             "Consult a qualified professional about your circumstances."
         ),
         "script_generation": {
-            "method": "deterministic_editorial_template",
+            "method": "deterministic_psychological_finance_rhetorical_template",
             "human_or_claim_level_review_required": True,
             "approved_for_production": False,
             "spoken_word_count": spoken_word_count,
