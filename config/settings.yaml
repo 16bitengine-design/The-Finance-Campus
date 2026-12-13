@@ -33,21 +33,32 @@ audio:
     - "male"
     - "female"
 visual_identity:
-  style: "minimalist_2d_cinematic_cartoon_storytelling"
-  reference_character_design: "rounded expressive faces, bold dark outlines, simple readable features"
-  palette: ["warm_brown", "beige", "cream", "charcoal", "muted_caramel"]
-  environments: "cinematic illustrated interiors with architectural depth, warm practical lighting and soft shadows"
-  characters:
-    allow_multiple_per_scene: true
-    require_story_specific_performance: true
-    require_prop_interaction: true
-    preserve_identity_and_clothing_between_scenes: true
+  style: "dark_cinematic_amber_psychological_storytelling"
+  reference_video_language: "dark cinematic animated explainer with glowing amber line-art characters, symbolic visual metaphors, dramatic spotlights, atmospheric particles and bold kinetic captions"
+  palette:
+    background: ["near_black", "charcoal", "deep_brown"]
+    character_glow: ["amber", "gold", "warm_yellow"]
+    typography: ["warm_white", "gold"]
+  environments: "dark layered cinematic spaces with directional spotlights, volumetric haze, warm edge lighting, subtle particles and strong depth"
+  character_design: "distinctive expressive silhouette characters built from clean glowing amber outlines, readable faces and purposeful gestures"
   animation:
     synchronize_actions_to_narration: true
+    require_story_specific_character_performance: true
+    allow_multiple_characters_per_scene: true
+    preserve_character_identity: true
+    require_prop_interaction: true
     animate_faces_hands_and_body: true
     animate_props_with_visible_origin_and_destination: true
+    use_camera_moves_and_scene_continuity: true
     prohibit_static_full_scene_reveal: true
-    require_scene_continuity: true
+    prohibit_text_only_scenes: true
+  visual_metaphors:
+    - "collars and chains for financial obligations"
+    - "cages and mazes for psychological money traps"
+    - "mirrors and masks for identity and status spending"
+    - "storms and spotlights for pressure and attention"
+    - "battlefields and shields for disciplined decision-making"
+    - "stairs, doors and horizons for realistic financial progress"
 production:
   minimum_video_duration_seconds: 150
   shorts_target_seconds: [150, 180]
@@ -99,6 +110,35 @@ automation:
   publishing_activation_requires_end_to_end_validation: true
   initial_platform_authorization_required: true
 editorial:
+  psychological_finance:
+    enabled: true
+    focus:
+      - "money beliefs and identity"
+      - "scarcity mindset and fear"
+      - "status, comparison and social pressure"
+      - "impulse control and delayed gratification"
+      - "habits, discipline and self-trust"
+      - "debt psychology and financial avoidance"
+      - "agency, resilience and long-term thinking"
+    rule: "Explain the psychological mechanism, show its financial consequence, then give a realistic action viewers can take."
+  narrative_voice:
+    blend: "preacher + motivational speaker + statesperson + superhero + villain strategist + army general + entrepreneur"
+    delivery:
+      preacher: "moral clarity, conviction and memorable repetition without preaching a religion"
+      motivational_speaker: "energy, hope, momentum and direct audience address"
+      statesperson: "rhetorical cadence, public stakes and memorable declarations without partisan persuasion"
+      superhero: "heroic agency, courage and transformation"
+      villain_strategist: "controlled intensity, calculated pauses and sharp strategic framing; never glorify exploitation"
+      army_general: "commanding brevity, discipline and decisive calls to action"
+      entrepreneur: "ownership, opportunity, cash flow, trade-offs and execution"
+    safeguards:
+      require_financial_accuracy: true
+      prohibit_manipulative_panic: true
+      prohibit_shaming_low_income_viewers: true
+      prohibit_false_urgency: true
+      prohibit_guaranteed_wealth_claims: true
+      distinguish_hypothetical_examples: true
+      keep_country_specific_rules_labeled: true
   emotional_promise:
     - "hope"
     - "possibility"
