@@ -5,7 +5,7 @@ This is the first web-rendering layer for the hybrid animation system.
 ## Included
 
 - **Remotion:** deterministic frame-based composition and MP4 rendering.
-- **Rough.js:** hand-drawn SVG illustration primitives for selected whiteboard artwork.
+- **Rough.js:** optional authored SVG illustration primitives for selected explanatory details; not the default channel look.
 - **SVG stroke drawing:** progressive path reveals through normalized path length and animated dash offset.
 - **Canvas 2D:** frame-indexed drawing for moving objects and scene effects. Animation is derived from the Remotion frame number, not wall-clock time.
 
