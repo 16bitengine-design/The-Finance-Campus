@@ -294,5 +294,14 @@
         }
       ]
     }
+  ],
+  "visual_style": "dark_cinematic_amber_psychological_storytelling",
+  "visual_palette": [
+    "near_black",
+    "charcoal",
+    "deep_brown",
+    "amber",
+    "gold",
+    "warm_white"
   ]
 }
