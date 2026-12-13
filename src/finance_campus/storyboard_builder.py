@@ -1,4 +1,4 @@
-"""Turn an approved financial script into a visual whiteboard storyboard."""
+"""Turn an approved financial script into a psychological-finance cinematic storyboard."""
 from __future__ import annotations
 
 import hashlib
@@ -353,9 +353,23 @@ def build_storyboard(
     for index, (section, title) in enumerate(SECTION_ORDER):
         narration = str(script["sections"][section]).strip()
         (visual_objects, visual_relationship, matched_terms) = _visual_types(narration, section)
+        normalized = narration.casefold()
+        if any(term in normalized for term in ("comparison", "status", "keeping up", "approval")):
+            psychological_angle = "status_pressure_and_social_comparison"
+        elif any(term in normalized for term in ("impulse", "temptation", "buy now", "emotional spending")):
+            psychological_angle = "impulse_control_and_emotional_spending"
+        elif any(term in normalized for term in ("debt", "loan", "repayment", "borrow")):
+            psychological_angle = "debt_stress_and_avoidance"
+        elif any(term in normalized for term in ("fear", "scarcity", "insecurity", "worry")):
+            psychological_angle = "scarcity_mindset_and_financial_fear"
+        elif any(term in normalized for term in ("habit", "discipline", "consistent", "routine")):
+            psychological_angle = "habits_discipline_and_self_trust"
+        else:
+            psychological_angle = "money_beliefs_and_personal_agency"
         scenes.append({
-            "visual_style": "minimalist_2d_cinematic_cartoon_storytelling",
-            "palette": ["warm_brown", "beige", "cream", "charcoal", "muted_caramel"],
+            "visual_style": "dark_cinematic_amber_psychological_storytelling",
+            "palette": ["near_black", "charcoal", "deep_brown", "amber", "gold", "warm_white"],
+            "psychological_angle": psychological_angle,
             "character_performance_required": True,
             "narration_synchronized_action_required": True,
             "id": section.replace("_", "-"),
@@ -402,8 +416,10 @@ def build_storyboard(
         "elements": disclaimer_elements,
     })
     return {
-        "visual_style": "minimalist_2d_cinematic_cartoon_storytelling",
-        "visual_palette": ["warm_brown", "beige", "cream", "charcoal", "muted_caramel"],
+        "visual_style": "dark_cinematic_amber_psychological_storytelling",
+        "visual_palette": ["near_black", "charcoal", "deep_brown", "amber", "gold", "warm_white"],
+        "narrative_voice": "preacher_motivator_statesperson_hero_villain_strategist_general_entrepreneur",
+        "psychological_finance": True,
         "title": str(script["title"]).strip(),
         "canvas": {"width": width, "height": height},
         "scenes": scenes,
