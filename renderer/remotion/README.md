@@ -30,15 +30,17 @@ The included composition is an integration smoke-test, not an approved productio
 Remotion rendering is not yet connected to the Python production pipeline or Kokoro audio. The legacy renderer remains active until the hybrid renderer passes end-to-end tests and human visual review.
 
 
-## Official visual art direction: cinematic 2D cartoon storytelling
+## Official visual identity: dark cinematic psychological finance
 
-The official style is minimalist 2D cinematic cartoon storytelling, using expressive rounded characters, bold dark outlines, distinctive silhouettes, warm brown/beige/cream/charcoal tones, and detailed atmospheric illustrated environments. Multi-character scenes are encouraged when the narrative calls for them. Characters must perform the narrated action and physically interact with story props.
+The entire channel uses dark cinematic animated storytelling: near-black, charcoal and deep-brown environments; glowing amber/gold character linework; dramatic spotlights, soft haze, floating embers and bold warm-white/yellow captions. Characters are expressive, consistent across scenes and actively perform the narrated action. Use symbolic metaphors (collars, chains, cages, mirrors, storms, shields, battlefields, stairs and open doors) to make psychological money patterns visible.
 
-The `FinanceCampusCinematicCartoon` composition is the direction-setting prototype. Preview it with:
+The editorial subject is finance through human psychology: identity, scarcity, status, comparison, impulse, debt avoidance, habits, discipline, self-trust and agency. Narration fuses preacher-like conviction, motivational energy, statesperson-like rhetoric, superheroic agency, villain-strategist intensity, general-like command and entrepreneurial ownership. It must remain educational, evidence-led, nonpartisan and non-shaming.
+
+Render the direction-setting composition with:
 
 ```bash
 npm run studio
-npm run render:cinematic
+npm run render:psychological
 ```
 
-A full-scene still at frame zero is not acceptable. Actions, expressions, prop movement and scene transitions must unfold over time and be aligned to the narration. The sample remains a visual prototype until the Python/Kokoro production pipeline is connected and the rendered result passes human review.
+The production storyboard and Pillow/FFmpeg renderer also carry the new style identifier and apply a deterministic dark/amber cinematic grade. The Remotion composition is still a visual prototype until its animation beats are aligned with actual Kokoro narration and reviewed. No publishing is enabled by this change.
