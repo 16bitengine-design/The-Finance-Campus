@@ -1,8 +1,12 @@
 # Implementation status and release boundaries
 
-Last reviewed: 2026-11-22
+Last reviewed: 2026-12-13
 
 This document distinguishes code that exists from integrations that have been exercised successfully. A workflow file, configuration flag or successful unit test is not proof that a live external integration works.
+
+## Visual and editorial direction update (in progress)
+
+The approved creative direction is dark cinematic psychological-finance storytelling. The new brand palette, script voice, storyboard metadata, Python cinematic grade and Remotion composition have been committed on the open visual-identity pull request. CI and a rendered sample must pass and be visually inspected before this direction is marked production-operational. The earlier warm-room cartoon and whiteboard standards are superseded. Publishing remains disabled.
 
 ## Consolidated GitHub Actions layout
 
