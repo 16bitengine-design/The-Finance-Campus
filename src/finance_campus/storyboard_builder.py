@@ -317,6 +317,26 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "stride": .075,
         }
 
+    # Add a supporting actor only when the narration describes social influence
+    # or another person's behaviour; otherwise keep the scene focused.
+    social_cues = (
+        "friend", "friends", "family", "people", "everyone", "others",
+        "social", "comparison", "pressure", "partner", "children",
+        "colleague", "colleagues", "employer", "boss",
+    )
+    if any(term in text.casefold() for term in social_cues):
+        supporting = _element(
+            "person", width * .68, height * .27, width * .23, height * .38,
+            "gold", .55,
+        )
+        supporting["character_id"] = "finance-campus-supporting-character"
+        supporting["skin_tone"] = "#6F4938"
+        supporting["hair_color"] = "#4A3026"
+        supporting["outfit_color"] = "#E8755D"
+        supporting["pose"] = "concerned"
+        supporting["expression"] = "worried"
+        elements.append(supporting)
+
     # The scene title is deliberately kept above the reserved caption area.
     elements.append({
         "type": "text", "x": round(width*.08), "y": round(height*.83),
@@ -373,8 +393,8 @@ def build_storyboard(
         else:
             psychological_angle = "money_beliefs_and_personal_agency"
         scenes.append({
-            "visual_style": "dark_cinematic_amber_psychological_storytelling",
-            "palette": ["near_black", "charcoal", "deep_brown", "amber", "gold", "warm_white"],
+            "visual_style": "bright_2d_cartoon_explainer",
+            "palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
             "psychological_angle": psychological_angle,
             "character_performance_required": True,
             "narration_synchronized_action_required": True,
@@ -424,7 +444,7 @@ def build_storyboard(
     })
     return {
         "visual_style": "dark_cinematic_amber_psychological_storytelling",
-        "visual_palette": ["near_black", "charcoal", "deep_brown", "amber", "gold", "warm_white"],
+        "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
         "narrative_voice": "preacher_motivator_statesperson_hero_villain_strategist_general_entrepreneur",
         "psychological_finance": True,
         "title": str(script["title"]).strip(),
