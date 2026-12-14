@@ -107,7 +107,7 @@ def produce_video_from_script(
     transition_seconds: float = 0.25,
     scene_tail_seconds: float = 0.35,
     pipeline_factory: Any = None,
-    renderer_backend: str = "python",
+    renderer_backend: str = "remotion",
 ) -> dict[str, Any]:
     """Validate, storyboard, narrate, render and quality-gate one approved script.
 
