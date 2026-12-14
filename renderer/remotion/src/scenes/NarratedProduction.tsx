@@ -44,8 +44,12 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
   const handTarget = action.interaction_target;
-  const targetX = handTarget ? (handTarget.x - px) / width * 220 : 165;
-  const targetY = handTarget ? (handTarget.y - py) / height * 420 : 235 + gesture;
+  const reachTrack = action.interaction_animation;
+  const reachProgress = reachTrack ? interpolate(frame, [reachTrack.start_frame, reachTrack.end_frame], [0, 1], clamp) : 1;
+  const finalX = handTarget ? (handTarget.x - px) / width * 220 : 165;
+  const finalY = handTarget ? (handTarget.y - py) / height * 420 : 235 + gesture;
+  const targetX = 165 + (finalX - 165) * reachProgress;
+  const targetY = 300 + (finalY - 300) * reachProgress;
   return (
     <g transform={`translate(${px} ${py}) scale(${width / 220} ${height / 420})`} opacity={progress}>
       <ellipse cx="110" cy="405" rx="82" ry="12" fill={AMBER} opacity=".22"/>
@@ -97,9 +101,10 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
     </g>;
   }
   if (action.type === "circle" || action.type === "coin") {
+    const radius = action.r ?? Math.min(w, h) / 2;
     return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="7" fill="#241607">
-      <circle r={action.r ?? Math.min(w, h) / 2 || 30} fill={color}/>
-      <circle r={Math.max(8, (action.r ?? 30) * .55)} fill="none" stroke={CREAM} strokeWidth="4"/>
+      <circle r={radius || 30} fill={color}/>
+      <circle r={Math.max(8, (radius || 30) * .55)} fill="none" stroke={CREAM} strokeWidth="4"/>
     </g>;
   }
   if (action.type === "person") return null;
@@ -150,19 +155,19 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
     : <g opacity={reveal}><Prop action={action} frame={frame}/></g>;
 };
 
-const SceneTrackView: React.FC<{ scene: SceneTrack }> = ({ scene }) => {
+const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
   const frame = useCurrentFrame();
   const flicker = 0.94 + Math.sin(frame / 19) * 0.025;
   return <AbsoluteFill>
-    <svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet"
+    <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
       <defs>
         <radialGradient id="scene-glow"><stop offset="0%" stopColor={GOLD} stopOpacity=".25"/><stop offset="100%" stopColor={GOLD} stopOpacity="0"/></radialGradient>
         <linearGradient id="scene-floor" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#17100B"/><stop offset="100%" stopColor={DARK}/></linearGradient>
       </defs>
       <rect width="1080" height="1920" fill={DARK}/>
-      <ellipse cx="540" cy="720" rx="590" ry="900" fill="url(#scene-glow)" opacity={flicker}/>
-      <path d="M0 1420 Q540 1300 1080 1420 V1920 H0Z" fill="url(#scene-floor)"/>
+      <ellipse cx={coordinateWidth / 2} cy={coordinateHeight * .42} rx={coordinateWidth * .55} ry={coordinateHeight * .5} fill="url(#scene-glow)" opacity={flicker}/>
+      <path d={`M0 ${coordinateHeight * .74} Q${coordinateWidth / 2} ${coordinateHeight * .68} ${coordinateWidth} ${coordinateHeight * .74} V${coordinateHeight} H0Z`} fill="url(#scene-floor)"/>
       {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
     </svg>
   </AbsoluteFill>;
@@ -186,7 +191,7 @@ export const NarratedProduction: React.FC<Props> = ({ manifest, audioSrc }) => (
   <AbsoluteFill style={{ background: DARK }}>
     {manifest.scenes.map((scene) => (
       <Sequence key={scene.id} from={scene.start_frame} durationInFrames={scene.duration_frames}>
-        <SceneTrackView scene={scene}/>
+        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height}/>
       </Sequence>
     ))}
     <Audio src={staticFile(audioSrc)} />
