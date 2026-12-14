@@ -1,4 +1,4 @@
-name: Daily researched topic replenishment
+name: Four-day researched topic replenishment
 
 on:
   schedule:
@@ -20,7 +20,7 @@ on:
         type: choice
         options: [short, long]
       target:
-        description: "Number of new topics to attempt each day"
+        description: "Maximum number of new topics to attempt in this refresh"
         required: false
         default: "20"
 
