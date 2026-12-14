@@ -74,6 +74,12 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "green", "gold")[variation % 3]
     person = _element("person", width * .08 + shift_x, height * .19 + shift_y, width * .30, height * .43, accent, .15)
+    # Original recurring Finance Campus guide; deliberately distinct from the
+    # reference video's mascot and built from our own vector shapes in Remotion.
+    person["character_id"] = "finance-campus-guide"
+    person["skin_tone"] = "#965F45"
+    person["hair_color"] = "#30221E"
+    person["outfit_color"] = "#2879B8"
     character_direction = {
         "relatable_financial_problem": ("worried", "worried"),
         "escalating_real_world_stakes": ("overwhelmed", "overwhelmed"),
