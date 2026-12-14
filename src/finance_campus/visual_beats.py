@@ -79,6 +79,8 @@ def enrich_storyboard_with_visual_beats(
             start = round(index * beat_seconds, 3)
             if start >= duration:
                 break
+            if duration - start < 0.65:
+                continue
             end = round(min(duration, start + beat_seconds), 3)
             sentence = sentences[index % len(sentences)]
             pose, expression = _pose_for(sentence, index)
