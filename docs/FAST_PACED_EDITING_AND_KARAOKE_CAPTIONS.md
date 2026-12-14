@@ -16,10 +16,12 @@ slow slideshow-like scene pacing and paragraph-style subtitle blocks.
 - Keep the visual event connected to the exact narration being spoken.
 - Avoid holding a fully composed illustration unchanged while a long paragraph is read.
 
-The manifest-driven Remotion renderer applies a two-second camera-shot rhythm, cycling
-through wide, character-focused, detail-focused and counter-shot framings. Storyboard
-authors must still supply meaningful character performances and prop/action changes;
-the camera system is an editing layer, not a replacement for authored visual storytelling.
+The Remotion renderer does not run an automatic zoom/reframing loop. It uses
+progressive character and prop animation, authored room-versus-graphic environments,
+and short graphic-wipe transitions between storyboard scenes. Storyboard authors must
+supply meaningful character performances and prop/action changes tied to the narration.
+A camera move is allowed only when it clarifies the action; it must never be used to
+pretend that an unchanged illustration is animated.
 
 ## Captions
 
