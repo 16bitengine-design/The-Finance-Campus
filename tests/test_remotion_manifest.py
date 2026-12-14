@@ -1,8 +1,6 @@
-from pathlib import Path
-
 import pytest
 
-from finance_campus.remotion_manifest import build_remotion_manifest, read_caption_cues, write_remotion_manifest
+from finance_campus.remotion_manifest import (\n    build_remotion_manifest,\n    read_caption_cues,\n    write_remotion_manifest,\n)
 
 
 def _inputs(tmp_path):
