@@ -295,3 +295,35 @@ def test_story_scenes_include_filled_room_planes_window_and_work_surface():
         assert any(item["color"] == "navy" for item in filled)
         assert any(item["color"] == "white" for item in filled)
         assert any(item["color"] == "gold" for item in filled)
+
+
+
+def test_social_pressure_scenes_add_an_original_supporting_character():
+    script = _script()
+    script["sections"]["relatable_financial_problem"] = (
+        "Friends pressure a worker to spend money to keep up with everyone else."
+    )
+    storyboard = build_storyboard(
+        script, video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    people = [
+        item for item in storyboard["scenes"][0]["elements"]
+        if item["type"] == "person"
+    ]
+    assert len(people) >= 2
+    assert people[0]["character_id"] == "finance-campus-guide"
+    assert any(
+        item.get("character_id") == "finance-campus-supporting-character"
+        for item in people
+    )
+
+
+def test_storyboard_authors_graphic_interludes_for_explanation_and_close():
+    storyboard = build_storyboard(
+        _script(), video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    assert storyboard["scenes"][2]["environment"] == "graphic"
+    assert storyboard["scenes"][5]["environment"] == "graphic"
+    assert storyboard["scenes"][0]["environment"] == "room"
