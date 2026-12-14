@@ -57,11 +57,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: renderer/remotion/package-lock.json
       - name: Install Remotion renderer dependencies
         working-directory: renderer/remotion
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -86,7 +84,7 @@ jobs:
             "$SCRIPT_PATH" artifacts/kokoro \
             --format "$VIDEO_FORMAT" \
             --voice "$KOKORO_VOICE" --device cpu \
-            --fps 30 --draw-fps 24 --transition-seconds 0.25 \\
+            --fps 30 --draw-fps 24 --transition-seconds 0.25 \
             --renderer-backend "$RENDERER_BACKEND"
       - name: Verify quality-approved production manifest and media
         run: |
@@ -127,7 +125,6 @@ jobs:
                        "captions.srt", "finance-campus-video.mp4", "description.txt",
                        "visual-review-contact-sheet.jpg", "post-metadata.json", "tiktok-caption.txt",
                        "remotion-render-manifest.json"):
-
               path = root / name
               assert path.is_file() and path.stat().st_size > 0, f"Missing artifact: {path}"
           print(json.dumps({"status": manifest["status"], "voice": manifest["voice"],
