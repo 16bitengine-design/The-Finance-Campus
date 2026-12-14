@@ -99,15 +99,16 @@ jobs:
             --renderer-backend "$RENDERER_BACKEND"
       - name: Verify quality-approved production manifest and media
         run: |
-          python - <<'PY'
+          EXPECTED_RENDERER_BACKEND="${{ inputs.renderer_backend || 'remotion' }}" python - <<'PY'
           import json
+          import os
           from pathlib import Path
 
           root = Path("artifacts/kokoro")
           manifest = json.loads((root / "production-manifest.json").read_text(encoding="utf-8"))
           assert manifest["status"] == "awaiting_visual_review", manifest["quality_errors"]
           assert manifest["technical_quality_approved"] is True
-          assert manifest["renderer_backend"] == "${{ inputs.renderer_backend }}"
+          assert manifest["renderer_backend"] == os.environ["EXPECTED_RENDERER_BACKEND"]
           assert manifest["human_visual_review_required"] is True
           stages = manifest["stages"]
           metadata = json.loads((root / "post-metadata.json").read_text(encoding="utf-8"))
