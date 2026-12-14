@@ -17,6 +17,7 @@ from finance_campus.post_metadata import generate_post_metadata
 from finance_campus.quality_gates import validate_video_package
 from finance_campus.related_videos import attach_related_video
 from finance_campus.remotion_manifest import build_remotion_manifest, write_remotion_manifest
+from finance_campus.remotion_renderer import render_remotion_video
 from finance_campus.research_pipeline import is_approved_research_url
 from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
@@ -106,12 +107,15 @@ def produce_video_from_script(
     transition_seconds: float = 0.25,
     scene_tail_seconds: float = 0.35,
     pipeline_factory: Any = None,
+    renderer_backend: str = "python",
 ) -> dict[str, Any]:
     """Validate, storyboard, narrate, render and quality-gate one approved script.
 
     Publishing is intentionally outside this function and remains disabled until
     separate platform authorization and end-to-end publication checks are approved.
     """
+    if renderer_backend not in {"python", "remotion"}:
+        raise ValueError("renderer_backend must be python or remotion")
     related_video = attach_related_video(script)
     report = validate_script(script)
     if not report.passed:
@@ -177,16 +181,23 @@ def produce_video_from_script(
     remotion_manifest_path = write_remotion_manifest(
         remotion_manifest, destination / "remotion-render-manifest.json",
     )
-    video_path = render_video(
-        timed_storyboard,
-        destination / "finance-campus-video.mp4",
-        video_format=video_format,
-        fps=fps,
-        draw_fps=draw_fps,
-        audio_path=narration["audio_path"],
-        captions_path=narration["captions_path"],
-        transition_seconds=transition_seconds,
-    )
+    if renderer_backend == "remotion":
+        video_path = render_remotion_video(
+            remotion_manifest,
+            audio_path=narration["audio_path"],
+            output_path=destination / "finance-campus-video.mp4",
+        )
+    else:
+        video_path = render_video(
+            timed_storyboard,
+            destination / "finance-campus-video.mp4",
+            video_format=video_format,
+            fps=fps,
+            draw_fps=draw_fps,
+            audio_path=narration["audio_path"],
+            captions_path=narration["captions_path"],
+            transition_seconds=transition_seconds,
+        )
     media = _probe_video(video_path, video_format=video_format)
     final_video_report = validate_final_video(
         video_path, video_format=video_format, expected_fps=fps,
@@ -310,6 +321,7 @@ def produce_video_from_script(
         },
         "voice": voice,
         "video_format": video_format,
+        "renderer_backend": renderer_backend,
         "sources": sources,
         "related_video": related_video,
         "narration": narration,
