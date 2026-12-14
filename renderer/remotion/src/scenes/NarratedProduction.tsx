@@ -10,7 +10,7 @@ type Action = {
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; color?: string; label?: string; pose?: string; expression?: string;
   fill?: boolean; start_frame?: number; draw_frames?: number; motion?: Motion;
-  character_id?: string; skin_tone?: string; hair_color?: string; outfit_color?: string;
+  character_id?: string; skin_tone?: string; hair_color?: string; outfit_color?: string; interaction?: string;
   interaction_target?: { x: number; y: number };
   interaction_animation?: { start_frame: number; end_frame: number };
   walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
@@ -148,7 +148,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
   }
   if (action.type === "person" || action.type === "character") return null;
   if (action.type === "rect") {
-    const fill = action.fill ? colorOf(action.color, "#E5F3F7") : "rgba(255,255,255,.28)";
+    const fillPalette: Record<string, string> = { navy: "#D8EDF4", green: "#B9DED7", gold: "#FCE8A8", white: "#FFFFFF", black: "#E6E9ED" };\n    const fill = action.fill ? (fillPalette[action.color ?? ""] ?? "#E5F3F7") : "rgba(255,255,255,.28)";
     return <rect x={tx} y={ty} width={w} height={h} rx="12" fill={fill} {...outline}/>;
   }
   if (action.type === "wallet") {
@@ -241,7 +241,7 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const start = action.start_frame ?? 0;
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
-  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);
+  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);\n  const ox = action.x ?? action.cx ?? action.x1 ?? 0;\n  const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal}/>
     : <g opacity={reveal} transform={`translate(${(1-pop)*8} ${(1-pop)*8}) scale(${pop})`}><Prop action={action} frame={frame}/></g>;
