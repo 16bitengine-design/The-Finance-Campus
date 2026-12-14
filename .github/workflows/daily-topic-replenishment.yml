@@ -20,9 +20,9 @@ on:
         type: choice
         options: [short, long]
       target:
-        description: "Maximum number of new topics to attempt in this refresh"
+        description: "Number of new topics to attempt (keep between 5 and 10)"
         required: false
-        default: "20"
+        default: "8"
 
 permissions:
   contents: write
@@ -74,9 +74,10 @@ jobs:
         if: ${{ steps.cadence.outputs.run_refresh == 'true' }}
         id: refresh
         env:
-          TOPIC_TARGET: ${{ github.event.inputs.target || '20' }}
+          TOPIC_TARGET: ${{ github.event.inputs.target || '8' }}
         run: |
           mkdir -p production/reports
+          if ! [[ "$TOPIC_TARGET" =~ ^([5-9]|10)$ ]]; then echo "TOPIC_TARGET must be between 5 and 10."; exit 1; fi
           set +e
           python -m finance_campus.cli refresh-topics production/topic-library.json --target "$TOPIC_TARGET" > production/reports/topic-refresh-report.json 2>&1
           status=$?
