@@ -142,7 +142,7 @@ def build_remotion_manifest(
         "schema_version": 1,
         "renderer": "remotion",
         "brand": "The Finance Campus",
-        "visual_style": "dark_cinematic_amber_psychological_storytelling",
+        "visual_style": "bright_2d_cartoon_explainer",
         "fps": fps,
         "width": width,
         "height": height,
