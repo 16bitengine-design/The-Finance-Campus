@@ -4,20 +4,23 @@ brand:
   slogan: "Learn. Apply. Grow."
   language: "en"
   palette:
-    background: "#07080C"
-    charcoal: "#17100B"
-    amber: "#F49A24"
-    gold: "#FFC247"
-    warm_white: "#FFF5DF"
+    background: "#D9F0F5"
+    charcoal: "#263746"
+    amber: "#F47762"
+    gold: "#FFD34E"
+    warm_white: "#FFF7E8"
+    teal: "#28A7A0"
+    blue: "#3977B8"
+    navy: "#243E68"
   visual_identity:
-    primary_style: "dark cinematic psychological-finance animation with glowing amber characters and symbolic storytelling"
-    illustration: "off-screen Kokoro narration with expressive glowing amber characters, symbolic financial-psychology scenes, animated props, dramatic lighting and kinetic captions; never show a presenter or narrator avatar"
+    primary_style: "bright 2D cartoon explainer animation with expressive characters, furnished environments and colorful financial storytelling"
+    illustration: "off-screen Kokoro narration with original cartoon characters that act out the lesson, expressive faces and gestures, illustrated financial props, furnished pastel-blue settings, graphic interludes and bold outlined display words; never show a static presenter or narrator avatar"
     recurring_characters: true
     visible_presenter: false
     narration_mode: off-screen voice only
     consistent_character_design: true
-    typography: "bold cinematic typography with warm-white and gold captions, highly readable and consistent"
-    transitions: "cinematic match cuts, motivated camera movement, dramatic reveals and narration-synchronized transitions"
+    typography: "bold playful display typography with thick dark outlines, strong shadows and high-contrast yellow, white, coral and teal emphasis"
+    transitions: "fast purposeful scene cuts, graphic wipes, object-led transitions, animated prop reveals and narration-synchronized character actions"
   prohibited_visuals:
     - "graduation caps"
     - "graduation gowns"
