@@ -8,6 +8,17 @@ on:
       - 'renderer/remotion/src/Root.tsx'
       - 'examples/sample-video-pay-yourself-first.json'
       - '.github/workflows/production-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/finance_campus/narration.py'
+      - 'src/finance_campus/remotion_manifest.py'
+      - 'src/finance_campus/remotion_renderer.py'
+      - 'src/finance_campus/production_pipeline.py'
+      - 'renderer/remotion/src/scenes/NarratedProduction.tsx'
+      - 'renderer/remotion/src/Root.tsx'
+      - 'examples/sample-video-pay-yourself-first.json'
+      - '.github/workflows/production-validation.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -47,7 +58,7 @@ permissions:
 
 jobs:
   produce:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'kokoro' }}
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'kokoro') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -75,10 +86,10 @@ jobs:
         run: python -m pip install -e ".[dev,tts]"
       - name: Produce the complete narrated video with real Kokoro
         env:
-          SCRIPT_PATH: ${{ inputs.script_path }}
-          VIDEO_FORMAT: ${{ inputs.format }}
-          KOKORO_VOICE: ${{ inputs.voice }}
-          RENDERER_BACKEND: ${{ inputs.renderer_backend }}
+          SCRIPT_PATH: ${{ inputs.script_path || 'examples/sample-video-pay-yourself-first.json' }}
+          VIDEO_FORMAT: ${{ inputs.format || 'short' }}
+          KOKORO_VOICE: ${{ inputs.voice || 'af_heart' }}
+          RENDERER_BACKEND: ${{ inputs.renderer_backend || 'remotion' }}
         run: |
           python -m finance_campus.cli produce-video \
             "$SCRIPT_PATH" artifacts/kokoro \
