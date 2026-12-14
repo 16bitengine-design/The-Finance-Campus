@@ -443,7 +443,7 @@ def build_storyboard(
         "elements": disclaimer_elements,
     })
     return {
-        "visual_style": "dark_cinematic_amber_psychological_storytelling",
+        "visual_style": "bright_2d_cartoon_explainer",
         "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
         "narrative_voice": "preacher_motivator_statesperson_hero_villain_strategist_general_entrepreneur",
         "psychological_finance": True,
