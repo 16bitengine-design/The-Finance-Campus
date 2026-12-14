@@ -59,6 +59,15 @@ visual_identity:
     - "storms and spotlights for pressure and attention"
     - "battlefields and shields for disciplined decision-making"
     - "stairs, doors and horizons for realistic financial progress"
+copyright:
+  default_policy: "clean_room_original_creation"
+  prohibit_third_party_source_code_reuse: true
+  prohibit_protected_character_or_scene_replication: true
+  prohibit_living_person_voice_or_style_imitation: true
+  require_commercial_use_rights_for_all_assets: true
+  require_asset_provenance_register: true
+  fail_release_on_unknown_or_noncommercial_rights: true
+  require_human_final_rights_review: true
 production:
   minimum_video_duration_seconds: 150
   shorts_target_seconds: [150, 180]
