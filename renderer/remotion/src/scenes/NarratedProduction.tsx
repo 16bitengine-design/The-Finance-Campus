@@ -4,18 +4,20 @@ import {
 } from "remotion";
 
 type CaptionCue = { start_seconds: number; end_seconds: number; text: string };
+type Motion = { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
 type Action = {
   type: string; x?: number; y?: number; width?: number; height?: number;
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; color?: string; label?: string; pose?: string; expression?: string;
-  start_frame?: number; draw_frames?: number;
-  motion?: { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
+  fill?: boolean; start_frame?: number; draw_frames?: number; motion?: Motion;
+  character_id?: string; skin_tone?: string; hair_color?: string; outfit_color?: string;
   interaction_target?: { x: number; y: number };
   interaction_animation?: { start_frame: number; end_frame: number };
+  walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
 };
 type SceneTrack = {
   id: string; start_frame: number; duration_frames: number;
-  narration: string; actions: Action[];
+  narration: string; visual_intent?: string; actions: Action[];
 };
 type Manifest = {
   schema_version: number; fps: number; width: number; height: number;
@@ -24,58 +26,85 @@ type Manifest = {
 };
 type Props = { manifest: Manifest; audioSrc: string };
 
-const GOLD = "#FFC247";
-const AMBER = "#F49A24";
-const HOT = "#FFE08A";
-const CREAM = "#FFF5DF";
-const DARK = "#07080C";
+const INK = "#263746";
+const WHITE = "#FFFFFF";
+const YELLOW = "#FFD34E";
+const CORAL = "#F47762";
+const TEAL = "#28A7A0";
+const BLUE = "#3977B8";
+const NAVY = "#243E68";
+const CREAM = "#FFF7E8";
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+
+const colors: Record<string, string> = {
+  navy: NAVY, green: TEAL, gold: YELLOW, white: WHITE, black: INK,
+  coral: CORAL, blue: BLUE, teal: TEAL,
+};
+const colorOf = (name?: string, fallback = YELLOW) => colors[name ?? ""] ?? fallback;
 
 const Character: React.FC<{ action: Action; frame: number; progress: number }> = ({ action, frame, progress }) => {
   const x = action.x ?? 100, y = action.y ?? 100;
   const width = action.width ?? 240, height = action.height ?? 440;
-  const motion = action.motion;
-  const move = motion
-    ? interpolate(frame, [motion.start_frame, motion.end_frame], [0, 1], clamp)
+  const local = Math.max(0, frame - (action.start_frame ?? 0));
+  const bob = Math.sin(local / 8) * 3;
+  const walk = action.walk_cycle
+    ? interpolate(frame, [action.walk_cycle.start_frame, action.walk_cycle.end_frame], [0, 1], clamp)
     : 0;
-  const px = motion ? motion.from_x + (motion.to_x - motion.from_x) * move : x;
-  const py = motion ? motion.from_y + (motion.to_y - motion.from_y) * move : y;
-  const local = frame - (action.start_frame ?? 0);
-  const gesture = Math.sin(Math.max(0, local) / 13) * 7;
-  const relieved = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
+  const walking = Boolean(action.walk_cycle) && frame >= (action.walk_cycle?.start_frame ?? Infinity) &&
+    frame <= (action.walk_cycle?.end_frame ?? -Infinity);
+  const legSwing = walking ? Math.sin(walk * Math.PI * 2 * 2) * 13 : 0;
+  const outfit = action.outfit_color ?? colorOf(action.color, BLUE);
+  const skin = action.skin_tone ?? "#9A6248";
+  const hair = action.hair_color ?? "#34251F";
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
-  const handTarget = action.interaction_target;
-  const reachTrack = action.interaction_animation;
-  const reachProgress = reachTrack ? interpolate(frame, [reachTrack.start_frame, reachTrack.end_frame], [0, 1], clamp) : 1;
-  const finalX = handTarget ? (handTarget.x - px) / width * 220 : 165;
-  const finalY = handTarget ? (handTarget.y - py) / height * 420 : 235 + gesture;
-  const targetX = 165 + (finalX - 165) * reachProgress;
-  const targetY = 300 + (finalY - 300) * reachProgress;
+  const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
+  const reaching = ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
+  const target = action.interaction_target;
+  const reachProgress = action.interaction_animation
+    ? interpolate(frame, [action.interaction_animation.start_frame, action.interaction_animation.end_frame], [0, 1], clamp)
+    : 0;
+  const handX = target ? 112 + ((target.x - x) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
+  const handY = target ? 286 + ((target.y - y) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
   return (
-    <g transform={`translate(${px} ${py}) scale(${width / 220} ${height / 420})`} opacity={progress}>
-      <ellipse cx="110" cy="405" rx="82" ry="12" fill={AMBER} opacity=".22"/>
-      <path d="M68 214 Q110 192 152 214 L169 330 L145 378 L75 378 L51 330Z"
-        fill="#17100B" stroke={GOLD} strokeWidth="7" strokeLinejoin="round"/>
-      <path d="M84 224 L110 255 L136 224 L127 350 L93 350Z" fill="#4A2B12" stroke={AMBER} strokeWidth="4"/>
-      <path d="M75 365 L65 402 L99 402 L110 365 L126 365 L139 402 L174 402 L145 350"
-        fill="#100C0A" stroke={GOLD} strokeWidth="7" strokeLinejoin="round"/>
-      <path d={`M68 235 Q35 265 48 310 L${Math.max(10, targetX)} ${Math.min(350, targetY)}`}
-        fill="none" stroke={GOLD} strokeWidth="17" strokeLinecap="round"/>
-      <path d={`M152 235 Q185 260 178 300 L${Math.min(210, targetX + 8)} ${Math.min(350, targetY + 8)}`}
-        fill="none" stroke={GOLD} strokeWidth="17" strokeLinecap="round"/>
-      <path d="M48 310 l-10 12 m10 -12 l14 2 M178 300 l-9 12 m9 -12 l13 2"
-        fill="none" stroke={HOT} strokeWidth="8" strokeLinecap="round"/>
-      <circle cx="110" cy="126" r="78" fill="#21150D" stroke={GOLD} strokeWidth="8"/>
-      <path d="M37 116 Q40 42 108 44 Q174 40 185 112 Q148 78 110 84 Q69 84 37 116Z"
-        fill="#100C0A" stroke={AMBER} strokeWidth="5"/>
-      <path d={worried ? "M70 119 Q85 105 99 119 M122 119 Q137 105 151 119" : "M70 118 Q85 124 99 118 M122 118 Q137 124 151 118"}
-        fill="none" stroke={HOT} strokeWidth="6" strokeLinecap="round"/>
-      <circle cx="86" cy="139" r="6" fill={HOT}/><circle cx="137" cy="139" r="6" fill={HOT}/>
-      <path d={worried ? "M91 173 Q110 153 129 173" : relieved ? "M88 162 Q110 190 132 162" : "M92 170 Q110 179 128 170"}
-        fill="none" stroke={HOT} strokeWidth="6" strokeLinecap="round"/>
-      {worried && <path d="M48 145 Q35 160 49 174" fill="none" stroke={AMBER} strokeWidth="5"/>}
-      {relieved && <path d="M28 82 L12 67 M192 82 L208 67" stroke={HOT} strokeWidth="6" strokeLinecap="round"/>}
+    <g transform={`translate(${x} ${y + bob}) scale(${width / 220} ${height / 420})`} opacity={progress}>
+      <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".16"/>
+      {/* legs and bright trainers */}
+      <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
+        fill="#344A68" stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      <path d={`M${80-legSwing} 386 Q61 390 58 404 Q61 416 105 414 L111 405 L104 390Z`}
+        fill={WHITE} stroke={INK} strokeWidth="7"/>
+      <path d={`M${132+legSwing} 386 Q153 390 158 404 Q156 416 174 414 L178 405 L157 390Z`}
+        fill={WHITE} stroke={INK} strokeWidth="7"/>
+      <path d="M70 405 H104 M145 405 H171" stroke={CORAL} strokeWidth="6" strokeLinecap="round"/>
+      {/* torso, shirt and jacket */}
+      <path d="M68 190 Q110 172 152 190 L166 307 Q110 329 54 307Z"
+        fill={outfit} stroke={INK} strokeWidth="8" strokeLinejoin="round"/>
+      <path d="M93 190 L110 225 L127 190 L133 309 L87 309Z" fill={CREAM} stroke={INK} strokeWidth="5"/>
+      <path d="M109 225 L109 300" stroke={CORAL} strokeWidth="5"/>
+      {/* arms with animated gesture/reach */}
+      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, handX)} ${Math.min(365, handY)}`}
+        fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
+      <path d={`M152 211 Q184 231 179 273 L${Math.min(215, handX+5)} ${Math.min(365, handY+4)}`}
+        fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
+      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, handX)} ${Math.min(365, handY)} M152 211 Q184 231 179 273 L${Math.min(215, handX+5)} ${Math.min(365, handY+4)}`}
+        fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
+      <circle cx={handX} cy={handY} r="15" fill={skin} stroke={INK} strokeWidth="6"/>
+      <circle cx={Math.min(215, handX+5)} cy={Math.min(365, handY+4)} r="14" fill={skin} stroke={INK} strokeWidth="6"/>
+      {/* neck and oversized expressive face */}
+      <rect x="94" y="160" width="32" height="44" rx="12" fill={skin} stroke={INK} strokeWidth="6"/>
+      <circle cx="110" cy="111" r="78" fill={skin} stroke={INK} strokeWidth="8"/>
+      <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
+        fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      <path d={worried ? "M66 101 Q82 87 98 101 M123 101 Q140 87 155 101" : "M66 100 Q82 108 98 100 M123 100 Q140 108 155 100"}
+        fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
+      <ellipse cx="83" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
+      <ellipse cx="138" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
+      <circle cx="85" cy="126" r="4.5" fill={INK}/><circle cx="140" cy="126" r="4.5" fill={INK}/>
+      <path d={worried ? "M88 164 Q110 145 132 164" : happy ? "M82 151 Q110 187 138 151" : "M91 163 Q110 170 129 163"}
+        fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round"/>
+      {worried && <path d="M49 83 L65 89 M155 89 L171 82" stroke={INK} strokeWidth="5" strokeLinecap="round"/>}
+      {happy && <path d="M24 70 L12 58 M194 70 L207 58" stroke={YELLOW} strokeWidth="8" strokeLinecap="round"/>}
     </g>
   );
 };
@@ -84,152 +113,212 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
   const x = action.x ?? action.cx ?? action.x1 ?? 0;
   const y = action.y ?? action.cy ?? action.y1 ?? 0;
   const w = action.width ?? 150, h = action.height ?? 100;
-  const color = action.color === "gold" ? GOLD : action.color === "white" ? CREAM : AMBER;
+  const accent = colorOf(action.color, YELLOW);
   const motion = action.motion;
   const move = motion ? interpolate(frame, [motion.start_frame, motion.end_frame], [0, 1], clamp) : 0;
   const tx = motion ? motion.from_x + (motion.to_x - motion.from_x) * move : x;
   const ty = motion ? motion.from_y + (motion.to_y - motion.from_y) * move : y;
+  const outline = { stroke: INK, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   if (action.type === "text") {
-    return <text x={x} y={y} fill={color} fontSize={Math.max(24, Math.min(48, w / 7))}
-      fontWeight="900" textAnchor="middle">{action.text}</text>;
+    return <g>
+      <text x={x} y={y+5} textAnchor="start" fontFamily="Arial Black, Arial, sans-serif"
+        fontSize={Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={INK}
+        stroke={WHITE} strokeWidth="9" paintOrder="stroke">{action.text}</text>
+      <text x={x} y={y} textAnchor="start" fontFamily="Arial Black, Arial, sans-serif"
+        fontSize={Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={accent}
+        stroke={INK} strokeWidth="3" paintOrder="stroke">{action.text}</text>
+    </g>;
   }
   if (action.type === "line" || action.type === "arrow") {
-    const progress = interpolate(frame, [action.start_frame ?? 0, (action.start_frame ?? 0) + (action.draw_frames ?? 18)], [0, 1], clamp);
-    const x2 = action.x1! + (action.x2! - action.x1!) * progress;
-    const y2 = action.y1! + (action.y2! - action.y1!) * progress;
-    return <g stroke={color} strokeWidth="9" strokeLinecap="round" fill="none">
-      <path d={`M${action.x1} ${action.y1} L${x2} ${y2}`}/>
-      {action.type === "arrow" && progress > .85 && <path d={`M${x2-20} ${y2-14} L${x2} ${y2} L${x2-20} ${y2+14}`}/>}
+    const p = interpolate(frame, [action.start_frame ?? 0, (action.start_frame ?? 0)+(action.draw_frames ?? 18)], [0,1], clamp);
+    const ex = action.x1! + (action.x2! - action.x1!) * p;
+    const ey = action.y1! + (action.y2! - action.y1!) * p;
+    return <g fill="none" stroke={accent} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+      <path d={`M${action.x1} ${action.y1} L${ex} ${ey}`}/>
+      {action.type === "arrow" && p > .82 && <path d={`M${ex-22} ${ey-17} L${ex} ${ey} L${ex-22} ${ey+17}`} />}
     </g>;
   }
   if (action.type === "circle" || action.type === "coin") {
-    const radius = action.r ?? Math.min(w, h) / 2;
-    return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="7" fill="#241607">
-      <circle r={radius || 30} fill={color}/>
-      <circle r={Math.max(8, (radius || 30) * .55)} fill="none" stroke={CREAM} strokeWidth="4"/>
+    const r = action.r ?? Math.min(w,h)/2;
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <circle r={r || 30} fill={YELLOW}/>
+      <circle r={(r || 30)*.72} fill="#F4B83F" stroke="#D78C24" strokeWidth="4"/>
+      <text y={(r || 30)*.38} textAnchor="middle" fontSize={(r || 30)*.95} fontWeight="900" fill="#9C641B" stroke="none">$</text>
     </g>;
   }
-  if (action.type === "person") return null;
-  if (action.type === "wallet" || action.type === "money_note" || action.type === "bank") {
-    return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="7" fill="#201407">
-      <rect width={w} height={h} rx="16" fill="#1A120B"/>
-      <rect x="12" y="12" width={w-24} height={h-24} rx="10" fill="none" stroke={AMBER} strokeWidth="3"/>
-      <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.18} fill={color} stroke={GOLD}/>
-      <text x={w/2} y={h/2+10} textAnchor="middle" fontSize={Math.min(38,h*.35)} fill={DARK} stroke="none" fontWeight="900">{action.label ?? (action.type === "bank" ? "BANK" : "CASH")}</text>
+  if (action.type === "person" || action.type === "character") return null;
+  if (action.type === "rect") {
+    const fill = action.fill ? colorOf(action.color, "#E5F3F7") : "rgba(255,255,255,.28)";
+    return <rect x={tx} y={ty} width={w} height={h} rx="12" fill={fill} {...outline}/>;
+  }
+  if (action.type === "wallet") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect x="0" y={h*.22} width={w} height={h*.72} rx="22" fill="#E96D5B"/>
+      <path d={`M0 ${h*.42} Q${w*.45} ${h*.12} ${w} ${h*.4}`} fill="#FF9A70" stroke={INK} strokeWidth="7"/>
+      <rect x={w*.58} y={h*.48} width={w*.42} height={h*.28} rx="13" fill="#F8C64D"/>
+      <circle cx={w*.78} cy={h*.62} r="7" fill={INK} stroke="none"/>
+    </g>;
+  }
+  if (action.type === "money_note") {
+    return <g transform={`translate(${tx} ${ty}) rotate(-5 ${w/2} ${h/2})`} {...outline}>
+      <rect width={w} height={h} rx="10" fill="#6BC58B"/>
+      <rect x="9" y="9" width={w-18} height={h-18} rx="7" fill="none" stroke="#267C59" strokeWidth="4"/>
+      <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.23} fill="#D7F3C9" stroke="#267C59" strokeWidth="4"/>
+      <text x={w/2} y={h/2+9} textAnchor="middle" fontSize={Math.min(36,h*.38)} fontWeight="900" fill="#267C59" stroke="none">$</text>
     </g>;
   }
   if (action.type === "savings_jar") {
-    return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="8" fill="#211609">
-      <path d={`M${w*.3} 0 H${w*.7} V${h*.12} Q${w*.9} ${h*.2} ${w*.88} ${h*.42} L${w*.82} ${h*.94} Q${w*.5} ${h*1.08} ${w*.18} ${h*.94} L${w*.12} ${h*.42} Q${w*.1} ${h*.2} ${w*.3} ${h*.12}Z`} fill="#251809"/>
-      <path d={`M${w*.25} ${h*.55} Q${w*.5} ${h*.45} ${w*.75} ${h*.55}`} fill="none" stroke={AMBER} strokeWidth="5"/>
-      <text x={w/2} y={h*.8} textAnchor="middle" fontSize="22" fill={HOT} stroke="none" fontWeight="900">SAVE</text>
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect x={w*.27} y="0" width={w*.46} height={h*.14} rx="7" fill="#EFAF3C"/>
+      <path d={`M${w*.18} ${h*.15} Q${w*.08} ${h*.25} ${w*.12} ${h*.44} L${w*.18} ${h*.91} Q${w*.5} ${h*1.06} ${w*.82} ${h*.91} L${w*.88} ${h*.44} Q${w*.92} ${h*.25} ${w*.82} ${h*.15}Z`} fill="#A8E4DF" fillOpacity=".88"/>
+      <path d={`M${w*.24} ${h*.62} Q${w*.5} ${h*.52} ${w*.76} ${h*.62}`} fill="none" stroke="#329C91" strokeWidth="5"/>
+      <text x={w/2} y={h*.82} textAnchor="middle" fontSize={Math.max(16,h*.15)} fontWeight="900" fill="#21776F" stroke="none">SAVE</text>
+      <path d={`M${w*.42} ${h*.18} V${h*.26}`} stroke="#329C91" strokeWidth="5"/>
     </g>;
   }
   if (action.type === "house") {
-    return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="8" fill="#211609">
-      <path d={`M0 ${h*.38} L${w/2} 0 L${w} ${h*.38} V${h} H0Z`} fill="#1B130D"/>
-      <rect x={w*.4} y={h*.6} width={w*.2} height={h*.4} fill={AMBER}/>
-      <rect x={w*.12} y={h*.48} width={w*.2} height={h*.2} fill={color}/>
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <path d={`M-8 ${h*.4} L${w/2} 0 L${w+8} ${h*.4}`} fill="none" stroke="#D96A55" strokeWidth="20"/>
+      <path d={`M${w*.1} ${h*.35} V${h} H${w*.9} V${h*.35}Z`} fill="#F7D99A"/>
+      <rect x={w*.42} y={h*.61} width={w*.2} height={h*.39} fill="#9B654B"/>
+      <rect x={w*.18} y={h*.49} width={w*.18} height={h*.18} fill="#8DD4E6"/>
+      <rect x={w*.67} y={h*.49} width={w*.16} height={h*.18} fill="#8DD4E6"/>
+    </g>;
+  }
+  if (action.type === "phone") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect width={w} height={h} rx="24" fill="#273A59"/>
+      <rect x={w*.09} y={h*.1} width={w*.82} height={h*.78} rx="12" fill="#A7E4EF" stroke="#172B45" strokeWidth="4"/>
+      <rect x={w*.19} y={h*.25} width={w*.62} height={h*.12} rx="6" fill={CORAL} stroke="none"/>
+      <rect x={w*.19} y={h*.45} width={w*.62} height={h*.08} rx="5" fill={WHITE} stroke="none"/>
+      <rect x={w*.19} y={h*.6} width={w*.44} height={h*.08} rx="5" fill={WHITE} stroke="none"/>
+      <circle cx={w/2} cy={h*.94} r="5" fill={WHITE} stroke="none"/>
+    </g>;
+  }
+  if (action.type === "bank") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <path d={`M0 ${h*.3} L${w/2} 0 L${w} ${h*.3}Z`} fill="#F5C34B"/>
+      <rect x="5" y={h*.3} width={w-10} height={h*.64} fill="#F7F3E8"/>
+      {[.2,.4,.6,.8].map((v)=><rect key={v} x={w*v-7} y={h*.38} width="14" height={h*.48} rx="4" fill="#5E9BC1" stroke={INK} strokeWidth="3"/>)}
+      <rect x="0" y={h*.9} width={w} height={h*.1} fill="#DDAE46"/>
     </g>;
   }
   if (action.type === "shield") {
-    return <path d={`M${x+w/2} ${y} L${x+w} ${y+h*.2} L${x+w*.88} ${y+h*.75} L${x+w/2} ${y+h} L${x+w*.12} ${y+h*.75} L${x} ${y+h*.2}Z`}
-      fill="#211609" stroke={GOLD} strokeWidth="8"/>;
-  }
-  if (action.type === "phone" || action.type === "calendar" || action.type === "basket" || action.type === "chart" || action.type === "rect") {
-    return <g transform={`translate(${tx} ${ty})`} stroke={GOLD} strokeWidth="7" fill="#201407">
-      <rect width={w} height={h} rx={action.type === "phone" ? 22 : 8} fill="#201407"/>
-      <path d={`M${w*.18} ${h*.3} H${w*.82} M${w*.18} ${h*.48} H${w*.72} M${w*.18} ${h*.66} H${w*.6}`} stroke={color} strokeWidth="5" fill="none"/>
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <path d={`M${w/2} 0 L${w} ${h*.18} L${w*.88} ${h*.68} Q${w/2} ${h*1.08} ${w*.12} ${h*.68} L0 ${h*.18}Z`} fill="#68BFC2"/>
+      <path d={`M${w*.27} ${h*.5} L${w*.43} ${h*.66} L${w*.75} ${h*.32}`} fill="none" stroke={WHITE} strokeWidth="12"/>
     </g>;
   }
-  return <g transform={`translate(${tx} ${ty})`} opacity=".95" stroke={GOLD} strokeWidth="7" fill="none">
-    <rect width={w} height={h} rx="10"/><path d={`M15 25 H${w-15} M15 50 H${w-15}`}/>
+  if (action.type === "calendar") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect x="0" y={h*.1} width={w} height={h*.9} rx="12" fill="#FFF8E9"/>
+      <path d={`M0 ${h*.34} H${w}`} stroke={CORAL} strokeWidth="18"/>
+      <path d={`M${w*.25} 0 V${h*.22} M${w*.75} 0 V${h*.22}`} stroke={INK} strokeWidth="8"/>
+      <text x={w/2} y={h*.75} textAnchor="middle" fontSize={Math.min(44,h*.38)} fontWeight="900" fill={BLUE} stroke="none">DUE</text>
+    </g>;
+  }
+  if (action.type === "chart") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect width={w} height={h} rx="10" fill="#FFF9EA"/>
+      <path d={`M${w*.12} ${h*.82} L${w*.34} ${h*.62} L${w*.52} ${h*.68} L${w*.83} ${h*.25}`} fill="none" stroke={TEAL} strokeWidth="12"/>
+      <path d={`M${w*.72} ${h*.27} L${w*.84} ${h*.22} L${w*.82} ${h*.38}`} fill="none" stroke={CORAL} strokeWidth="8"/>
+    </g>;
+  }
+  if (action.type === "basket") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <path d={`M${w*.08} ${h*.38} H${w*.92} L${w*.8} ${h*.95} H${w*.2}Z`} fill="#E7A45D"/>
+      <path d={`M${w*.25} ${h*.4} Q${w*.5} -${h*.22} ${w*.75} ${h*.4}`} fill="none" stroke={INK} strokeWidth="8"/>
+      <path d={`M${w*.32} ${h*.48} V${h*.86} M${w*.5} ${h*.48} V${h*.86} M${w*.68} ${h*.48} V${h*.86}`} stroke="#A36B3F" strokeWidth="5"/>
+    </g>;
+  }
+  return <g transform={`translate(${tx} ${ty})`} {...outline}>
+    <rect width={w} height={h} rx="12" fill={accent}/>
   </g>;
 };
 
 const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const frame = useCurrentFrame();
   const start = action.start_frame ?? 0;
-  const duration = action.draw_frames ?? 18;
+  const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
-  return action.type === "person"
+  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);
+  return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal}/>
-    : <g opacity={reveal}><Prop action={action} frame={frame}/></g>;
+    : <g opacity={reveal} transform={`translate(${(1-pop)*8} ${(1-pop)*8}) scale(${pop})`}><Prop action={action} frame={frame}/></g>;
 };
 
-const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number; fps: number }> = ({ scene, coordinateWidth, coordinateHeight, fps }) => {
+const RoomBackground: React.FC<{ width: number; height: number }> = ({ width, height }) => (
+  <>
+    <defs>
+      <linearGradient id="cartoon-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#D9F0F5"/><stop offset="100%" stopColor="#C4E4EF"/>
+      </linearGradient>
+      <linearGradient id="cartoon-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#B7D5E5"/><stop offset="100%" stopColor="#8FB5CE"/>
+      </linearGradient>
+    </defs>
+    <rect width={width} height={height} fill="url(#cartoon-wall)"/>
+    <path d={`M0 ${height*.76} H${width} V${height} H0Z`} fill="url(#cartoon-floor)"/>
+    <path d={`M0 ${height*.76} H${width}`} stroke="#6F9BB6" strokeWidth="8"/>
+    <g opacity=".32" fill={WHITE}>
+      <circle cx={width*.12} cy={height*.12} r="10"/><circle cx={width*.88} cy={height*.2} r="8"/>
+      <circle cx={width*.22} cy={height*.55} r="6"/><circle cx={width*.77} cy={height*.62} r="7"/>
+    </g>
+  </>
+);
+
+const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
   const frame = useCurrentFrame();
-  const flicker = 0.94 + Math.sin(frame / 19) * 0.025;
-  const fadeIn = interpolate(frame, [0, 12], [0, 1], clamp);
-  const fadeOut = interpolate(frame, [scene.duration_frames - 12, scene.duration_frames], [1, 0], clamp);
-  // Hard visual reframing every two seconds prevents long, unchanging shots.
-  // These original camera setups cycle through wide, character, prop and
-  // counter-shot framings while the underlying character performance continues.
-  const shotIndex = Math.floor(frame / Math.max(1, fps * 2)) % 4;
-  const zoom = [1, 1.16, 1.24, 1.10][shotIndex];
-  const focusX = [0.5, 0.34, 0.68, 0.5][shotIndex];
-  const focusY = [0.46, 0.34, 0.62, 0.48][shotIndex];
-  const cameraX = (1 - zoom) * coordinateWidth * focusX;
-  const cameraY = (1 - zoom) * coordinateHeight * focusY;
-  return <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
-    <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-      <defs>
-        <radialGradient id="scene-glow"><stop offset="0%" stopColor={GOLD} stopOpacity=".25"/><stop offset="100%" stopColor={GOLD} stopOpacity="0"/></radialGradient>
-        <linearGradient id="scene-floor" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#17100B"/><stop offset="100%" stopColor={DARK}/></linearGradient>
-      </defs>
-      <rect width={coordinateWidth} height={coordinateHeight} fill={DARK}/>
-      <ellipse cx={coordinateWidth / 2} cy={coordinateHeight * .42} rx={coordinateWidth * .55} ry={coordinateHeight * .5} fill="url(#scene-glow)" opacity={flicker}/>
-      <path d={`M0 ${coordinateHeight * .74} Q${coordinateWidth / 2} ${coordinateHeight * .68} ${coordinateWidth} ${coordinateHeight * .74} V${coordinateHeight} H0Z`} fill="url(#scene-floor)"/>
-      <g transform={`translate(${cameraX} ${cameraY}) scale(${zoom})`}>
+  const fadeIn = interpolate(frame, [0, 5], [0, 1], clamp);
+  const fadeOut = interpolate(frame, [scene.duration_frames-5, scene.duration_frames], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
+      <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+        <RoomBackground width={coordinateWidth} height={coordinateHeight}/>
         {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
-      </g>
-    </svg>
-  </AbsoluteFill>;
+      </svg>
+    </AbsoluteFill>
+  );
 };
 
 const Captions: React.FC<{ cues: CaptionCue[]; fps: number }> = ({ cues, fps }) => {
   const frame = useCurrentFrame();
   const seconds = frame / fps;
-  const activeIndex = cues.findIndex((item) =>
-    seconds >= item.start_seconds && seconds < item.end_seconds
-  );
+  const activeIndex = cues.findIndex((item) => seconds >= item.start_seconds && seconds < item.end_seconds);
   if (activeIndex < 0) return null;
-
-  // Keep the visible phrase short (three words maximum), but retain an
-  // independent timing window for every word so the highlight follows speech.
   const groupStart = Math.floor(activeIndex / 3) * 3;
   const visible = cues.slice(groupStart, groupStart + 3);
   return (
     <div style={{
-      position: "absolute", left: "7%", right: "7%", bottom: "8%",
+      position: "absolute", left: "6%", right: "6%", bottom: "7%",
       display: "flex", justifyContent: "center", alignItems: "center",
-      flexWrap: "wrap", gap: 12, padding: "12px 18px",
-      fontFamily: "Arial, sans-serif", fontSize: 42, lineHeight: 1.15,
-      fontWeight: 900, textAlign: "center",
-      textShadow: "0 2px 12px rgba(244,154,36,.45)",
+      flexWrap: "wrap", gap: 13, padding: "8px 12px",
+      fontFamily: "Arial Black, Arial, sans-serif", fontSize: 48,
+      lineHeight: 1.08, fontWeight: 900, textAlign: "center",
+      letterSpacing: ".3px",
     }}>
       {visible.map((word, offset) => {
         const index = groupStart + offset;
         const active = index === activeIndex;
-        return (
-          <span key={index} style={{
-            color: active ? DARK : CREAM,
-            background: active ? GOLD : "rgba(7,8,12,.82)",
-            borderRadius: 9, padding: "5px 10px",
-            boxShadow: active ? "0 0 18px rgba(255,194,71,.5)" : "none",
-          }}>{word.text}</span>
-        );
+        return <span key={index} style={{
+          color: active ? YELLOW : WHITE,
+          WebkitTextStroke: "2px #243746",
+          paintOrder: "stroke",
+          textShadow: "3px 4px 0 #243746, 0 0 8px rgba(0,0,0,.18)",
+          transform: active ? "scale(1.08)" : "scale(1)",
+          display: "inline-block",
+        }}>{word.text}</span>;
       })}
     </div>
   );
 };
 
 export const NarratedProduction: React.FC<Props> = ({ manifest, audioSrc }) => (
-  <AbsoluteFill style={{ background: DARK }}>
+  <AbsoluteFill style={{ background: "#D9F0F5" }}>
     {manifest.scenes.map((scene) => (
       <Sequence key={scene.id} from={scene.start_frame} durationInFrames={scene.duration_frames}>
-        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height} fps={manifest.fps}/>
+        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height}/>
       </Sequence>
     ))}
     <Audio src={staticFile(audioSrc)} />
