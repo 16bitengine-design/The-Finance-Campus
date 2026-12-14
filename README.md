@@ -253,3 +253,8 @@ The current generator is a deterministic editorial-template engine, not an LLM. 
 See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the verified capability matrix, current limitations, release controls and engineering sequence. Configuration validation now rejects early publishing activation, non-Kokoro narration, paid-service settings and removal of the required human visual review gate.
 
 Generated scripts now report their spoken word count and estimated narration duration using a 145 words/minute planning assumption. This helps identify drafts that cannot realistically fill their declared format; it does not replace pacing review.
+
+
+## Originality and copyright safeguards
+
+The project follows clean-room implementation: reference repositories inform high-level architecture only; their code, assets, characters and distinctive expression are not copied or adapted. Every non-code media asset requires documented provenance and commercial-use rights in `production/asset-register.json`. CI rejects unregistered media and assets without explicit commercial-use approval. Living-person voice/style imitation and protected-character replication are prohibited. See `docs/ORIGINALITY_AND_COPYRIGHT_POLICY.md`.
