@@ -148,7 +148,8 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
   }
   if (action.type === "person" || action.type === "character") return null;
   if (action.type === "rect") {
-    const fillPalette: Record<string, string> = { navy: "#D8EDF4", green: "#B9DED7", gold: "#FCE8A8", white: "#FFFFFF", black: "#E6E9ED" };\n    const fill = action.fill ? (fillPalette[action.color ?? ""] ?? "#E5F3F7") : "rgba(255,255,255,.28)";
+    const fillPalette: Record<string, string> = { navy: "#D8EDF4", green: "#B9DED7", gold: "#FCE8A8", white: "#FFFFFF", black: "#E6E9ED" };
+    const fill = action.fill ? (fillPalette[action.color ?? ""] ?? "#E5F3F7") : "rgba(255,255,255,.28)";
     return <rect x={tx} y={ty} width={w} height={h} rx="12" fill={fill} {...outline}/>;
   }
   if (action.type === "wallet") {
@@ -242,7 +243,8 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
   const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);
-  const ox = action.x ?? action.cx ?? action.x1 ?? 0;\n  const oy = action.y ?? action.cy ?? action.y1 ?? 0;
+  const ox = action.x ?? action.cx ?? action.x1 ?? 0;
+  const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal}/>
     : <g opacity={reveal} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
