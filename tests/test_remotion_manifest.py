@@ -1,6 +1,10 @@
 import pytest
 
-from finance_campus.remotion_manifest import (\n    build_remotion_manifest,\n    read_caption_cues,\n    write_remotion_manifest,\n)
+from finance_campus.remotion_manifest import (
+    build_remotion_manifest,
+    read_caption_cues,
+    write_remotion_manifest,
+)
 
 
 def _inputs(tmp_path):
