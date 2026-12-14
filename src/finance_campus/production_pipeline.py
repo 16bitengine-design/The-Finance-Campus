@@ -16,6 +16,7 @@ from finance_campus.narration import synthesize_storyboard
 from finance_campus.post_metadata import generate_post_metadata
 from finance_campus.quality_gates import validate_video_package
 from finance_campus.related_videos import attach_related_video
+from finance_campus.remotion_manifest import build_remotion_manifest, write_remotion_manifest
 from finance_campus.research_pipeline import is_approved_research_url
 from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
@@ -165,6 +166,17 @@ def produce_video_from_script(
             f"minimum video duration is {minimum_duration:.3f}s"
         )
     timed_storyboard = json.loads(Path(narration["storyboard_path"]).read_text(encoding="utf-8"))
+    remotion_manifest = build_remotion_manifest(
+        timed_storyboard,
+        audio_path=narration["audio_path"],
+        captions_path=narration["captions_path"],
+        video_format=video_format,
+        fps=fps,
+        transition_seconds=transition_seconds,
+    )
+    remotion_manifest_path = write_remotion_manifest(
+        remotion_manifest, destination / "remotion-render-manifest.json",
+    )
     video_path = render_video(
         timed_storyboard,
         destination / "finance-campus-video.mp4",
@@ -280,6 +292,7 @@ def produce_video_from_script(
             "script_approved": True,
             "storyboard_generated": True,
             "kokoro_narration_generated": True,
+            "remotion_manifest_generated": remotion_manifest_path.is_file(),
             "captions_generated": True,
             "captions_validated": caption_report["passed"],
             "caption_cue_count": caption_report["cue_count"],
