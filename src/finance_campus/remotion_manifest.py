@@ -40,6 +40,11 @@ def read_caption_cues(path: str | Path) -> list[dict[str, Any]]:
         text = "\n".join(lines[2:]).strip()
         if not text or start < 0 or end <= start:
             raise ValueError("SRT cues require text and positive ordered timing")
+        if len(text.split()) != 1:
+            raise ValueError(
+                "Karaoke captions require one genuine word-timed token per SRT cue; "
+                "phrase-level fallback captions cannot be rendered as word highlights"
+            )
         if cues and start < cues[-1]["end_seconds"]:
             raise ValueError("SRT cues must be chronological and non-overlapping")
         cues.append({"start_seconds": start, "end_seconds": end, "text": text})
@@ -150,6 +155,7 @@ def build_remotion_manifest(
             "sample_rate": 24000,
             "channels": 1,
         },
+        "caption_mode": "three_word_karaoke",
         "captions": cues,
         "scenes": tracks,
     }
