@@ -6,10 +6,10 @@ from finance_campus.disclaimers import append_description_disclaimer, disclaimer
 def test_brand_tokens_are_centralized():
     tokens = tokens_from_config(load_yaml("config/branding.yaml"))
     assert tokens.name == "The Finance Campus"
-    assert tokens.background == "#07080C"
-    assert tokens.amber == "#F49A24"
-    assert tokens.gold == "#FFC247"
-    assert tokens.warm_white == "#FFF5DF"
+    assert tokens.background == "#D9F0F5"
+    assert tokens.amber == "#F47762"
+    assert tokens.gold == "#FFD34E"
+    assert tokens.warm_white == "#FFF7E8"
 
 
 def test_graduation_visuals_are_rejected():
