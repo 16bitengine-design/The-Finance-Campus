@@ -285,6 +285,32 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
       <rect width={width} height={height} fill="url(#cartoon-wall)"/>
       <path d={`M0 ${height*.76} H${width} V${height} H0Z`} fill="url(#cartoon-floor)"/>
       <path d={`M0 ${height*.76} H${width}`} stroke="#6F9BB6" strokeWidth="8"/>
+      {/* Furnished cartoon-room set dressing: original furniture, not copied from the references. */}
+      <g stroke={INK} strokeWidth="7" strokeLinejoin="round">
+        <g transform={`translate(${width*.025} ${height*.565})`}>
+          <rect x="0" y="30" width={width*.285} height={height*.13} rx="34" fill="#4F78B7"/>
+          <rect x="0" y="0" width={width*.285} height={height*.105} rx="30" fill="#6D94CC"/>
+          <path d={`M20 ${height*.13} V${height*.18} M${width*.265} ${height*.13} V${height*.18}`} fill="none"/>
+          <path d={`M${width*.095} 8 V${height*.10} M${width*.19} 8 V${height*.10}`} stroke="#DCEBFA" strokeWidth="5" fill="none"/>
+        </g>
+        <g transform={`translate(${width*.825} ${height*.34})`}>
+          <rect x="0" y="0" width={width*.145} height={height*.34} rx="9" fill="#A9784F"/>
+          <rect x="10" y="12" width={width*.125} height={height*.31} fill="#E8C89B" strokeWidth="4"/>
+          {[.09,.17,.25].map((v, i) => <g key={i}>
+            <path d={`M12 ${height*v} H${width*.135}`} stroke="#704A36" strokeWidth="6"/>
+            {[0,1,2,3].map((n) => <rect key={n} x={18+n*width*.027} y={height*v-height*.055} width={width*.018} height={height*.05} rx="3" fill={["#E66C5D","#F0C34E","#4C91B9","#6BAF86"][(n+i)%4]} strokeWidth="3"/> )}
+          </g>)}
+        </g>
+        <g transform={`translate(${width*.70} ${height*.48})`}>
+          <path d={`M0 ${height*.13} V0 L${width*.065} -${height*.035} L${width*.13} 0 V${height*.13}`} fill="#F5C64E"/>
+          <path d={`M${width*.065} ${height*.13} V${height*.25}`} fill="none" strokeWidth="9"/>
+          <path d={`M${width*.025} ${height*.25} H${width*.105}`} fill="none" strokeWidth="9"/>
+        </g>
+        <g transform={`translate(${width*.36} ${height*.66})`}>
+          <ellipse cx={width*.055} cy={height*.02} rx={width*.055} ry={height*.018} fill="#E6A84A"/>
+          <path d={`M${width*.02} ${height*.02} L${width*.01} ${height*.085} M${width*.09} ${height*.02} L${width*.10} ${height*.085}`} fill="none"/>
+        </g>
+      </g>
       <g opacity=".32" fill={WHITE}>
         <circle cx={width*.12} cy={height*.12} r="10"/><circle cx={width*.88} cy={height*.2} r="8"/>
         <circle cx={width*.22} cy={height*.55} r="6"/><circle cx={width*.77} cy={height*.62} r="7"/>
