@@ -149,10 +149,10 @@ Zero monetary cost does not mean unlimited free cloud compute or guaranteed plat
 The rendering engine and Kokoro integration remain under end-to-end verification. Topic refresh and script-candidate generation share `daily-topic-replenishment.yml` (scheduled every four days, with manual topic refresh and script generation). The canonical topic library can also be replenished on request from the ChatGPT project conversation; the repository JSON remains the source of truth, and chat-triggered refreshes must add researched, deduplicated candidates without starting production. Kokoro and progressive Remotion sample runs share `production-validation.yml`. Buffer media hosting, scheduling and monitoring share `buffer-operations.yml`. Platform publishing remains disabled until all production and publication gates pass.
 
 ## Publishing cadence target
-- Two distinct short videos are produced each day.
-- Each of the two videos is cross-published to YouTube Shorts and TikTok, resulting in two posts per day on each platform (four platform posts total).
-- The configured target slots remain 09:00 and 18:00 Africa/Kampala time.
-- Publishing is still disabled until the full pipeline, account access, quality gates, and public-verification checks are tested.
+- Once the complete production pipeline is ready and all quality, rights, account-access and public-verification gates pass, publish one new video every day.
+- Cross-publish that daily video to both YouTube and TikTok using the same brand identity.
+- The daily publishing cadence is independent of topic-library replenishment. Do not delay a ready video because the library refresh is not due.
+- Publishing remains disabled until the full pipeline and platform integrations are tested and approved.
 
 ## Unattended operation
 After one-time setup and platform authorization, the target system runs end to end without routine human intervention: research, topic selection, scriptwriting, illustration, Kokoro narration, rendering, quality control, scheduled publishing, and public-post verification. It retries recoverable failures safely, prevents duplicate uploads, resumes from recorded state, and reports blocking failures.
@@ -228,11 +228,11 @@ The renderer validates the requested audio stream and the final MP4 playback. Dr
 
 ## Automated topic research and script drafting
 
-The consolidated workflow `.github/workflows/daily-topic-replenishment.yml` manages both topic refresh and manual script-candidate generation.
+The consolidated workflow `.github/workflows/daily-topic-replenishment.yml` manages topic refresh and manual script-candidate generation.
 
-### Daily topic refresh
+### Topic-library replenishment
 
-GitHub Actions runs the topic refresh daily at 08:30 Africa/Kampala time (05:30 UTC), targeting three new topics per run. The workflow:
+GitHub Actions checks daily at 08:30 Africa/Kampala time (05:30 UTC), but performs a scheduled refresh only when at least 96 hours have passed since the previous refresh. Each refresh targets 8 new topics (configurable from 5 to 10). The workflow:
 - checks a curated catalogue of authoritative financial education and regulatory sources;
 - creates distinct topic candidates from editorially defined learning briefs;
 - checks source reachability and mapped keyword relevance;
@@ -245,6 +245,8 @@ The workflow reports the actual number added; it does not invent replacements wh
 ### Generate script candidates
 
 Open the **Daily researched topic replenishment** workflow in GitHub Actions and manually select `generate_scripts`. Choose `short` or `long` for the candidate format. The workflow reads `production/topic-library.json`, creates candidates for unused topics in `production/script-candidates/`, and commits the report. This action does not start video production or publishing.
+
+Topic replenishment is separate from daily video production and publishing. Refreshing the library must never automatically start production or publishing.
 
 The current generator is a deterministic editorial-template engine, not an LLM. It does not call a paid API, does not invent numerical statistics, and does not mark its output production-approved. Generated candidates remain subject to claim-level source verification and editorial approval.
 
