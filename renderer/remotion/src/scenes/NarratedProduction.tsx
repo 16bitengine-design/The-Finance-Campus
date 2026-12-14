@@ -241,10 +241,11 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const start = action.start_frame ?? 0;
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
-  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);\n  const ox = action.x ?? action.cx ?? action.x1 ?? 0;\n  const oy = action.y ?? action.cy ?? action.y1 ?? 0;
+  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);
+  const ox = action.x ?? action.cx ?? action.x1 ?? 0;\n  const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal}/>
-    : <g opacity={reveal} transform={`translate(${(1-pop)*8} ${(1-pop)*8}) scale(${pop})`}><Prop action={action} frame={frame}/></g>;
+    : <g opacity={reveal} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
 };
 
 const RoomBackground: React.FC<{ width: number; height: number }> = ({ width, height }) => (
