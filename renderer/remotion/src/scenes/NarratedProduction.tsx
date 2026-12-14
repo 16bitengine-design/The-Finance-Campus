@@ -11,6 +11,7 @@ type Action = {
   start_frame?: number; draw_frames?: number;
   motion?: { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
   interaction_target?: { x: number; y: number };
+  interaction_animation?: { start_frame: number; end_frame: number };
 };
 type SceneTrack = {
   id: string; start_frame: number; duration_frames: number;
@@ -165,7 +166,7 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
         <radialGradient id="scene-glow"><stop offset="0%" stopColor={GOLD} stopOpacity=".25"/><stop offset="100%" stopColor={GOLD} stopOpacity="0"/></radialGradient>
         <linearGradient id="scene-floor" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#17100B"/><stop offset="100%" stopColor={DARK}/></linearGradient>
       </defs>
-      <rect width="1080" height="1920" fill={DARK}/>
+      <rect width={coordinateWidth} height={coordinateHeight} fill={DARK}/>
       <ellipse cx={coordinateWidth / 2} cy={coordinateHeight * .42} rx={coordinateWidth * .55} ry={coordinateHeight * .5} fill="url(#scene-glow)" opacity={flicker}/>
       <path d={`M0 ${coordinateHeight * .74} Q${coordinateWidth / 2} ${coordinateHeight * .68} ${coordinateWidth} ${coordinateHeight * .74} V${coordinateHeight} H0Z`} fill="url(#scene-floor)"/>
       {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
