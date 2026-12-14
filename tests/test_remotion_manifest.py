@@ -20,6 +20,7 @@ def _inputs(tmp_path):
         "scenes": [{
             "id": "payday",
             "narration": "The money arrives. Bills take their share.",
+            "environment": "graphic",
             "duration_seconds": 4.0,
             "narration_audio_seconds": 2.5,
             "elements": [
@@ -57,6 +58,7 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert scene["actions"][0]["motion"]["start_frame"] == 30
     assert scene["actions"][0]["motion"]["end_frame"] == 60
     assert scene["actions"][0]["pose"] == "worried"
+    assert scene["environment"] == "graphic"
     assert len(manifest["captions"]) == 2
     assert manifest["caption_mode"] == "three_word_karaoke"
 
