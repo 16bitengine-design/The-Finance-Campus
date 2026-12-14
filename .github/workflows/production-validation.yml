@@ -35,6 +35,12 @@ on:
         default: short
         type: choice
         options: [short, long]
+      renderer_backend:
+        description: Renderer to validate end-to-end with real Kokoro narration
+        required: true
+        default: remotion
+        type: choice
+        options: [remotion, python]
 
 permissions:
   contents: read
@@ -43,10 +49,19 @@ jobs:
   produce:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'kokoro' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node.js for Remotion
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: renderer/remotion/package-lock.json
+      - name: Install Remotion renderer dependencies
+        working-directory: renderer/remotion
+        run: npm ci --no-audit --no-fund
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -65,12 +80,14 @@ jobs:
           SCRIPT_PATH: ${{ inputs.script_path }}
           VIDEO_FORMAT: ${{ inputs.format }}
           KOKORO_VOICE: ${{ inputs.voice }}
+          RENDERER_BACKEND: ${{ inputs.renderer_backend }}
         run: |
           python -m finance_campus.cli produce-video \
             "$SCRIPT_PATH" artifacts/kokoro \
             --format "$VIDEO_FORMAT" \
             --voice "$KOKORO_VOICE" --device cpu \
-            --fps 30 --draw-fps 24 --transition-seconds 0.25
+            --fps 30 --draw-fps 24 --transition-seconds 0.25 \\
+            --renderer-backend "$RENDERER_BACKEND"
       - name: Verify quality-approved production manifest and media
         run: |
           python - <<'PY'
@@ -81,6 +98,7 @@ jobs:
           manifest = json.loads((root / "production-manifest.json").read_text(encoding="utf-8"))
           assert manifest["status"] == "awaiting_visual_review", manifest["quality_errors"]
           assert manifest["technical_quality_approved"] is True
+          assert manifest["renderer_backend"] == "${{ inputs.renderer_backend }}"
           assert manifest["human_visual_review_required"] is True
           stages = manifest["stages"]
           metadata = json.loads((root / "post-metadata.json").read_text(encoding="utf-8"))
@@ -92,6 +110,7 @@ jobs:
               "script_approved",
               "storyboard_generated",
               "kokoro_narration_generated",
+              "remotion_manifest_generated",
               "captions_generated",
               "video_rendered",
               "media_streams_verified",
@@ -106,11 +125,13 @@ jobs:
           assert stages["publicly_accessible"] is False
           for name in ("approved_script.json", "storyboard.json", "narration.wav",
                        "captions.srt", "finance-campus-video.mp4", "description.txt",
-                       "visual-review-contact-sheet.jpg", "post-metadata.json", "tiktok-caption.txt"):
+                       "visual-review-contact-sheet.jpg", "post-metadata.json", "tiktok-caption.txt",
+                       "remotion-render-manifest.json"):
+
               path = root / name
               assert path.is_file() and path.stat().st_size > 0, f"Missing artifact: {path}"
           print(json.dumps({"status": manifest["status"], "voice": manifest["voice"],
-                            "media": manifest["media"], "stages": stages}, indent=2))
+                            "renderer_backend": manifest["renderer_backend"], "media": manifest["media"], "stages": stages}, indent=2))
           PY
           ffprobe -v error -show_entries stream=codec_type,width,height,sample_rate,channels -of json artifacts/kokoro/finance-campus-video.mp4
           ffmpeg -hide_banner -v error -i artifacts/kokoro/finance-campus-video.mp4 -f null -
