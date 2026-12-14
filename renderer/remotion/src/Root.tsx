@@ -10,6 +10,7 @@ type ProductionProps = React.ComponentProps<typeof NarratedProduction>;
 
 const emptyProductionProps: ProductionProps = {
   manifest: {
+    schema_version: 1,
     fps: 30,
     width: 1080,
     height: 1920,
@@ -24,7 +25,7 @@ const emptyProductionProps: ProductionProps = {
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition<ProductionProps>
+    <Composition
       id="FinanceCampusNarratedProduction"
       component={NarratedProduction}
       durationInFrames={1}
