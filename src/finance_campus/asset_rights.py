@@ -68,10 +68,10 @@ def validate_asset_register(root: Path | None = None) -> list[str]:
             if not isinstance(item[field], str) or not item[field].strip():
                 errors.append(f"{path}: {field} must be a non-empty string")
         review_date = item["review_date"]
-        if not isinstance(review_date, str) or len(review_date) != 10:
-            errors.append(f"{path}: review_date must use YYYY-MM-DD")
-        elif (
-            review_date[4] != "-"
+        if (
+            not isinstance(review_date, str)
+            or len(review_date) != 10
+            or review_date[4] != "-"
             or review_date[7] != "-"
             or not (review_date[:4] + review_date[5:7] + review_date[8:]).isdigit()
         ):
