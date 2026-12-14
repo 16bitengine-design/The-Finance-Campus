@@ -403,6 +403,7 @@ def build_storyboard(
             "duration_seconds": 5.0,
             "minimum_duration_seconds": 5.0,
             "visual_intent": visual_relationship,
+            "environment": "graphic" if section in {"clear_explanation_of_why_it_matters", "empowering_close"} else "room",
             "visual_objects": list(visual_objects),
             "matched_visual_terms": matched_terms,
             "visual_signature": hashlib.sha256(f"{script['title']}|{section}|{narration}".encode()).hexdigest()[:16],
