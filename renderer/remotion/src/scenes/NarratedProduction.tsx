@@ -19,6 +19,7 @@ type SceneTrack = {
 };
 type Manifest = {
   schema_version: number; fps: number; width: number; height: number;
+  coordinate_width: number; coordinate_height: number;
   duration_frames: number; scenes: SceneTrack[]; captions: CaptionCue[];
 };
 type Props = { manifest: Manifest; audioSrc: string };
