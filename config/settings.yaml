@@ -33,14 +33,16 @@ audio:
     - "male"
     - "female"
 visual_identity:
-  style: "dark_cinematic_amber_psychological_storytelling"
-  reference_video_language: "dark cinematic animated explainer with glowing amber line-art characters, symbolic visual metaphors, dramatic spotlights, atmospheric particles and bold kinetic captions"
+  style: "bright_colourful_2d_cartoon_explainer"
+  reference_video_language: "source-derived visual language: expressive original cartoon characters in furnished pastel rooms; thick dark outlines; large readable props; alternating bright room scenes and deep-blue graphic interludes; bold white, yellow, coral and green outlined kinetic words and numbers; playful visual wipes; rapid story-led scene changes"
   palette:
-    background: ["near_black", "charcoal", "deep_brown"]
-    character_glow: ["amber", "gold", "warm_yellow"]
-    typography: ["warm_white", "gold"]
-  environments: "dark layered cinematic spaces with directional spotlights, volumetric haze, warm edge lighting, subtle particles and strong depth"
-  character_design: "distinctive expressive silhouette characters built from clean glowing amber outlines, readable faces and purposeful gestures"
+    room_background: ["pale_sky_blue", "soft_lavender", "warm_off_white"]
+    graphic_background: ["deep_navy", "indigo", "slate_blue"]
+    outlines: ["deep_ink", "near_black"]
+    accents: ["bright_yellow", "coral_red", "leaf_green", "royal_blue", "teal"]
+    typography: ["white", "yellow", "coral", "green", "deep_ink_outline"]
+  environments: "bright furnished cartoon rooms with windows, shelves, books, sofas, lamps and desks, alternating with bold deep-blue graphic stages"
+  character_design: "distinctive original expressive 2D cartoon cast with readable faces, thick ink outlines, memorable silhouettes, clear costumes and purposeful gestures; do not reproduce any reference mascot or character"
   animation:
     synchronize_actions_to_narration: true
     require_story_specific_character_performance: true
@@ -50,8 +52,14 @@ visual_identity:
     animate_faces_hands_and_body: true
     animate_props_with_visible_origin_and_destination: true
     use_camera_moves_and_scene_continuity: true
+    max_visually_unchanged_seconds: 3
+    target_visual_beat_seconds: [1, 2.5]
+    require_frequent_scene_or_composition_changes: true
+    use_graphic_interludes_for_key_numbers_and_concepts: true
+    use_bold_outlined_kinetic_emphasis_words: true
     prohibit_static_full_scene_reveal: true
     prohibit_text_only_scenes: true
+    prohibit_repetitive_automatic_zoom_cycles: true
   visual_metaphors:
     - "collars and chains for financial obligations"
     - "cages and mazes for psychological money traps"
