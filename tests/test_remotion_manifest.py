@@ -112,7 +112,7 @@ def test_manifest_write_is_valid_json_and_atomic(tmp_path):
 def test_caption_reader_rejects_phrase_level_fallback_for_karaoke(tmp_path):
     path = tmp_path / "phrase.srt"
     path.write_text(
-        "1\\n00:00:00,000 --> 00:00:01,000\\nMoney arrives.\\n",
+        "1\n00:00:00,000 --> 00:00:01,000\nMoney arrives.\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="one genuine word-timed token"):
