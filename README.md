@@ -40,7 +40,7 @@ The channel teaches finance through the psychology behind money decisions. The v
 
 ## Mindset-first topic discovery
 
-The daily repository workflow selects evergreen topics about money beliefs, everyday habits, emotional spending, comparison, avoidance, patience, debt behaviour, financial boundaries and resilience. The editorial agenda is not driven by news volume, market movements or the latest institutional press release.
+The four-day repository workflow selects evergreen topics about money beliefs, everyday habits, emotional spending, comparison, avoidance, patience, debt behaviour, financial boundaries and resilience. The editorial agenda is not driven by news volume, market movements or the latest institutional press release.
 
 Authoritative sources are used as research checks for the underlying educational principles and relevant local rules. Statistics and technical details are included only when essential to the lesson. A source being reachable or containing mapped keywords does not prove every proposed claim; each candidate remains subject to editorial review and claim-level verification. Topic refresh does not generate, render or publish videos.
 
@@ -146,7 +146,7 @@ The complete system is designed for zero monetary cost from ideation through pub
 
 Zero monetary cost does not mean unlimited free cloud compute or guaranteed platform API access. GitHub Actions and social-platform APIs have quotas, eligibility/review requirements, and terms that can change. The system must use quota guards and stop rather than silently incur charges if a zero-cost route is unavailable. Local/self-hosted execution is the fallback where practical.
 
-The rendering engine and Kokoro integration remain under end-to-end verification. Topic refresh and script-candidate generation share `daily-topic-replenishment.yml` (scheduled topic refresh; manual script generation). Kokoro and progressive Remotion sample runs share `production-validation.yml`. Buffer media hosting, scheduling and monitoring share `buffer-operations.yml`. Platform publishing remains disabled until all production and publication gates pass.
+The rendering engine and Kokoro integration remain under end-to-end verification. Topic refresh and script-candidate generation share `daily-topic-replenishment.yml` (scheduled every four days, with manual topic refresh and script generation). The canonical topic library can also be replenished on request from the ChatGPT project conversation; the repository JSON remains the source of truth, and chat-triggered refreshes must add researched, deduplicated candidates without starting production. Kokoro and progressive Remotion sample runs share `production-validation.yml`. Buffer media hosting, scheduling and monitoring share `buffer-operations.yml`. Platform publishing remains disabled until all production and publication gates pass.
 
 ## Publishing cadence target
 - Two distinct short videos are produced each day.
