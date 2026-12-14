@@ -6,19 +6,7 @@ import { ProgressiveNarratedSample } from "./scenes/ProgressiveNarratedSample";
 import { PsychologicalFinanceStory } from "./scenes/PsychologicalFinanceStory";
 import { NarratedProduction } from "./scenes/NarratedProduction";
 
-type ProductionProps = {
-  manifest: {
-    fps: number;
-    width: number;
-    height: number;
-    duration_frames: number;
-    coordinate_width: number;
-    coordinate_height: number;
-    scenes: unknown[];
-    captions: unknown[];
-  };
-  audioSrc: string;
-};
+type ProductionProps = React.ComponentProps<typeof NarratedProduction>;
 
 const emptyProductionProps: ProductionProps = {
   manifest: {
