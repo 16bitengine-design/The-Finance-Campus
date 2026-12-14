@@ -38,6 +38,8 @@ jobs:
               print(f"Valid YAML: {path}")
           print(f"Validated {len(paths)} workflow files.")
           PY
+      - name: Validate media asset provenance and commercial-use rights
+        run: python -c "from finance_campus.asset_rights import validate_asset_register; errors = validate_asset_register(); print('\\n'.join(errors) if errors else 'Asset provenance check passed.'); raise SystemExit(bool(errors))"
       - name: Run tests
         run: python -m pytest -q
       - name: Check formatting and lint
