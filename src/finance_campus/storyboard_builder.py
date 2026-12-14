@@ -271,6 +271,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
              "r": round(width*.025), "color": "gold",
              "start_seconds": 1.25, "draw_seconds": .35},
         ])
+    for environment_item in environment:
+        environment_item["layer"] = "environment"
     elements.extend(environment)
 
     # Give the protagonist a specific physical relationship with the key prop.
