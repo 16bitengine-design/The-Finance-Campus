@@ -12,8 +12,8 @@ def _inputs(tmp_path):
     audio.write_bytes(b"wav-placeholder")
     captions = tmp_path / "captions.srt"
     captions.write_text(
-        "1\n00:00:00,000 --> 00:00:01,200\nThe money arrives.\n\n"
-        "2\n00:00:01,300 --> 00:00:02,500\nBills take their share.\n",
+        "1\n00:00:00,000 --> 00:00:01,200\nThe\n\n"
+        "2\n00:00:01,300 --> 00:00:02,500\nBills\n",
         encoding="utf-8",
     )
     storyboard = {
@@ -58,6 +58,7 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert scene["actions"][0]["motion"]["end_frame"] == 60
     assert scene["actions"][0]["pose"] == "worried"
     assert len(manifest["captions"]) == 2
+    assert manifest["caption_mode"] == "three_word_karaoke"
 
 
 def test_manifest_accounts_for_inter_scene_transition_gap(tmp_path):
@@ -106,3 +107,13 @@ def test_manifest_write_is_valid_json_and_atomic(tmp_path):
     assert output.is_file()
     assert not (tmp_path / "render.json.tmp").exists()
     assert '"schema_version": 1' in output.read_text(encoding="utf-8")
+
+
+def test_caption_reader_rejects_phrase_level_fallback_for_karaoke(tmp_path):
+    path = tmp_path / "phrase.srt"
+    path.write_text(
+        "1\\n00:00:00,000 --> 00:00:01,000\\nMoney arrives.\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="one genuine word-timed token"):
+        read_caption_cues(path)
