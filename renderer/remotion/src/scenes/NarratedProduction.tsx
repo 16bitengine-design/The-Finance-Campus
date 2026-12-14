@@ -6,7 +6,7 @@ import {
 type CaptionCue = { start_seconds: number; end_seconds: number; text: string };
 type Motion = { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
 type Action = {
-  type: string; x?: number; y?: number; width?: number; height?: number;
+  type: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; color?: string; label?: string; pose?: string; expression?: string;
   fill?: boolean; start_frame?: number; draw_frames?: number; motion?: Motion;
@@ -302,7 +302,7 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <RoomBackground width={coordinateWidth} height={coordinateHeight} environment={scene.environment}/>
         {(scene.environment === "graphic"
-          ? scene.actions.filter((action) => !(action.type === "rect" && action.fill))
+          ? scene.actions.filter((action) => action.layer !== "environment")
           : scene.actions
         ).map((action, index) => <ActionLayer key={index} action={action}/>)}
       </svg>
