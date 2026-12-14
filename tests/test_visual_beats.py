@@ -1,0 +1,44 @@
+from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
+
+
+def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
+    source = {
+        "canvas": {"width": 1000, "height": 1778},
+        "scenes": [{
+            "id": "saving",
+            "duration_seconds": 9.0,
+            "narration": "A worker gets paid. Bills arrive. Saving first protects the future.",
+            "visual_objects": ["wallet", "savings_jar", "coin"],
+            "elements": [
+                {"type": "person", "x": 80, "y": 400, "width": 250, "height": 700,
+                 "start_seconds": 0.15, "draw_seconds": 0.5},
+                {"type": "wallet", "x": 550, "y": 700, "width": 180, "height": 100,
+                 "start_seconds": 0.8, "draw_seconds": 0.5},
+                {"type": "rect", "layer": "environment", "x": 0, "y": 0,
+                 "width": 1000, "height": 1200, "start_seconds": 0, "draw_seconds": 0.2},
+            ],
+        }],
+    }
+    result = enrich_storyboard_with_visual_beats(source)
+    scene = result["scenes"][0]
+    assert scene["visual_beat_interval_seconds"] == 2.2
+    assert scene["visual_beat_count"] == 5
+    assert source["scenes"][0]["elements"][0].get("end_seconds") is None
+    foreground = [item for item in scene["elements"] if item.get("end_seconds")]
+    assert foreground
+    assert all(item["end_seconds"] <= 9.0 for item in foreground)
+    generated = [
+        item for item in foreground
+        if item.get("character_id") == "finance-campus-guide"
+    ]
+    assert len(generated) >= 3
+    moving_props = [item for item in foreground if item.get("motion")]
+    assert len(moving_props) >= 3
+    assert all(item["motion"]["end_seconds"] > item["motion"]["start_seconds"] for item in moving_props)
+
+
+def test_visual_beat_interval_rejects_unreasonable_values():
+    import pytest
+
+    with pytest.raises(ValueError, match="between 1 and 3"):
+        enrich_storyboard_with_visual_beats({"scenes": []}, beat_seconds=4.0)
