@@ -42,6 +42,7 @@ def main() -> int:
     parser.add_argument("output_path", nargs="?", help="Output path for approved data, SVGs, or MP4")
     parser.add_argument("--format", choices=("short", "long"), default="short", dest="video_format")
     parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--renderer-backend", choices=("python", "remotion"), default="python", help="Select the existing Python renderer or the new manifest-driven Remotion backend")
     parser.add_argument("--target", type=int, default=20, help="Number of new topics to attempt")
     parser.add_argument("--topic-id", help="Topic ID to use for generate-script")
     parser.add_argument("--duration", choices=("short", "long"), default="short")
@@ -190,6 +191,7 @@ def main() -> int:
                 fps=args.fps, draw_fps=args.draw_fps,
                 transition_seconds=args.transition_seconds,
                 scene_tail_seconds=args.scene_tail_seconds,
+                renderer_backend=args.renderer_backend,
             )
             print(json.dumps(result, indent=2))
             return 0
