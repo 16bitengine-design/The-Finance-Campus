@@ -115,7 +115,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
       <rect width={w} height={h} rx="16" fill="#1A120B"/>
       <rect x="12" y="12" width={w-24} height={h-24} rx="10" fill="none" stroke={AMBER} strokeWidth="3"/>
       <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.18} fill={color} stroke={GOLD}/>
-      <text x={w/2} y={h/2+10} textAnchor="middle" fontSize={Math.min(38,h*.35)} fill={DARK} stroke="none" fontWeight="900">{action.label ?? (action.type === "bank" ? "BANK" : "£")}</text>
+      <text x={w/2} y={h/2+10} textAnchor="middle" fontSize={Math.min(38,h*.35)} fill={DARK} stroke="none" fontWeight="900">{action.label ?? (action.type === "bank" ? "BANK" : "CASH")}</text>
     </g>;
   }
   if (action.type === "savings_jar") {
@@ -160,7 +160,9 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
 const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
   const frame = useCurrentFrame();
   const flicker = 0.94 + Math.sin(frame / 19) * 0.025;
-  return <AbsoluteFill>
+  const fadeIn = interpolate(frame, [0, 12], [0, 1], clamp);
+  const fadeOut = interpolate(frame, [scene.duration_frames - 12, scene.duration_frames], [1, 0], clamp);
+  return <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
     <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
       <defs>
