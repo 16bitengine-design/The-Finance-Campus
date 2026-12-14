@@ -157,11 +157,20 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
     : <g opacity={reveal}><Prop action={action} frame={frame}/></g>;
 };
 
-const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
+const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number; fps: number }> = ({ scene, coordinateWidth, coordinateHeight, fps }) => {
   const frame = useCurrentFrame();
   const flicker = 0.94 + Math.sin(frame / 19) * 0.025;
   const fadeIn = interpolate(frame, [0, 12], [0, 1], clamp);
   const fadeOut = interpolate(frame, [scene.duration_frames - 12, scene.duration_frames], [1, 0], clamp);
+  // Hard visual reframing every two seconds prevents long, unchanging shots.
+  // These original camera setups cycle through wide, character, prop and
+  // counter-shot framings while the underlying character performance continues.
+  const shotIndex = Math.floor(frame / Math.max(1, fps * 2)) % 4;
+  const zoom = [1, 1.16, 1.24, 1.10][shotIndex];
+  const focusX = [0.5, 0.34, 0.68, 0.5][shotIndex];
+  const focusY = [0.46, 0.34, 0.62, 0.48][shotIndex];
+  const cameraX = (1 - zoom) * coordinateWidth * focusX;
+  const cameraY = (1 - zoom) * coordinateHeight * focusY;
   return <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
     <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
@@ -172,7 +181,9 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
       <rect width={coordinateWidth} height={coordinateHeight} fill={DARK}/>
       <ellipse cx={coordinateWidth / 2} cy={coordinateHeight * .42} rx={coordinateWidth * .55} ry={coordinateHeight * .5} fill="url(#scene-glow)" opacity={flicker}/>
       <path d={`M0 ${coordinateHeight * .74} Q${coordinateWidth / 2} ${coordinateHeight * .68} ${coordinateWidth} ${coordinateHeight * .74} V${coordinateHeight} H0Z`} fill="url(#scene-floor)"/>
-      {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
+      <g transform={`translate(${cameraX} ${cameraY}) scale(${zoom})`}>
+        {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
+      </g>
     </svg>
   </AbsoluteFill>;
 };
@@ -180,22 +191,45 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
 const Captions: React.FC<{ cues: CaptionCue[]; fps: number }> = ({ cues, fps }) => {
   const frame = useCurrentFrame();
   const seconds = frame / fps;
-  const cue = cues.find((item) => seconds >= item.start_seconds && seconds < item.end_seconds);
-  if (!cue) return null;
-  return <div style={{
-    position: "absolute", left: "6%", right: "6%", bottom: "8%",
-    padding: "20px 26px", borderRadius: 18, background: "rgba(7,8,12,.88)",
-    color: CREAM, textAlign: "center", fontFamily: "Arial, sans-serif",
-    fontSize: 34, lineHeight: 1.25, fontWeight: 900,
-    textShadow: "0 2px 12px rgba(244,154,36,.45)",
-  }}>{cue.text}</div>;
+  const activeIndex = cues.findIndex((item) =>
+    seconds >= item.start_seconds && seconds < item.end_seconds
+  );
+  if (activeIndex < 0) return null;
+
+  // Keep the visible phrase short (three words maximum), but retain an
+  // independent timing window for every word so the highlight follows speech.
+  const groupStart = Math.floor(activeIndex / 3) * 3;
+  const visible = cues.slice(groupStart, groupStart + 3);
+  return (
+    <div style={{
+      position: "absolute", left: "7%", right: "7%", bottom: "8%",
+      display: "flex", justifyContent: "center", alignItems: "center",
+      flexWrap: "wrap", gap: 12, padding: "12px 18px",
+      fontFamily: "Arial, sans-serif", fontSize: 42, lineHeight: 1.15,
+      fontWeight: 900, textAlign: "center",
+      textShadow: "0 2px 12px rgba(244,154,36,.45)",
+    }}>
+      {visible.map((word, offset) => {
+        const index = groupStart + offset;
+        const active = index === activeIndex;
+        return (
+          <span key={index} style={{
+            color: active ? DARK : CREAM,
+            background: active ? GOLD : "rgba(7,8,12,.82)",
+            borderRadius: 9, padding: "5px 10px",
+            boxShadow: active ? "0 0 18px rgba(255,194,71,.5)" : "none",
+          }}>{word.text}</span>
+        );
+      })}
+    </div>
+  );
 };
 
 export const NarratedProduction: React.FC<Props> = ({ manifest, audioSrc }) => (
   <AbsoluteFill style={{ background: DARK }}>
     {manifest.scenes.map((scene) => (
       <Sequence key={scene.id} from={scene.start_frame} durationInFrames={scene.duration_frames}>
-        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height}/>
+        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height} fps={manifest.fps}/>
       </Sequence>
     ))}
     <Audio src={staticFile(audioSrc)} />
