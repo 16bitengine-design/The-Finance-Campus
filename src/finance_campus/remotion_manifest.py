@@ -77,7 +77,8 @@ def build_remotion_manifest(
     coordinate_height = int(canvas.get("height", 1778 if video_format == "short" else 1000))
     if coordinate_width <= 0 or coordinate_height <= 0:
         raise ValueError("Storyboard canvas dimensions must be positive")
-    cursor = 0.0
+    cursor_frames = 0
+    transition_frames = round(transition_seconds * fps)
     tracks: list[dict[str, Any]] = []
     for index, scene in enumerate(scenes):
         duration = float(scene.get("duration_seconds", 0))
@@ -117,17 +118,20 @@ def build_remotion_manifest(
         scene_frames = round(duration * fps)
         tracks.append({
             "id": str(scene.get("id", f"scene-{index + 1}")),
-            "start_frame": round(cursor * fps),
-            "start_seconds": round(cursor, 6),
+            "start_frame": cursor_frames,
+            "start_seconds": round(cursor_frames / fps, 6),
             "duration_frames": scene_frames,
             "duration_seconds": duration,
             "narration_audio_seconds": speech,
             "narration": str(scene.get("narration", "")),
+            "visual_intent": str(scene.get("visual_intent", "")),
+            "psychological_angle": str(scene.get("psychological_angle", "")),
+            "character_performance_required": bool(scene.get("character_performance_required", False)),
             "actions": actions,
         })
-        cursor += duration
+        cursor_frames += scene_frames
         if index < len(scenes) - 1:
-            cursor += transition_seconds
+            cursor_frames += transition_frames
 
     return {
         "schema_version": 1,
@@ -139,8 +143,8 @@ def build_remotion_manifest(
         "height": height,
         "coordinate_width": coordinate_width,
         "coordinate_height": coordinate_height,
-        "duration_frames": round(cursor * fps),
-        "duration_seconds": round(cursor, 6),
+        "duration_frames": cursor_frames,
+        "duration_seconds": round(cursor_frames / fps, 6),
         "audio": {
             "path": str(audio.resolve()),
             "sample_rate": 24000,
