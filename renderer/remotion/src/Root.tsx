@@ -6,15 +6,52 @@ import { ProgressiveNarratedSample } from "./scenes/ProgressiveNarratedSample";
 import { PsychologicalFinanceStory } from "./scenes/PsychologicalFinanceStory";
 import { NarratedProduction } from "./scenes/NarratedProduction";
 
-type ProductionProps = { manifest: any; audioSrc: string };
+type ProductionProps = {
+  manifest: {
+    fps: number;
+    width: number;
+    height: number;
+    duration_frames: number;
+    coordinate_width: number;
+    coordinate_height: number;
+    scenes: unknown[];
+    captions: unknown[];
+  };
+  audioSrc: string;
+};
+
 const emptyProductionProps: ProductionProps = {
-  manifest: { fps: 30, width: 1080, height: 1920, coordinate_width: 1000, coordinate_height: 1778, duration_frames: 1, scenes: [], captions: [] },
+  manifest: {
+    fps: 30,
+    width: 1080,
+    height: 1920,
+    duration_frames: 1,
+    coordinate_width: 1000,
+    coordinate_height: 1778,
+    scenes: [],
+    captions: [],
+  },
   audioSrc: "production/narration.wav",
 };
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition<ProductionProps>\n      id="FinanceCampusNarratedProduction"\n      component={NarratedProduction}\n      durationInFrames={1}\n      fps={30}\n      width={1080}\n      height={1920}\n      defaultProps={emptyProductionProps}\n      calculateMetadata={({ props }) => ({\n        durationInFrames: props.manifest.duration_frames,\n        fps: props.manifest.fps,\n        width: props.manifest.width,\n        height: props.manifest.height,\n      })}\n    />\n    <Composition id="FinanceCampusPsychologicalFinance" component={PsychologicalFinanceStory} durationInFrames={4500} fps={30} width={1080} height={1920}/>
+    <Composition<ProductionProps>
+      id="FinanceCampusNarratedProduction"
+      component={NarratedProduction}
+      durationInFrames={1}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={emptyProductionProps}
+      calculateMetadata={({ props }) => ({
+        durationInFrames: props.manifest.duration_frames,
+        fps: props.manifest.fps,
+        width: props.manifest.width,
+        height: props.manifest.height,
+      })}
+    />
+    <Composition id="FinanceCampusPsychologicalFinance" component={PsychologicalFinanceStory} durationInFrames={4500} fps={30} width={1080} height={1920}/>
     <Composition id="FinanceCampusDemo" component={FinanceCampusDemo} durationInFrames={480} fps={30} width={1080} height={1920}/>
     <Composition id="FinanceCampusMonochromeSample" component={MonochromeFinanceStory} durationInFrames={4500} fps={30} width={1080} height={1920}/>
     <Composition
