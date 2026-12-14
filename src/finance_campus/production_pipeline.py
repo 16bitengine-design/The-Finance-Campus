@@ -25,6 +25,7 @@ from finance_campus.storyboard import validate_storyboard
 from finance_campus.storyboard_builder import build_storyboard
 from finance_campus.video_renderer import render_video
 from finance_campus.visual_review import create_visual_review_sheet
+from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
 
 
 def _source_urls(script: dict[str, Any]) -> list[str]:
@@ -170,6 +171,11 @@ def produce_video_from_script(
             f"minimum video duration is {minimum_duration:.3f}s"
         )
     timed_storyboard = json.loads(Path(narration["storyboard_path"]).read_text(encoding="utf-8"))
+    timed_storyboard = enrich_storyboard_with_visual_beats(timed_storyboard)
+    Path(narration["storyboard_path"]).write_text(
+        json.dumps(timed_storyboard, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     remotion_manifest = build_remotion_manifest(
         timed_storyboard,
         audio_path=narration["audio_path"],
