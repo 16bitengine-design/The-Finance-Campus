@@ -317,13 +317,42 @@ const Captions: React.FC<{ cues: CaptionCue[]; fps: number }> = ({ cues, fps }) 
   );
 };
 
+const SceneWipe: React.FC<{ duration: number; color: string }> = ({ duration, color }) => {
+  const frame = useCurrentFrame();
+  const progress = interpolate(frame, [0, Math.max(1, duration)], [0, 1], clamp);
+  const x = 115 - progress * 230;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", background: "transparent" }}>
+      <div style={{
+        position: "absolute", top: "-8%", bottom: "-8%", left: 0, width: "140%",
+        background: color, transform: `translateX(${x}%) skewX(-12deg)`,
+        borderLeft: "16px solid #263746", borderRight: "16px solid #263746",
+      }}/>
+    </AbsoluteFill>
+  );
+};
+
 export const NarratedProduction: React.FC<Props> = ({ manifest, audioSrc }) => (
   <AbsoluteFill style={{ background: "#D9F0F5" }}>
-    {manifest.scenes.map((scene) => (
-      <Sequence key={scene.id} from={scene.start_frame} durationInFrames={scene.duration_frames}>
-        <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height}/>
-      </Sequence>
-    ))}
+    {manifest.scenes.map((scene, index) => {
+      const next = manifest.scenes[index + 1];
+      const gap = next
+        ? Math.max(0, next.start_frame - (scene.start_frame + scene.duration_frames))
+        : 0;
+      const wipeColors = [CORAL, TEAL, YELLOW, BLUE];
+      return (
+        <React.Fragment key={scene.id}>
+          <Sequence from={scene.start_frame} durationInFrames={scene.duration_frames}>
+            <SceneTrackView scene={scene} coordinateWidth={manifest.coordinate_width} coordinateHeight={manifest.coordinate_height}/>
+          </Sequence>
+          {gap > 0 && (
+            <Sequence from={scene.start_frame + scene.duration_frames} durationInFrames={gap}>
+              <SceneWipe duration={gap} color={wipeColors[index % wipeColors.length]}/>
+            </Sequence>
+          )}
+        </React.Fragment>
+      );
+    })}
     <Audio src={staticFile(audioSrc)} />
     <Captions cues={manifest.captions} fps={manifest.fps}/>
   </AbsoluteFill>
