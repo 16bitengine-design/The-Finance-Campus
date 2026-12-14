@@ -375,6 +375,7 @@ def build_storyboard(
             "id": section.replace("_", "-"),
             "narration": narration,
             "duration_seconds": 5.0,
+            "minimum_duration_seconds": 5.0,
             "visual_intent": visual_relationship,
             "visual_objects": list(visual_objects),
             "matched_visual_terms": matched_terms,
