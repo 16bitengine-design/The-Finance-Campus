@@ -95,7 +95,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     wallet = _element("wallet", width * .58, height * .49, width * .29, height * .19, "navy", 1.55)
     jar = _element("savings_jar", width * .60, height * .38, width * .27, height * .31, "green", 1.75)
     coin = _element("coin", width * .43, height * .28, width * .09, height * .055, "gold", 1.15)
-    house = _element("house", width * .58, height * .20, width * .31, height * .34, "navy", 1.1)
+    house = _element("house", width * .58, height * .20, width * .31, height * .27, "navy", 1.1)
     expense = _element("money_note", width * .58, height * .54, width * .25, height * .13, "gold", 2.0)
 
     if section == "relatable_financial_problem":
@@ -151,12 +151,12 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         jar["width"], jar["height"] = round(width*.31), round(height*.34)
         elements = [person, jar,
             _element("coin", width*.64, height*.29, width*.075, height*.045, "gold", 1.1),
-            _element("coin", width*.75, height*.35, width*.075, height*.045, "gold", 1.8),
+            _element("coin", width*.75, height*.25, width*.075, height*.045, "gold", 1.8),
             {"type": "arrow", "x1": round(width*.38), "y1": round(height*.43),
              "x2": round(width*.56), "y2": round(height*.43), "color": "green",
              "start_seconds": 2.2, "draw_seconds": .5}]
     elif section == "practical_action_viewers_can_take":
-        person["x"], person["y"] = round(width*.05), round(height*.25)
+        person["x"], person["y"] = round(width*.05), round(height*.35)
         person["width"], person["height"] = round(width*.24), round(height*.39)
         paycheck["x"], paycheck["y"] = round(width*.34), round(height*.18)
         jar["x"], jar["y"] = round(width*.66), round(height*.48)
@@ -172,7 +172,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.0, "draw_seconds": .5,
         }, jar, coin]
     else:
-        person["x"], person["y"] = round(width*.12), round(height*.25)
+        person["x"], person["y"] = round(width*.12), round(height*.32)
         person["width"], person["height"] = round(width*.27), round(height*.42)
         jar["x"], jar["y"] = round(width*.58), round(height*.34)
         jar["width"], jar["height"] = round(width*.30), round(height*.37)
@@ -326,7 +326,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     )
     if any(term in text.casefold() for term in social_cues):
         supporting = _element(
-            "person", width * .68, height * .27, width * .23, height * .38,
+            "person", width * .68, height * .34, width * .23, height * .38,
             "gold", .55,
         )
         supporting["character_id"] = "finance-campus-supporting-character"
