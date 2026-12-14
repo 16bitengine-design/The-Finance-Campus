@@ -92,7 +92,7 @@ def build_remotion_manifest(
         actions = []
         for element_index, element in enumerate(elements):
             if not isinstance(element, dict) or not isinstance(element.get("type"), str):
-                raise ValueError(f"Scene {index} element {element_index} is malformed")
+                raise TypeError(f"Scene {index} element {element_index} is malformed")
             action = dict(element)
             local_start = float(action.get("start_seconds", 0.0))
             draw_duration = float(action.get("draw_seconds", 0.6))
