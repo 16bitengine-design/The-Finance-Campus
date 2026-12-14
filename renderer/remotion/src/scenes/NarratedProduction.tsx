@@ -242,7 +242,7 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const start = action.start_frame ?? 0;
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
-  const pop = interpolate(frame, [start, start+7, start+duration], [.82, 1.06, 1], clamp);
+  const pop = interpolate(frame, [start, start + duration * 0.5, start + duration], [.82, 1.06, 1], clamp);
   const ox = action.x ?? action.cx ?? action.x1 ?? 0;
   const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   return action.type === "person" || action.type === "character"
