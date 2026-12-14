@@ -17,7 +17,7 @@ type Action = {
 };
 type SceneTrack = {
   id: string; start_frame: number; duration_frames: number;
-  narration: string; visual_intent?: string; actions: Action[];
+  narration: string; visual_intent?: string; environment?: string; actions: Action[];
 };
 type Manifest = {
   schema_version: number; fps: number; width: number; height: number;
@@ -250,26 +250,48 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
     : <g opacity={reveal} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
 };
 
-const RoomBackground: React.FC<{ width: number; height: number }> = ({ width, height }) => (
-  <>
-    <defs>
-      <linearGradient id="cartoon-wall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#D9F0F5"/><stop offset="100%" stopColor="#C4E4EF"/>
-      </linearGradient>
-      <linearGradient id="cartoon-floor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#B7D5E5"/><stop offset="100%" stopColor="#8FB5CE"/>
-      </linearGradient>
-    </defs>
-    <rect width={width} height={height} fill="url(#cartoon-wall)"/>
-    <path d={`M0 ${height*.76} H${width} V${height} H0Z`} fill="url(#cartoon-floor)"/>
-    <path d={`M0 ${height*.76} H${width}`} stroke="#6F9BB6" strokeWidth="8"/>
-    <g opacity=".32" fill={WHITE}>
-      <circle cx={width*.12} cy={height*.12} r="10"/><circle cx={width*.88} cy={height*.2} r="8"/>
-      <circle cx={width*.22} cy={height*.55} r="6"/><circle cx={width*.77} cy={height*.62} r="7"/>
-    </g>
-  </>
-);
-
+const RoomBackground: React.FC<{ width: number; height: number; environment?: string }> = ({ width, height, environment }) => {
+  if (environment === "graphic") {
+    return (
+      <>
+        <defs>
+          <linearGradient id="graphic-backdrop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#203D70"/><stop offset="100%" stopColor="#132747"/>
+          </linearGradient>
+          <radialGradient id="graphic-glow">
+            <stop offset="0%" stopColor="#5E9FD0" stopOpacity=".45"/>
+            <stop offset="100%" stopColor="#5E9FD0" stopOpacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width={width} height={height} fill="url(#graphic-backdrop)"/>
+        <ellipse cx={width*.5} cy={height*.42} rx={width*.65} ry={height*.48} fill="url(#graphic-glow)"/>
+        <g fill="#FFFFFF" opacity=".22">
+          {Array.from({length: 18}, (_, i) => <circle key={i} cx={(i*137+43)%width} cy={(i*211+71)%height} r={4+(i%4)*2}/>)}
+        </g>
+        <path d={`M0 ${height*.82} Q${width*.5} ${height*.74} ${width} ${height*.82} V${height} H0Z`} fill="#10213B" opacity=".45"/>
+      </>
+    );
+  }
+  return (
+    <>
+      <defs>
+        <linearGradient id="cartoon-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#D9F0F5"/><stop offset="100%" stopColor="#C4E4EF"/>
+        </linearGradient>
+        <linearGradient id="cartoon-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#B7D5E5"/><stop offset="100%" stopColor="#8FB5CE"/>
+        </linearGradient>
+      </defs>
+      <rect width={width} height={height} fill="url(#cartoon-wall)"/>
+      <path d={`M0 ${height*.76} H${width} V${height} H0Z`} fill="url(#cartoon-floor)"/>
+      <path d={`M0 ${height*.76} H${width}`} stroke="#6F9BB6" strokeWidth="8"/>
+      <g opacity=".32" fill={WHITE}>
+        <circle cx={width*.12} cy={height*.12} r="10"/><circle cx={width*.88} cy={height*.2} r="8"/>
+        <circle cx={width*.22} cy={height*.55} r="6"/><circle cx={width*.77} cy={height*.62} r="7"/>
+      </g>
+    </>
+  );
+};
 const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 5], [0, 1], clamp);
@@ -278,8 +300,11 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
     <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
       <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <RoomBackground width={coordinateWidth} height={coordinateHeight}/>
-        {scene.actions.map((action, index) => <ActionLayer key={index} action={action}/>)}
+        <RoomBackground width={coordinateWidth} height={coordinateHeight} environment={scene.environment}/>
+        {(scene.environment === "graphic"
+          ? scene.actions.filter((action) => !(action.type === "rect" && action.fill))
+          : scene.actions
+        ).map((action, index) => <ActionLayer key={index} action={action}/>)}
       </svg>
     </AbsoluteFill>
   );
