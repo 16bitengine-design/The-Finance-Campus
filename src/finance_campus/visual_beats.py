@@ -62,7 +62,7 @@ def enrich_storyboard_with_visual_beats(
             continue
         narration = str(scene.get("narration", ""))
         sentences = [
-            part.strip() for part in re.split(r"(?<=[.!?])\\s+", narration) if part.strip()
+            part.strip() for part in re.split(r"(?<=[.!?])\s+", narration) if part.strip()
         ] or [narration]
         elements = scene.setdefault("elements", [])
         for element in elements:
