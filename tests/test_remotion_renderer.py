@@ -27,7 +27,7 @@ def test_remotion_renderer_passes_manifest_props_and_cleans_temporary_audio(tmp_
         observed["payload"] = payload
         copied_audio = Path(cwd) / "public" / payload["audioSrc"]
         assert copied_audio.is_file()
-        Path(command[5]).write_bytes(b"fake-mp4")
+        Path(command[6]).write_bytes(b"fake-mp4")
         return SimpleNamespace(returncode=0, stderr="", stdout="")
 
     monkeypatch.setattr("finance_campus.remotion_renderer.subprocess.run", fake_run)
@@ -38,7 +38,7 @@ def test_remotion_renderer_passes_manifest_props_and_cleans_temporary_audio(tmp_
         renderer_root=root,
     )
     assert result == output
-    assert observed["command"][4] == "FinanceCampusNarratedProduction"
+    assert observed["command"][5] == "FinanceCampusNarratedProduction"
     assert observed["payload"]["manifest"]["schema_version"] == 1
     assert not list((root / "public").iterdir())
 
