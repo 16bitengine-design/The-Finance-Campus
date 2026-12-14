@@ -123,32 +123,15 @@ def _synthesize_chunk_with_timestamps(
 
 
 def _group_timed_words(
-    words: list[tuple[str, float, float]], *, max_chars: int = 38, max_words: int = 5,
+    words: list[tuple[str, float, float]], *, max_chars: int = 38, max_words: int = 1,
 ) -> list[tuple[str, float, float]]:
-    """Group genuine word timings into readable caption phrases."""
-    groups: list[tuple[str, float, float]] = []
-    pending: list[tuple[str, float, float]] = []
+    """Keep genuine Kokoro word timings separate for karaoke highlighting.
 
-    def flush() -> None:
-        if pending:
-            groups.append((
-                " ".join(item[0] for item in pending),
-                pending[0][1],
-                pending[-1][2],
-            ))
-            pending.clear()
-
-    for word in words:
-        candidate = " ".join([item[0] for item in pending] + [word[0]])
-        pending.append(word)
-        if (
-            len(pending) >= max_words
-            or len(candidate) >= max_chars
-            or word[0][-1:] in ".!?;:"
-        ):
-            flush()
-    flush()
-    return groups
+    The renderer groups up to three adjacent word cues visually, while each
+    word retains its own start/end timestamps for the active-word highlight.
+    """
+    del max_chars, max_words
+    return list(words)
 
 
 def _synthesize_chunk(pipeline: Any, text: str, voice: str, speed: float) -> np.ndarray:
@@ -271,8 +254,9 @@ def synthesize_storyboard(
                     )
                     cue_number += 1
             else:
-                # Fallback is deliberately phrase-level. Never fabricate word
-                # timing by evenly dividing a phrase's duration.
+                # Fallback remains phrase-level because inventing word timings
+                # would make karaoke highlighting inaccurate. The Remotion
+                # manifest gate rejects this fallback for karaoke renders.
                 captions.append(
                     f"{cue_number}\n{_timestamp(timeline + scene_offset)} --> "
                     f"{_timestamp(timeline + scene_offset + duration)}\n"
