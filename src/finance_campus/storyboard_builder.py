@@ -73,7 +73,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_x = ((variation % 7) - 3) * width * .012
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "green", "gold")[variation % 3]
-    person = _element("person", width * .08 + shift_x, height * .19 + shift_y, width * .30, height * .43, accent, .15)
+    person = _element("person", width * .08 + shift_x, height * .30 + shift_y, width * .30, height * .43, accent, .15)
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
     person["character_id"] = "finance-campus-guide"
@@ -95,7 +95,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     wallet = _element("wallet", width * .58, height * .49, width * .29, height * .19, "navy", 1.55)
     jar = _element("savings_jar", width * .60, height * .38, width * .27, height * .31, "green", 1.75)
     coin = _element("coin", width * .43, height * .28, width * .09, height * .055, "gold", 1.15)
-    house = _element("house", width * .58, height * .20, width * .31, height * .27, "navy", 1.1)
+    house = _element("house", width * .58, height * .20, width * .31, height * .34, "navy", 1.1)
     expense = _element("money_note", width * .58, height * .54, width * .25, height * .13, "gold", 2.0)
 
     if section == "relatable_financial_problem":
@@ -122,7 +122,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         }
         elements.append(cash)
     elif section == "escalating_real_world_stakes":
-        person["x"], person["y"] = round(width*.06), round(height*.27)
+        person["x"], person["y"] = round(width*.06), round(height*.34)
         person["width"], person["height"] = round(width*.24), round(height*.38)
         elements = [person, house, expense, {
             "type": "arrow", "x1": round(width*.70), "y1": round(height*.49),
@@ -145,13 +145,13 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.35, "draw_seconds": .45,
         }, jar, coin]
     elif section == "hopeful_and_realistic_possibility":
-        person["x"], person["y"] = round(width*.08), round(height*.24)
+        person["x"], person["y"] = round(width*.08), round(height*.35)
         person["width"], person["height"] = round(width*.25), round(height*.39)
         jar["x"], jar["y"] = round(width*.57), round(height*.38)
         jar["width"], jar["height"] = round(width*.31), round(height*.34)
         elements = [person, jar,
             _element("coin", width*.64, height*.29, width*.075, height*.045, "gold", 1.1),
-            _element("coin", width*.75, height*.25, width*.075, height*.045, "gold", 1.8),
+            _element("coin", width*.75, height*.35, width*.075, height*.045, "gold", 1.8),
             {"type": "arrow", "x1": round(width*.38), "y1": round(height*.43),
              "x2": round(width*.56), "y2": round(height*.43), "color": "green",
              "start_seconds": 2.2, "draw_seconds": .5}]
