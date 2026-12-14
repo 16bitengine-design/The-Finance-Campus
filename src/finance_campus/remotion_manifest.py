@@ -108,6 +108,11 @@ def build_remotion_manifest(
                 raise ValueError(f"Scene {index} element {element_index} has invalid draw_seconds")
             action["start_frame"] = round(local_start * fps)
             action["draw_frames"] = max(1, round(draw_duration * fps))
+            if "end_seconds" in action:
+                end_value = float(action["end_seconds"])
+                if not math.isfinite(end_value) or end_value <= local_start or end_value > duration:
+                    raise ValueError(f"Scene {index} element {element_index} has invalid end_seconds")
+                action["end_frame"] = round(end_value * fps)
             for motion_key in ("motion", "interaction_animation", "walk_cycle", "open_animation"):
                 motion = action.get(motion_key)
                 if isinstance(motion, dict):
