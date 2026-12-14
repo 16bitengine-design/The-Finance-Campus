@@ -72,6 +72,11 @@ def build_remotion_manifest(
         raise ValueError("Narration audio file is missing or empty")
 
     width, height = (1080, 1920) if video_format == "short" else (1920, 1080)
+    canvas = storyboard.get("canvas", {})
+    coordinate_width = int(canvas.get("width", 1000))
+    coordinate_height = int(canvas.get("height", 1778 if video_format == "short" else 1000))
+    if coordinate_width <= 0 or coordinate_height <= 0:
+        raise ValueError("Storyboard canvas dimensions must be positive")
     cursor = 0.0
     tracks: list[dict[str, Any]] = []
     for index, scene in enumerate(scenes):
@@ -132,6 +137,8 @@ def build_remotion_manifest(
         "fps": fps,
         "width": width,
         "height": height,
+        "coordinate_width": coordinate_width,
+        "coordinate_height": coordinate_height,
         "duration_frames": round(cursor * fps),
         "duration_seconds": round(cursor, 6),
         "audio": {
