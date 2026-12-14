@@ -2,7 +2,7 @@ name: Daily researched topic replenishment
 
 on:
   schedule:
-    - cron: "30 5 * * *"
+    - cron: "30 5 */4 * *"
   workflow_dispatch:
     inputs:
       action:
@@ -22,7 +22,7 @@ on:
       target:
         description: "Number of new topics to attempt each day"
         required: false
-        default: "3"
+        default: "20"
 
 permissions:
   contents: write
@@ -49,7 +49,7 @@ jobs:
       - name: Research and replenish canonical topic library
         id: refresh
         env:
-          TOPIC_TARGET: ${{ github.event.inputs.target || '3' }}
+          TOPIC_TARGET: ${{ github.event.inputs.target || '20' }}
         run: |
           mkdir -p production/reports
           set +e
