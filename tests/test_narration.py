@@ -172,8 +172,12 @@ def test_kokoro_token_timestamps_produce_word_synchronized_caption_groups(tmp_pa
         scene_tail_seconds=0,
     )
     captions = Path(result["captions_path"]).read_text(encoding="utf-8")
-    assert "Money arrives today." in captions
-    assert "00:00:00,100 --> 00:00:00,950" in captions
+    assert "Money" in captions
+    assert "arrives" in captions
+    assert "today." in captions
+    assert "00:00:00,100 --> 00:00:00,320" in captions
+    assert "00:00:00,340 --> 00:00:00,620" in captions
+    assert "00:00:00,640 --> 00:00:00,950" in captions
 
 
 def test_kokoro_without_token_timings_uses_phrase_level_not_fake_word_timing(tmp_path):
