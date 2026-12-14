@@ -9,7 +9,7 @@ type Action = {
   type: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; color?: string; label?: string; pose?: string; expression?: string;
-  fill?: boolean; start_frame?: number; draw_frames?: number; motion?: Motion;
+  fill?: boolean; start_frame?: number; end_frame?: number; draw_frames?: number; motion?: Motion;
   character_id?: string; skin_tone?: string; hair_color?: string; outfit_color?: string; interaction?: string;
   interaction_target?: { x: number; y: number };
   interaction_animation?: { start_frame: number; end_frame: number };
@@ -242,12 +242,14 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const start = action.start_frame ?? 0;
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
+  const lifetime = action.end_frame === undefined ? 1 : interpolate(frame, [Math.max(start, action.end_frame - 4), action.end_frame], [1, 0], clamp);
+  if (action.end_frame !== undefined && frame >= action.end_frame) return null;
   const pop = interpolate(frame, [start, start + duration * 0.5, start + duration], [.82, 1.06, 1], clamp);
   const ox = action.x ?? action.cx ?? action.x1 ?? 0;
   const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   return action.type === "person" || action.type === "character"
-    ? <Character action={action} frame={frame} progress={reveal}/>
-    : <g opacity={reveal} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
+    ? <Character action={action} frame={frame} progress={reveal * lifetime}/>
+    : <g opacity={reveal * lifetime} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
 };
 
 const RoomBackground: React.FC<{ width: number; height: number; environment?: string }> = ({ width, height, environment }) => {
