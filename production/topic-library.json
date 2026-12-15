@@ -50,10 +50,10 @@
       "action": "When income increases, decide in advance how much will support essentials, future goals and optional lifestyle upgrades."
     },
     "topic_slug": "income-up-spending-up",
-    "content_focus": "money_mindset_and_behaviour",
-    "research_role": "verify_educational_principles_not_report_financial_news",
+    "content_focus": "financial_education",
+    "research_role": "verify_claims_and_country_specific_rules",
     "discovery_metadata": {
-      "method": "evergreen_money_mindset_blueprint",
+      "method": "migrated_financial_education_catalogue",
       "candidate_only": true
     }
   },
@@ -108,10 +108,10 @@
       "action": "Before a non-essential purchase, name the feeling you are responding to and give yourself time to decide."
     },
     "topic_slug": "emotional-spending",
-    "content_focus": "money_mindset_and_behaviour",
-    "research_role": "verify_educational_principles_not_report_financial_news",
+    "content_focus": "financial_education",
+    "research_role": "verify_claims_and_country_specific_rules",
     "discovery_metadata": {
-      "method": "evergreen_money_mindset_blueprint",
+      "method": "migrated_financial_education_catalogue",
       "candidate_only": true
     }
   },
@@ -166,10 +166,10 @@
       "action": "Choose one personal financial priority and measure progress against your own starting point, not another person's display."
     },
     "topic_slug": "comparison-trap",
-    "content_focus": "money_mindset_and_behaviour",
-    "research_role": "verify_educational_principles_not_report_financial_news",
+    "content_focus": "financial_education",
+    "research_role": "verify_claims_and_country_specific_rules",
     "discovery_metadata": {
-      "method": "evergreen_money_mindset_blueprint",
+      "method": "migrated_financial_education_catalogue",
       "candidate_only": true
     }
   }
