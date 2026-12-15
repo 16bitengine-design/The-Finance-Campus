@@ -352,9 +352,16 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         section, ("neutral", width * .5, height * .5),
     )
     person["interaction"] = interaction
-    person["interaction_target"] = {
+    # Preserve the authored narrative intent separately from the character's
+    # physical hand anchor. The renderer uses the hand anchor for choreography;
+    # the final layout uses the story target to choose the most relevant prop.
+    person["story_interaction_target"] = {
         "x": round(target_x + shift_x),
         "y": round(target_y + shift_y),
+    }
+    person["interaction_target"] = {
+        "x": round(float(person["x"]) + float(person["width"]) * .92),
+        "y": round(float(person["y"]) + float(person["height"]) * .58),
     }
     person["interaction_animation"] = {
         "from_x": round(person["x"] + person["width"]),
