@@ -202,7 +202,46 @@ def build_remotion_manifest(
                         if not math.isfinite(phase_seconds):
                             raise ValueError(f"Scene {index} {motion_key}.phase_seconds must be finite")
                         normalized["phase_frames"] = round(phase_seconds * fps)
+                    if motion_key == "interaction_animation" and "return_start_seconds" in normalized:
+                        return_start = min(duration, float(normalized["return_start_seconds"]))
+                        return_end = min(duration, float(normalized.get("return_end_seconds", return_start)))
+                        if not math.isfinite(return_start) or not math.isfinite(return_end):
+                            raise ValueError(f"Scene {index} interaction return timing must be finite")
+                        if return_end > return_start:
+                            normalized["return_start_seconds"] = return_start
+                            normalized["return_end_seconds"] = return_end
+                            normalized["return_start_frame"] = round(return_start * fps)
+                            normalized["return_end_frame"] = round(return_end * fps)
+                        else:
+                            normalized.pop("return_start_seconds", None)
+                            normalized.pop("return_end_seconds", None)
                     action[motion_key] = normalized
+            if isinstance(action.get("gesture_beats"), list):
+                normalized_gestures = []
+                for gesture in action["gesture_beats"]:
+                    if not isinstance(gesture, dict):
+                        continue
+                    times = {key: float(gesture[key]) for key in (
+                        "start_seconds", "peak_seconds", "return_start_seconds", "end_seconds"
+                    )}
+                    if not all(math.isfinite(value) for value in times.values()):
+                        raise ValueError(f"Scene {index} has non-finite gesture timing")
+                    start = max(0.0, times["start_seconds"])
+                    peak = min(duration, max(start, times["peak_seconds"]))
+                    return_start = min(duration, max(peak, times["return_start_seconds"]))
+                    end = min(duration, times["end_seconds"])
+                    if start >= duration or peak >= duration or return_start >= duration or end <= return_start:
+                        continue
+                    normalized_gesture = dict(gesture)
+                    normalized_gesture.update({
+                        "start_seconds": start, "peak_seconds": peak,
+                        "return_start_seconds": return_start, "end_seconds": end,
+                        "start_frame": round(start * fps), "peak_frame": round(peak * fps),
+                        "return_start_frame": round(return_start * fps),
+                        "end_frame": round(end * fps),
+                    })
+                    normalized_gestures.append(normalized_gesture)
+                action["gesture_beats"] = normalized_gestures
             actions.append(action)
         scene_frames = round(duration * fps)
         camera_beats = _camera_beats(
