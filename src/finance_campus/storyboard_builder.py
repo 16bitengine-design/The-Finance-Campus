@@ -127,6 +127,11 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
 
     # Preserve narrative order, but assign each prop a separate safe slot.
     for prop in props:
+        if prop.get("subject_card"):
+            fx, fy = float(prop.get("x", 0)), float(prop.get("y", 0))
+            fw, fh = float(prop.get("width", 0)), float(prop.get("height", 0))
+            occupied.append((fx, fy, fx + fw, fy + fh))
+            continue
         if prop.get("type") == "family":
             fx, fy = float(prop.get("x", 0)), float(prop.get("y", 0))
             fw, fh = float(prop.get("width", 0)), float(prop.get("height", 0))
@@ -231,7 +236,9 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
             col, row = index % cols, index // cols
             x = width * (.12 + col * .29)
             y = height * (.25 + row * .34)
-            elements.append(_element(kind, x, y, width * .18, height * .17, "yellow", .35 + index * .22))
+            icon = _element(kind, x, y, width * .18, height * .17, "yellow", .35 + index * .22)
+            icon["subject_card"] = True
+            elements.append(icon)
             elements.append({
                 "type": "text", "x": round(x - width * .015), "y": round(y + height * .22),
                 "width": round(width * .22), "height": round(height * .06),
@@ -240,7 +247,9 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
             })
     if re.search(r"\b(family|families|parents|children|household)\b", value):
         elements[:] = [item for item in elements if item.get("type") not in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
-        elements.append(_element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4))
+        family = _element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4)
+        family["subject_card"] = True
+        elements.append(family)
     abstract_terms = (
         ("inflation", ("inflation",)), ("RISK", ("risk", "uncertainty")),
         ("OPPORTUNITY", ("opportunity", "potential")), ("DEBT", ("debt",)),
