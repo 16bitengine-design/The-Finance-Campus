@@ -4,7 +4,7 @@ from finance_campus.research_pipeline import refresh_topics
 
 
 def fake_fetch(url):
-    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses"}
+    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses mobile money prices insurance deposit stock company bonds fund exchange fraud security"}
 
 
 def test_refresh_adds_unique_researched_topics(tmp_path):
@@ -41,79 +41,53 @@ def test_refresh_uses_new_topics_without_repeating_previous_batch(tmp_path):
     fourth = refresh_topics(path, target=20, fetcher=fake_fetch)
     fifth = refresh_topics(path, target=20, fetcher=fake_fetch)
     assert first["added_count"] == 20
-    assert second["added_count"] == 20
+    assert second["added_count"] == 4
     assert {item["id"] for item in first["added"]}.isdisjoint(
         {item["id"] for item in second["added"]}
     )
-    assert third["added_count"] == 20
-    assert fourth["added_count"] == 6
+    assert third["added_count"] == 0
+    assert fourth["added_count"] == 0
     assert fifth["added_count"] == 0
 
 
 
 
-def test_refresh_adds_evergreen_mindset_topics_not_news_headlines(tmp_path):
+def test_refresh_adds_broad_financial_education_topics(tmp_path):
     result = refresh_topics(tmp_path / "topics.json", target=20, fetcher=fake_fetch)
     assert result["added_count"] == 20
-    assert result["discovery_method"] == "evergreen_money_mindset_blueprints"
+    assert result["discovery_method"] == "curated_financial_education_blueprints"
     assert result["news_feed_topics_added"] == 0
-    assert result["mindset_topics_added"] == 20
-    assert all(item["content_focus"] == "money_mindset_and_behaviour" for item in result["added"])
+    assert result["financial_education_topics_added"] == 20
+    assert all(item["content_focus"] == "financial_education" for item in result["added"])
     assert all(
-        item["discovery_metadata"]["method"] == "evergreen_money_mindset_blueprint"
+        item["discovery_metadata"]["method"] == "curated_financial_education_blueprint"
         for item in result["added"]
     )
-    assert any("looking rich" in item["title"].casefold() for item in result["added"])
-    assert any("comparison" in item["title"].casefold() for item in result["added"])
+    categories = {item["category"] for item in result["added"]}
+    assert "Budgeting and Money Management" in categories
+    assert "Saving and Emergency Funds" in categories
+    assert "Debt and Loans" in categories
+    assert "Banking and Financial Services" in categories
 
 
-def test_inspiration_blueprints_are_carried_into_topic_records(tmp_path):
-    result = refresh_topics(tmp_path / "topics.json", target=66, fetcher=fake_fetch)
-    inspired = {
-        item["topic_slug"]: item["inspiration"]
-        for item in result["added"]
-        if item.get("inspiration")
-    }
-    assert "pay-yourself-first" in inspired
-    assert inspired["pay-yourself-first"]["author"] == "George S. Clason"
-    assert "every-purchase-costs-time" in inspired
-    assert inspired["every-purchase-costs-time"]["author"] == "Vicki Robin and Joe Dominguez"
-    assert "know-when-to-walk-away" in inspired
-    assert "judge-the-decision-not-only-the-result" in inspired
-    assert "luck-is-not-a-repeatable-money-plan" in inspired
-    assert all(
-        item["inspiration"]["kind"] == "paraphrase"
-        and item["inspiration"]["source_url"].startswith("https://")
-        and item["inspiration"]["verification"] == "author_and_original_work_verified"
-        and item["inspiration"]["original_wording_reused"] is False
-        for item in result["added"] if item.get("inspiration")
-    )
-    assert all(
-        item["inspiration"]["use"] == "paraphrased_idea_no_direct_quote"
-        for item in result["added"]
-        if item.get("inspiration")
-    )
+def test_catalogue_has_enough_distinct_topics_for_a_full_weekly_batch():
+    from finance_campus.topic_blueprints import TOPIC_BLUEPRINTS
 
-
-
-def test_catalogue_has_enough_distinct_topics_for_three_full_weekly_batches():
-    from finance_campus.mindset_topics import MINDSET_TOPIC_BLUEPRINTS
-
-    slugs = [item["slug"] for item in MINDSET_TOPIC_BLUEPRINTS]
-    titles = [item["title"].casefold() for item in MINDSET_TOPIC_BLUEPRINTS]
-    assert len(slugs) == 66
+    slugs = [item["slug"] for item in TOPIC_BLUEPRINTS]
+    titles = [item["title"].casefold() for item in TOPIC_BLUEPRINTS]
+    assert len(slugs) == 24
     assert len(slugs) == len(set(slugs))
     assert len(titles) == len(set(titles))
 
 
 def test_new_topic_sources_are_mapped_to_authoritative_educational_sources(tmp_path):
-    result = refresh_topics(tmp_path / "topics.json", target=66, fetcher=fake_fetch)
+    result = refresh_topics(tmp_path / "topics.json", target=24, fetcher=fake_fetch)
     added = {item["topic_slug"]: item for item in result["added"]}
     expected_urls = {
-        "money-needs-a-regular-check-in": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
-        "annual-expenses-are-not-surprises": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
-        "familiar-investment-is-not-automatically-safe": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-72",
-        "routine-beats-waiting-for-motivation": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/learn/financial-habits-norms/",
+        "set-a-financial-goal-you-can-measure": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
+        "bank-deposits-and-protection": "https://www.fdic.gov/consumer-resource-center/money-smart-adults",
+        "investment-risk-and-diversification": "https://www.investor.gov/introduction-investing",
+        "save-with-irregular-income": "https://bou.or.ug/financial_literacy",
     }
     for slug, expected_url in expected_urls.items():
         item = added[slug]
@@ -122,6 +96,7 @@ def test_new_topic_sources_are_mapped_to_authoritative_educational_sources(tmp_p
             "Consumer Financial Protection Bureau",
             "Federal Deposit Insurance Corporation",
             "U.S. Securities and Exchange Commission",
+            "Bank of Uganda",
         }
         assert item["research_status"] == "source_checked_needs_claim_review"
 
@@ -165,9 +140,9 @@ def test_refresh_report_tracks_remaining_catalogue_and_canonical_path(tmp_path):
     path = tmp_path / "production" / "topic-library.json"
     result = refresh_topics(path, target=5, fetcher=fake_fetch)
     assert result["library_path"] == str(path)
-    assert result["blueprint_catalogue_count"] == 66
-    assert result["unused_blueprints_remaining"] == 61
-    assert result["estimated_weeks_of_catalogue_cover_at_21_per_week"] == 2.9
+    assert result["blueprint_catalogue_count"] == 24
+    assert result["unused_blueprints_remaining"] == 19
+    assert result["estimated_weeks_of_catalogue_cover_at_20_per_week"] == 1.0
     assert result["catalogue_exhaustion_warning"] is None
 
 
