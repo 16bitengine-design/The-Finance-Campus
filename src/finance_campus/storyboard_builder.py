@@ -155,8 +155,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         target_prop = visible_props[0]
         target = {
             "x": round(min(
-                float(target_prop["x"]) + float(target_prop["width"]) * .12,
-                float(primary["x"]) + float(primary["width"]) * .98,
+                float(target_prop["x"]) + float(target_prop["width"]) * .5,
             )),
             "y": round(float(target_prop["y"]) + float(target_prop["height"]) * .5),
         }
@@ -164,7 +163,6 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         for beat in primary.get("gesture_beats", []):
             beat["target_x"] = round(min(
                 float(target_prop["x"]) + float(target_prop["width"]) * .5,
-                float(primary["x"]) + float(primary["width"]) * .98,
             ))
             beat["target_y"] = target["y"]
 
