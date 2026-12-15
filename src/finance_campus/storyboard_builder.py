@@ -173,7 +173,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     elif section == "hopeful_and_realistic_possibility":
         person["x"], person["y"] = round(width*.10), round(height*.37)
         person["width"], person["height"] = round(width*.36), round(height*.39)
-        jar["x"], jar["y"] = round(width*.44), round(height*.46)
+        jar["x"], jar["y"] = round(width*.44), round(height*.50)
         jar["width"], jar["height"] = round(width*.22), round(height*.20)
         elements = [person, jar,
             _element("coin", width*.70, height*.39, width*.08, height*.05, "yellow", 1.1),
@@ -203,7 +203,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     else:
         person["x"], person["y"] = round(width*.10), round(height*.37)
         person["width"], person["height"] = round(width*.36), round(height*.39)
-        jar["x"], jar["y"] = round(width*.44), round(height*.50)
+        jar["x"], jar["y"] = round(width*.44), round(height*.46)
         jar["width"], jar["height"] = round(width*.22), round(height*.20)
         elements = [person, jar,
             _element("coin", width*.70, height*.39, width*.08, height*.05, "yellow", 1.0),
