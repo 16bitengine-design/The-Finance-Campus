@@ -53,11 +53,11 @@ def test_visual_identity_and_duration_targets_are_canonical():
 
 def test_operational_settings_reject_superseded_visual_identity():
     settings = load_yaml("config/settings.yaml")
-    settings["visual_identity"]["style"] = "dark_cinematic_amber"
+    settings["visual_identity"]["style"] = "unapproved_visual_style"
     assert any("official colourful 2D cartoon" in error for error in validate_settings(settings))
 
 
 def test_operational_settings_reject_superseded_short_duration():
     settings = load_yaml("config/settings.yaml")
-    settings["production"]["shorts_target_seconds"] = [150, 180]
+    settings["production"]["shorts_target_seconds"] = [30, 120]
     assert any("45–90 seconds" in error for error in validate_settings(settings))
