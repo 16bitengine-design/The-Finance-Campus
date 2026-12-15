@@ -117,7 +117,6 @@ def enrich_storyboard_with_visual_beats(
             character = {
                 "type": "person",
                 "character_id": "finance-campus-guide",
-                "skin_tone": "#965F45",
                 "hair_color": ("#30221E", "#3B241C", "#1E1B2A", "#4B2F22")[index % 4],
                 "hair_style": ("short", "afro", "bun", "headwrap")[index % 4],
                 "accessory": "glasses" if index % 4 == 1 else "none",
