@@ -122,7 +122,8 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
         ax, ay = float(actor.get("x", 0)), float(actor.get("y", 0))
-        aw, ah = float(actor.get("width", 0)) * .82, float(actor.get("height", 0))
+        # Reserve the guide's extended arm and hand as part of the actor footprint.
+        aw, ah = float(actor.get("width", 0)) * 1.45, float(actor.get("height", 0))
         occupied.append((ax, ay, ax + aw, ay + ah))
 
     # Preserve narrative order, but assign each prop a separate safe slot.
@@ -163,7 +164,6 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     visible_props = [item for item in props if float(item.get("end_seconds", 9999)) > 0.01]
     if actors and visible_props:
         primary = actors[0]
-        target_prop = visible_props[0]
         # Keep the arm's base interaction point inside the guide's
         # reachable envelope. The separate gesture beat below is already
         # anchored to the nearest visible prop, so do not overwrite it with a
