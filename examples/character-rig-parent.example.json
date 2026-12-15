@@ -1,6 +1,6 @@
 {
   "id": "parent_01",
-  "name": "Amina",
+  "name": "Finance Campus Guide",
   "canvas": {
     "width": 600,
     "height": 800
@@ -11,9 +11,9 @@
   "outline": "#26364A",
   "accessory": "glasses",
   "clothing": {
-    "top": "#2F6F9F",
-    "trousers": "#26364A",
-    "shoes": "#202936",
+    "top": "#FFFFFF",
+    "trousers": "#243E68",
+    "shoes": "#243E68",
     "trim": "#F5B817"
   },
   "props": [
