@@ -65,11 +65,40 @@ def enrich_storyboard_with_visual_beats(
             part.strip() for part in re.split(r"(?<=[.!?])\s+", narration) if part.strip()
         ] or [narration]
         elements = scene.setdefault("elements", [])
+        bounded_elements = []
         for element in elements:
             if element.get("layer") == "environment" or element.get("type") == "text":
+                bounded_elements.append(element)
                 continue
             start = float(element.get("start_seconds", 0))
-            element.setdefault("end_seconds", min(duration, max(start + beat_seconds, 2.4)))
+            # Timed narration can shorten a scene relative to its draft storyboard.
+            # Drop foreground actions that now begin outside the final scene.
+            if start >= duration:
+                continue
+            existing_end = element.get("end_seconds")
+            proposed_end = (
+                float(existing_end) if existing_end is not None
+                else max(start + beat_seconds, 2.4)
+            )
+            bounded_end = min(duration, proposed_end)
+            if bounded_end > start:
+                element["end_seconds"] = bounded_end
+            else:
+                element.pop("end_seconds", None)
+            # Keep nested motion inside the same final scene window.
+            for motion_key in ("motion", "interaction_animation", "walk_cycle", "open_animation"):
+                motion = element.get(motion_key)
+                if not isinstance(motion, dict):
+                    continue
+                motion_start = max(0.0, float(motion.get("start_seconds", start)))
+                motion_end = min(duration, float(motion.get("end_seconds", duration)))
+                if motion_start >= duration or motion_end <= motion_start:
+                    element.pop(motion_key, None)
+                    continue
+                motion["start_seconds"] = motion_start
+                motion["end_seconds"] = motion_end
+            bounded_elements.append(element)
+        scene["elements"] = elements = bounded_elements
 
         visual_objects = list(scene.get("visual_objects", []))
         beat_count = max(1, math.ceil(duration / beat_seconds))
