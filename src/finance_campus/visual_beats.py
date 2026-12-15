@@ -66,6 +66,32 @@ def enrich_storyboard_with_visual_beats(
                     "phase_seconds": phase,
                     "amplitude": 5.0 if element.get("type") in {"person", "character"} else 3.0,
                 }
+            if isinstance(element.get("gesture_beats"), list):
+                bounded_gestures = []
+                for gesture in element["gesture_beats"]:
+                    if not isinstance(gesture, dict):
+                        continue
+                    times = {
+                        key: float(gesture[key])
+                        for key in ("start_seconds", "peak_seconds", "return_start_seconds", "end_seconds")
+                    }
+                    if not all(math.isfinite(value) for value in times.values()):
+                        raise ValueError("Storyboard gesture beat has non-finite timing")
+                    start = max(0.0, times["start_seconds"])
+                    peak = max(start, times["peak_seconds"])
+                    return_start = max(peak, times["return_start_seconds"])
+                    end = min(duration, times["end_seconds"])
+                    if start >= duration or peak >= duration or return_start >= duration or end <= return_start:
+                        continue
+                    gesture.update({
+                        "start_seconds": start,
+                        "peak_seconds": peak,
+                        "return_start_seconds": return_start,
+                        "end_seconds": end,
+                    })
+                    bounded_gestures.append(gesture)
+                element["gesture_beats"] = bounded_gestures
+
             bounded_elements.append(element)
 
         scene["elements"] = bounded_elements
