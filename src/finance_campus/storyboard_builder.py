@@ -194,7 +194,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
             )
 
 
-def _character_is_needed(text: str) -> bool:
+def _character_is_needed(text: str, section: str) -> bool:
     """Show the guide only when a human emotional reaction adds meaning."""
     cues = (
         "worried", "worry", "fear", "afraid", "stress", "stressed", "pressure",
@@ -203,6 +203,8 @@ def _character_is_needed(text: str) -> bool:
         "confident", "confidence", "proud", "excited", "frustrated", "anxious",
         "embarrassed", "disappointed", "tempted", "temptation",
     )
+    if section in {"escalating_real_world_stakes", "hopeful_and_realistic_possibility"}:
+        return True
     value = text.casefold()
     return any(re.search(rf"\b{re.escape(cue)}\b", value) for cue in cues)
 
@@ -215,10 +217,10 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
         ("rent", ("rent", "landlord", "housing"), "house"),
         ("electricity", ("electricity", "power bill", "utility bill"), "electricity"),
         ("transport", ("transport", "bus fare", "taxi fare", "fuel", "commute"), "transport"),
-        ("medicine", ("medicine", "medication", "pharmacy", "medical bills"), "medicine"),
+        ("medicine", ("medicine", "medication", "pharmacy", "medical bills", "medical cost", "healthcare"), "medicine"),
     )
     found = [(label, kind) for label, terms, kind in expense_items if any(term in value for term in terms)]
-    if found and any(term in value for term in ("expenditure", "expenses", "spending", "spend", "budget", "costs")):
+    if found and (len(found) >= 2 or any(term in value for term in ("expenditure", "expenses", "spending", "spend", "budget", "costs"))):
         elements[:] = [item for item in elements if item.get("type") not in {"wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
         for actor in elements:
             if actor.get("type") in {"person", "character"}:
@@ -281,7 +283,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["hair_color"] = "#30221E"
     person["outfit_color"] = "#FFFFFF"
     person["trouser_color"] = "#243E68"
-    person["visible"] = _character_is_needed(text)
+    person["visible"] = _character_is_needed(text, section)
     character_direction = {
         "relatable_financial_problem": ("worried", "worried"),
         "escalating_real_world_stakes": ("overwhelmed", "overwhelmed"),
@@ -511,7 +513,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         "social", "comparison", "pressure", "partner", "children",
         "colleague", "colleagues", "employer", "boss",
     )
-    if _character_is_needed(text) and any(term in text.casefold() for term in social_cues):
+    if _character_is_needed(text, section) and any(term in text.casefold() for term in social_cues):
         supporting = _element(
             "person", width * .68, height * .28, height * .20, height * .38,
             "yellow", .55,
@@ -521,7 +523,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         supporting["hair_color"] = "#4A3026"
         supporting["outfit_color"] = "#FFFFFF"
         supporting["trouser_color"] = "#243E68"
-        supporting["visible"] = _character_is_needed(text)
+        supporting["visible"] = _character_is_needed(text, section)
         supporting["pose"] = "concerned"
         supporting["expression"] = "worried"
         # Give the second character an active role in the scene: they lean into
