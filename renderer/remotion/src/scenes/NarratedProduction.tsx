@@ -426,7 +426,7 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <path d={`M${width*.025} ${height*.25} H${width*.105}`} fill="none" strokeWidth="9"/>
         </g>
         <g transform={`translate(${width*.36} ${height*.66})`}>
-          <ellipse cx={width*.055} cy={height*.02} rx={width*.055} ry={height*.018} fill="#E6A84A"/>
+          <ellipse cx={width*.055} cy={height*.02} rx={width*.055} ry={height*.018} fill="#FFD34E"/>
           <path d={`M${width*.02} ${height*.02} L${width*.01} ${height*.085} M${width*.09} ${height*.02} L${width*.10} ${height*.085}`} fill="none"/>
         </g>
       </g>
