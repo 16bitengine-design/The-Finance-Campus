@@ -92,7 +92,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     are fitted into explicit slots to prevent money objects, furniture props and
     characters from being piled on top of one another.
     """
-    actors = [item for item in elements if item.get("type") in {"person", "character"}]
+    actors = [item for item in elements if item.get("type") in {"person", "character"} and item.get("visible", True)]
     props = [
         item for item in elements
         if item.get("type") in {
@@ -195,6 +195,65 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
             )
 
 
+def _character_is_needed(text: str) -> bool:
+    """Show the guide only when a human emotional reaction adds meaning."""
+    cues = (
+        "worried", "worry", "fear", "afraid", "stress", "stressed", "pressure",
+        "overwhelmed", "struggle", "struggling", "confused", "confusion",
+        "surprised", "shock", "regret", "relief", "relieved", "hope", "hopeful",
+        "confident", "confidence", "proud", "excited", "frustrated", "anxious",
+        "embarrassed", "disappointed", "tempted", "temptation",
+    )
+    value = text.casefold()
+    return any(re.search(rf"\\b{re.escape(cue)}\\b", value) for cue in cues)
+
+
+def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, height: int) -> None:
+    """Add concrete, labelled visual subjects for nouns named in the narration."""
+    value = text.casefold()
+    expense_items = (
+        ("food", ("food", "groceries", "meals"), "basket"),
+        ("rent", ("rent", "landlord", "housing"), "house"),
+        ("electricity", ("electricity", "power bill", "utility bill"), "electricity"),
+        ("transport", ("transport", "bus fare", "taxi fare", "fuel", "commute"), "transport"),
+        ("medicine", ("medicine", "medication", "pharmacy", "medical bills"), "medicine"),
+    )
+    found = [(label, kind) for label, terms, kind in expense_items if any(term in value for term in terms)]
+    if found and any(term in value for term in ("expenditure", "expenses", "spending", "spend", "budget", "costs")):
+        elements[:] = [item for item in elements if item.get("type") not in {"person", "character"}]
+        cols = 3
+        for index, (label, kind) in enumerate(found):
+            col, row = index % cols, index // cols
+            x = width * (.12 + col * .29)
+            y = height * (.25 + row * .34)
+            elements.append(_element(kind, x, y, width * .18, height * .17, "yellow", .35 + index * .22))
+            elements.append({
+                "type": "text", "x": round(x - width * .015), "y": round(y + height * .22),
+                "width": round(width * .22), "height": round(height * .06),
+                "text": label.upper(), "font_size": max(28, round(width * .035)),
+                "color": "navy", "start_seconds": .55 + index * .22, "draw_seconds": .35,
+            })
+    if re.search(r"\\b(family|families|parents|children|household)\\b", value):
+        elements[:] = [item for item in elements if item.get("type") not in {"person", "character"}]
+        elements.append(_element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4))
+    abstract_terms = (
+        ("inflation", ("inflation",)), ("RISK", ("risk", "uncertainty")),
+        ("OPPORTUNITY", ("opportunity", "potential")), ("DEBT", ("debt",)),
+        ("FREEDOM", ("freedom", "financial independence")),
+        ("CONFIDENCE", ("confidence", "self-belief")),
+    )
+    for index, (label, terms) in enumerate(abstract_terms):
+        if any(term in value for term in terms):
+            elements.append({
+                "type": "text", "x": round(width * (.12 + index * .025)),
+                "y": round(height * (.16 + index * .035)),
+                "width": round(width * .72), "height": round(height * .12),
+                "text": label.upper(), "font_size": max(44, round(width * .075)),
+                "color": "coral" if label in {"RISK", "DEBT"} else "teal",
+                "start_seconds": .6, "draw_seconds": .5,
+            })
+            break
+
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
     """Compose a distinct illustrated story beat for each part of the lesson."""
     visual_objects, _, _ = _visual_types(text, section)
@@ -211,7 +270,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["character_id"] = "finance-campus-guide"
     person["skin_tone"] = "#965F45"
     person["hair_color"] = "#30221E"
-    person["outfit_color"] = "#2879B8"
+    person["outfit_color"] = "#FFFFFF"\n    person["trouser_color"] = "#243E68"\n    person["visible"] = _character_is_needed(text)
     character_direction = {
         "relatable_financial_problem": ("worried", "worried"),
         "escalating_real_world_stakes": ("overwhelmed", "overwhelmed"),
@@ -441,7 +500,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         "social", "comparison", "pressure", "partner", "children",
         "colleague", "colleagues", "employer", "boss",
     )
-    if any(term in text.casefold() for term in social_cues):
+    if _character_is_needed(text) and any(term in text.casefold() for term in social_cues):
         supporting = _element(
             "person", width * .68, height * .28, height * .20, height * .38,
             "yellow", .55,
@@ -449,7 +508,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         supporting["character_id"] = "finance-campus-supporting-character"
         supporting["skin_tone"] = "#6F4938"
         supporting["hair_color"] = "#4A3026"
-        supporting["outfit_color"] = "#E8755D"
+        supporting["outfit_color"] = "#FFFFFF"\n        supporting["trouser_color"] = "#243E68"\n        supporting["visible"] = _character_is_needed(text)
         supporting["pose"] = "concerned"
         supporting["expression"] = "worried"
         # Give the second character an active role in the scene: they lean into
