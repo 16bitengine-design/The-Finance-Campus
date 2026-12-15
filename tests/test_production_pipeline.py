@@ -35,15 +35,15 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
             "scene_count": 7,
         }
 
-    def fake_render(storyboard, output_path, **kwargs):
+    def fake_render(manifest, *, audio_path, output_path):
         path = Path(output_path)
         path.write_bytes(b"fake mp4")
-        assert kwargs["audio_path"].endswith("narration.wav")
-        assert kwargs["captions_path"].endswith("captions.srt")
+        assert audio_path.endswith("narration.wav")
+        assert manifest["scenes"]
         return path
 
     monkeypatch.setattr(production_pipeline, "synthesize_storyboard", fake_synthesis)
-    monkeypatch.setattr(production_pipeline, "render_video", fake_render)
+    monkeypatch.setattr(production_pipeline, "render_remotion_video", fake_render)
     monkeypatch.setattr(
         production_pipeline, "validate_final_video",
         lambda *args, **kwargs: {"passed": True, "video_codec": "h264"},
@@ -65,7 +65,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
     )
 
     manifest = production_pipeline.produce_video_from_script(
-        _script(), tmp_path, pipeline_factory=object(), renderer_backend="python",
+        _script(), tmp_path, pipeline_factory=object(), renderer_backend="remotion",
     )
     assert manifest["status"] == "awaiting_visual_review"
     assert manifest["technical_quality_approved"] is True
