@@ -11,7 +11,7 @@ def sample_storyboard():
             "duration_seconds": 8,
             "elements": [
                 {"type": "rect", "x": 120, "y": 160, "width": 240, "height": 150, "color": "navy"},
-                {"type": "arrow", "x1": 390, "y1": 240, "x2": 560, "y2": 240, "color": "gold"},
+                {"type": "arrow", "x1": 390, "y1": 240, "x2": 560, "y2": 240, "color": "yellow"},
                 {"type": "text", "x": 140, "y": 350, "text": "Amount owed", "color": "teal"},
             ],
         }]
