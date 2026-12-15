@@ -39,7 +39,7 @@
           "y": 170,
           "width": 300,
           "height": 190,
-          "color": "green",
+          "color": "teal",
           "start_seconds": 0.2,
           "draw_seconds": 0.8
         },
@@ -49,7 +49,7 @@
           "y1": 390,
           "x2": 500,
           "y2": 570,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 1.1,
           "draw_seconds": 0.5
         },
@@ -69,7 +69,7 @@
           "y": 1030,
           "width": 110,
           "height": 110,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 2.7,
           "draw_seconds": 0.5
         },
@@ -79,7 +79,7 @@
           "y": 1030,
           "width": 110,
           "height": 110,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 3.1,
           "draw_seconds": 0.5
         },
@@ -89,7 +89,7 @@
           "y": 1030,
           "width": 110,
           "height": 110,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 3.5,
           "draw_seconds": 0.5
         },
@@ -98,7 +98,7 @@
           "x": 190,
           "y": 1280,
           "text": "Every shilling needs a job",
-          "color": "green",
+          "color": "teal",
           "start_seconds": 4,
           "draw_seconds": 0.2
         }
@@ -149,7 +149,7 @@
           "y": 260,
           "width": 300,
           "height": 190,
-          "color": "green",
+          "color": "teal",
           "start_seconds": 0.7,
           "draw_seconds": 0.7
         },
@@ -159,7 +159,7 @@
           "y1": 560,
           "x2": 480,
           "y2": 780,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 1.5,
           "draw_seconds": 0.5
         },
@@ -179,7 +179,7 @@
           "y": 1190,
           "width": 140,
           "height": 140,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 3,
           "draw_seconds": 0.5
         },
@@ -229,7 +229,7 @@
           "y": 180,
           "width": 140,
           "height": 140,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 0.2,
           "draw_seconds": 0.5
         },
@@ -239,7 +239,7 @@
           "y1": 350,
           "x2": 500,
           "y2": 520,
-          "color": "green",
+          "color": "teal",
           "start_seconds": 0.8,
           "draw_seconds": 0.5
         },
@@ -249,7 +249,7 @@
           "y": 560,
           "width": 320,
           "height": 480,
-          "color": "green",
+          "color": "teal",
           "start_seconds": 1.4,
           "draw_seconds": 1
         },
@@ -259,7 +259,7 @@
           "y": 470,
           "width": 90,
           "height": 90,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 2.5,
           "draw_seconds": 0.5
         },
@@ -269,7 +269,7 @@
           "y": 430,
           "width": 90,
           "height": 90,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 3,
           "draw_seconds": 0.5
         },
@@ -279,7 +279,7 @@
           "y": 470,
           "width": 90,
           "height": 90,
-          "color": "gold",
+          "color": "yellow",
           "start_seconds": 3.5,
           "draw_seconds": 0.5
         },
@@ -288,7 +288,7 @@
           "x": 210,
           "y": 1200,
           "text": "Small steps. More security.",
-          "color": "green",
+          "color": "teal",
           "start_seconds": 4,
           "draw_seconds": 0.2
         }
@@ -301,7 +301,7 @@
     "charcoal",
     "deep_brown",
     "amber",
-    "gold",
+    "yellow",
     "warm_white"
   ]
 }
