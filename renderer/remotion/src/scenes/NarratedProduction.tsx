@@ -110,7 +110,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const handY = gestureTarget
     ? 300 + (((gestureTarget.y - characterY) / height * 420) - 300) * reachProgress
     : (reaching ? 245 : 300);
-  const clampedHandX = Math.max(18, Math.min(205, handX));
+  const clampedHandX = Math.max(18, Math.min(245, handX));
   const clampedHandY = Math.max(70, Math.min(355, handY));
   const leftHandX = reaching && !targetIsRight ? clampedHandX : 50;
   const leftHandY = reaching && !targetIsRight ? clampedHandY : 300;
@@ -135,7 +135,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
       {/* arms with animated gesture/reach */}
       <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)}`}
         fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
-      <path d={`M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
+      <path d={`M152 211 Q184 231 179 273 L${Math.min(250, rightHandX)} ${Math.min(365, rightHandY)}`}
         fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
       <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)} M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
         fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
