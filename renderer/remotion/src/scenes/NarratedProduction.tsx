@@ -76,9 +76,9 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const walking = Boolean(action.walk_cycle) && frame >= (action.walk_cycle?.start_frame ?? Infinity) &&
     frame <= (action.walk_cycle?.end_frame ?? -Infinity);
   const legSwing = walking ? Math.sin(walk * Math.PI * 2 * 2) * 13 : 0;
-  const outfit = action.outfit_color ?? colorOf(action.color, BLUE);
-  const skin = action.skin_tone ?? "#9A6248";
-  const hair = action.hair_color ?? "#34251F";
+  const outfit = action.outfit_color ?? colorOf(action.color, "#788B9D");
+  const skin = action.skin_tone ?? "#9B8174";
+  const hair = action.hair_color ?? "#463C37";
   const hairStyle = action.hair_style ?? "short";
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
@@ -121,23 +121,23 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const leanAngle = reaching ? -4.5 * reachProgress : 0;
   return (
     <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420}) rotate(${leanAngle} 110 220)`} opacity={progress}>
-      <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".16"/>
+      <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".11"/>
       {/* legs and bright trainers */}
       <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
-        fill="#344A68" stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+        fill="#586A7D" stroke={INK} strokeWidth="4.5" strokeLinejoin="round"/>
       <path d={`M${80-legSwing} 386 Q61 390 58 404 Q61 416 105 414 L111 405 L104 390Z`}
         fill={WHITE} stroke={INK} strokeWidth="7"/>
       <path d={`M${132+legSwing} 386 Q153 390 158 404 Q156 416 174 414 L178 405 L157 390Z`}
         fill={WHITE} stroke={INK} strokeWidth="7"/>
-      <path d="M70 405 H104 M145 405 H171" stroke={CORAL} strokeWidth="6" strokeLinecap="round"/>
+      <path d="M70 405 H104 M145 405 H171" stroke={CORAL} strokeWidth="4" strokeLinecap="round"/>
       {/* torso, shirt and jacket */}
       <path d="M68 190 Q110 172 152 190 L166 307 Q110 329 54 307Z"
-        fill={outfit} stroke={INK} strokeWidth="8" strokeLinejoin="round"/>
+        fill={outfit} stroke={INK} strokeWidth="3.5" strokeLinejoin="round"/>
       <path d="M93 190 L110 225 L127 190 L133 309 L87 309Z" fill={CREAM} stroke={INK} strokeWidth="5"/>
       <path d="M109 225 L109 300" stroke={CORAL} strokeWidth="5"/>
       {/* arms with animated gesture/reach */}
       <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)}`}
-        fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
+        fill="none" stroke={outfit} strokeWidth="18" strokeLinecap="round"/>
       <path d={`M152 211 Q184 231 179 273 L${Math.min(250, rightHandX)} ${Math.min(365, rightHandY)}`}
         fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
       <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)} M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
