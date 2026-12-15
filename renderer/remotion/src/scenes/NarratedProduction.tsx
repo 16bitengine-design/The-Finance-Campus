@@ -627,7 +627,7 @@ const Captions: React.FC<{ cues: CaptionCue[]; fps: number; suppressFromFrame?: 
       position: "absolute", left: "6%", right: "6%", bottom: "9%",
       maxWidth: "88%", margin: "0 auto",
       display: "flex", justifyContent: "center", alignItems: "center",
-      flexWrap: "wrap", gap: 10, padding: "13px 22px",
+      flexWrap: "wrap", columnGap: 22, rowGap: 8, padding: "13px 22px",
       background: "rgba(38,55,70,.94)", border: "3px solid #FFFFFF",
       borderRadius: 20, boxShadow: "0 5px 0 rgba(0,0,0,.18)",
       fontFamily: "Arial Black, Arial, sans-serif", fontSize: 56,
