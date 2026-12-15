@@ -97,7 +97,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         item for item in elements
         if item.get("type") in {
             "wallet", "money_note", "savings_jar", "coin", "house", "bank",
-            "phone", "shield", "calendar", "chart", "basket",
+            "phone", "shield", "calendar", "chart", "basket", "electricity", "transport", "medicine", "family",
         }
     ]
     # Two narrow columns on the right keep the protagonist's silhouette clear.
@@ -205,7 +205,7 @@ def _character_is_needed(text: str) -> bool:
         "embarrassed", "disappointed", "tempted", "temptation",
     )
     value = text.casefold()
-    return any(re.search(rf"\\b{re.escape(cue)}\\b", value) for cue in cues)
+    return any(re.search(rf"\b{re.escape(cue)}\b", value) for cue in cues)
 
 
 def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, height: int) -> None:
@@ -233,7 +233,7 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
                 "text": label.upper(), "font_size": max(28, round(width * .035)),
                 "color": "navy", "start_seconds": .55 + index * .22, "draw_seconds": .35,
             })
-    if re.search(r"\\b(family|families|parents|children|household)\\b", value):
+    if re.search(r"\b(family|families|parents|children|household)\b", value):
         elements[:] = [item for item in elements if item.get("type") not in {"person", "character"}]
         elements.append(_element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4))
     abstract_terms = (
@@ -556,7 +556,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         elements.append(supporting)
 
     # Scene headings are omitted; synchronized narration captions carry the words.
-    elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
+    _add_subject_visuals(elements, text, width, height)\n    elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
     # Apply the script-specific composition offset to the full illustration group.
     for item in elements:
         if "x" in item and item["type"] != "text":
