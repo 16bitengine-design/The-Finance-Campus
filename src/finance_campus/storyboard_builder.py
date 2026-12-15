@@ -284,7 +284,9 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["character_id"] = "finance-campus-guide"
     person["skin_tone"] = "#965F45"
     person["hair_color"] = "#30221E"
-    person["outfit_color"] = "#FFFFFF"\n    person["trouser_color"] = "#243E68"\n    person["visible"] = _character_is_needed(text)
+    person["outfit_color"] = "#FFFFFF"
+    person["trouser_color"] = "#243E68"
+    person["visible"] = _character_is_needed(text)
     character_direction = {
         "relatable_financial_problem": ("worried", "worried"),
         "escalating_real_world_stakes": ("overwhelmed", "overwhelmed"),
@@ -522,7 +524,9 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         supporting["character_id"] = "finance-campus-supporting-character"
         supporting["skin_tone"] = "#6F4938"
         supporting["hair_color"] = "#4A3026"
-        supporting["outfit_color"] = "#FFFFFF"\n        supporting["trouser_color"] = "#243E68"\n        supporting["visible"] = _character_is_needed(text)
+        supporting["outfit_color"] = "#FFFFFF"
+        supporting["trouser_color"] = "#243E68"
+        supporting["visible"] = _character_is_needed(text)
         supporting["pose"] = "concerned"
         supporting["expression"] = "worried"
         # Give the second character an active role in the scene: they lean into
@@ -570,7 +574,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         elements.append(supporting)
 
     # Scene headings are omitted; synchronized narration captions carry the words.
-    _add_subject_visuals(elements, text, width, height)\n    elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
+    _add_subject_visuals(elements, text, width, height)
+    elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
     # Apply the script-specific composition offset to the full illustration group.
     for item in elements:
         if "x" in item and item["type"] != "text":
