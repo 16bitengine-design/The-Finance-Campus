@@ -206,7 +206,7 @@ def enrich_storyboard_with_visual_beats(
                 "y": prop_y,
                 "width": prop_width,
                 "height": prop_height,
-                "color": ("gold", "green", "coral", "blue")[index % 4],
+                "color": ("yellow", "teal", "coral", "blue")[index % 4],
                 "start_seconds": start + 0.12,
                 "draw_seconds": 0.42,
                 "end_seconds": end,
