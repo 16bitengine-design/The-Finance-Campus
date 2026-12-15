@@ -164,18 +164,14 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     visible_props = [item for item in props if float(item.get("end_seconds", 9999)) > 0.01]
     if actors and visible_props:
         primary = actors[0]
-        # Keep the arm's base interaction point inside the guide's
-        # reachable envelope. The separate gesture beat below is already
-        # anchored to the nearest visible prop, so do not overwrite it with a
-        # distant prop centre (which can stretch the arm across the scene).
-        target = {
+        # Preserve the story-authored interaction point. Props have already
+        # been moved into their final collision-free slots, so the gesture
+        # target can now be resolved against their actual rendered positions.
+        target = primary.get("interaction_target") or {
             "x": round(float(primary["x"]) + float(primary["width"]) * .92),
             "y": round(float(primary["y"]) + float(primary["height"]) * .58),
         }
         primary["interaction_target"] = target
-        # Props are moved into their final collision-free slots above. Resolve
-        # the gesture target only after that placement, using the closest
-        # visible prop to the guide's intended interaction point.
         nearest_prop = min(
             visible_props,
             key=lambda item: (
