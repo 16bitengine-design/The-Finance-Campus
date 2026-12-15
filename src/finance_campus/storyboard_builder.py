@@ -248,7 +248,7 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
                 "text": label.upper(), "font_size": max(28, round(width * .035)),
                 "color": "navy", "start_seconds": .55 + index * .22, "draw_seconds": .35,
             })
-    if re.search(r"\b(family|families|parents|children|household)\b", value):
+    if re.search(r"\b(family|families|parents|children)\b", value):
         elements[:] = [item for item in elements if item.get("type") not in {"wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
         for actor in elements:
             if actor.get("type") in {"person", "character"}:
