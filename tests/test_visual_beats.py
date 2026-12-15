@@ -21,10 +21,13 @@ def test_timing_pass_preserves_authored_characters_and_props_without_generic_fil
     result = enrich_storyboard_with_visual_beats(source)
     scene = result["scenes"][0]
     assert scene["visual_beat_interval_seconds"] == 2.2
-    assert scene["visual_beat_count"] == 1
+    assert scene["visual_beat_count"] == 5
     assert len([item for item in scene["elements"] if item["type"] == "person"]) == 1
     assert [item["type"] for item in scene["elements"]] == ["person", "wallet", "rect"]
     assert all("end_seconds" not in item for item in scene["elements"])
+    assert scene["elements"][0]["idle_animation"]["end_seconds"] == 9.0
+    assert scene["elements"][0]["idle_animation"]["cycle_seconds"] == 2.2
+    assert "idle_animation" not in scene["elements"][2]
     assert source["scenes"][0]["elements"][0].get("end_seconds") is None
 
 
