@@ -91,12 +91,12 @@ def test_final_video_qc_rejects_clipped_audio(monkeypatch, tmp_path):
         final_video_qc.validate_final_video(video, video_format="short")
 
 
-def test_final_video_qc_rejects_videos_below_150_seconds(monkeypatch, tmp_path):
+def test_final_video_qc_rejects_videos_below_45_seconds(monkeypatch, tmp_path):
     video = tmp_path / "too-short.mp4"
     video.write_bytes(b"x" * 20_000)
     data = _probe_json()
-    data["streams"][0]["nb_frames"] = "4499"
-    data["format"]["duration"] = "149.967"
+    data["streams"][0]["nb_frames"] = "1349"
+    data["format"]["duration"] = "44.967"
 
     def fake_run(command, **kwargs):
         if command[0] == "ffprobe":
@@ -105,5 +105,5 @@ def test_final_video_qc_rejects_videos_below_150_seconds(monkeypatch, tmp_path):
 
     monkeypatch.setattr(final_video_qc.shutil, "which", lambda name: name)
     monkeypatch.setattr(final_video_qc.subprocess, "run", fake_run)
-    with pytest.raises(RuntimeError, match="minimum is 150"):
+    with pytest.raises(RuntimeError, match="minimum is 45"):
         final_video_qc.validate_final_video(video, video_format="short")
