@@ -348,13 +348,19 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
       ].map((p,i)=><g key={i}>
         <circle cx={w*p.x} cy={h*p.y} r={Math.min(w,h)*p.r} fill={p.c}/>
         <path d={`M${w*(p.x-.16)} ${h*(p.y+.15)} Q${w*p.x} ${h*(p.y+.02)} ${w*(p.x+.16)} ${h*(p.y+.15)} L${w*(p.x+.21)} ${h*.94} H${w*(p.x-.21)}Z`} fill={i===1?"#F47762":i===2?"#FFD34E":"#3977B8"}/>
-        <path d={`M${w*(p.x-.05)} ${h*(p.y+.02)} Q${w*p.x} ${h*(p.y+.07)} ${w*(p.x+.05)} ${h*(p.y+.02)}`} fill="none" stroke={INK} strokeWidth="4"/>
+        <circle cx={w*(p.x-.045)} cy={h*(p.y-.015)} r={Math.min(w,h)*.012} fill={INK} stroke="none"/>
+        <circle cx={w*(p.x+.045)} cy={h*(p.y-.015)} r={Math.min(w,h)*.012} fill={INK} stroke="none"/>
+        <path d={`M${w*(p.x-.05)} ${h*(p.y+.045)} Q${w*p.x} ${h*(p.y+.105)} ${w*(p.x+.05)} ${h*(p.y+.045)}`} fill="none" stroke={INK} strokeWidth="4"/>
       </g>)}
     </g>;
   }
   if (action.type === "basket") {
     return <g transform={`translate(${tx} ${ty})`} {...outline}>
       <path d={`M${w*.08} ${h*.38} H${w*.92} L${w*.8} ${h*.95} H${w*.2}Z`} fill="#E7A45D"/>
+      <circle cx={w*.30} cy={h*.39} r={h*.15} fill="#F47762" stroke={INK} strokeWidth="4"/>
+      <circle cx={w*.52} cy={h*.34} r={h*.16} fill="#FFD34E" stroke={INK} strokeWidth="4"/>
+      <path d={`M${w*.65} ${h*.43} Q${w*.78} ${h*.20} ${w*.86} ${h*.39} Q${w*.78} ${h*.58} ${w*.65} ${h*.43}Z`} fill="#28A7A0" stroke={INK} strokeWidth="4"/>
+      <path d={`M${w*.25} ${h*.27} Q${w*.30} ${h*.18} ${w*.35} ${h*.28} M${w*.49} ${h*.18} Q${w*.54} ${h*.10} ${w*.58} ${h*.20}`} fill="none" stroke="#21776F" strokeWidth="5" strokeLinecap="round"/>
       <path d={`M${w*.25} ${h*.4} Q${w*.5} -${h*.22} ${w*.75} ${h*.4}`} fill="none" stroke={INK} strokeWidth="8"/>
       <path d={`M${w*.32} ${h*.48} V${h*.86} M${w*.5} ${h*.48} V${h*.86} M${w*.68} ${h*.48} V${h*.86}`} stroke="#A36B3F" strokeWidth="5"/>
     </g>;
