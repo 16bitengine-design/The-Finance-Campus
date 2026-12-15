@@ -60,13 +60,13 @@ visual_identity:
     prohibit_static_full_scene_reveal: true
     prohibit_text_only_scenes: true
     prohibit_repetitive_automatic_zoom_cycles: true
-  visual_metaphors:
-    - "collars and chains for financial obligations"
-    - "cages and mazes for psychological money traps"
-    - "mirrors and masks for identity and status spending"
-    - "storms and spotlights for pressure and attention"
-    - "battlefields and shields for disciplined decision-making"
-    - "stairs, doors and horizons for realistic financial progress"
+  visual_storytelling_examples:
+    - "a worker receives a payslip and divides money into clearly labelled envelopes"
+    - "a customer compares prices and chooses between two baskets"
+    - "a family discusses a household budget around a table"
+    - "a shopkeeper records sales and separates business cash from personal money"
+    - "a bank customer asks questions before signing a loan agreement"
+    - "a savings jar fills gradually as coins are deposited"
 copyright:
   default_policy: "clean_room_original_creation"
   prohibit_third_party_source_code_reuse: true
@@ -77,8 +77,8 @@ copyright:
   fail_release_on_unknown_or_noncommercial_rights: true
   require_human_final_rights_review: true
 production:
-  minimum_video_duration_seconds: 150
-  shorts_target_seconds: [150, 180]
+  minimum_video_duration_seconds: 45
+  shorts_target_seconds: [45, 90]
   long_form_target_minutes: [5, 10]
   publishing_enabled: false
   require_quality_gate: true
@@ -110,7 +110,7 @@ cost_policy:
   stop_if_zero_cost_path_unavailable: true
 automation:
   operating_mode: "staged_automation_pending_release_validation"
-  require_routine_human_approval: true
+  require_routine_human_approval: false
   auto_research: true
   auto_topic_selection: true
   auto_script_generation: true
@@ -120,77 +120,41 @@ automation:
   auto_rendering: true
   auto_quality_control: true
   auto_publish_after_all_gates_pass: false
-  auto_publication_verification: false
-  auto_retry_recoverable_failures: false
-  prevent_duplicate_publications: false
-  notify_on_blocking_failures: false
+  auto_publication_verification: true
+  auto_retry_recoverable_failures: true
+  prevent_duplicate_publications: true
+  notify_on_blocking_failures: true
   publishing_activation_requires_end_to_end_validation: true
   initial_platform_authorization_required: true
 editorial:
-  psychological_finance:
-    enabled: true
-    focus:
-      - "money beliefs and identity"
-      - "scarcity mindset and fear"
-      - "status, comparison and social pressure"
-      - "impulse control and delayed gratification"
-      - "habits, discipline and self-trust"
-      - "debt psychology and financial avoidance"
-      - "agency, resilience and long-term thinking"
-    rule: "Explain the psychological mechanism, show its financial consequence, then give a realistic action viewers can take."
-  narrative_voice:
-    blend: "preacher + motivational speaker + statesperson + superhero + villain strategist + army general + entrepreneur"
-    delivery:
-      preacher: "moral clarity, conviction and memorable repetition without preaching a religion"
-      motivational_speaker: "energy, hope, momentum and direct audience address"
-      statesperson: "rhetorical cadence, public stakes and memorable declarations without partisan persuasion"
-      superhero: "heroic agency, courage and transformation"
-      villain_strategist: "controlled intensity, calculated pauses and sharp strategic framing; never glorify exploitation"
-      army_general: "commanding brevity, discipline and decisive calls to action"
-      entrepreneur: "ownership, opportunity, cash flow, trade-offs and execution"
-    guardrails:
-      require_financial_accuracy: true
-      prohibit_manipulative_panic: true
-      prohibit_shaming_low_income_viewers: true
-      prohibit_false_urgency: true
-      prohibit_guaranteed_wealth_claims: true
-      distinguish_hypothetical_examples: true
-      keep_country_specific_rules_labeled: true
-  emotional_promise:
-    - "hope"
-    - "possibility"
-    - "confidence"
-    - "empowerment"
-    - "motivation"
-    - "financial_agency"
-  purpose: "Move viewers from awareness to informed, practical action."
-  escalation:
-    enabled: true
-    use_realistic_financial_stakes: true
-    show_cumulative_consequences: true
-    connect_consequences_to_viewer_decisions: true
-    prohibit_manufactured_panic: true
-  required_story_arc:
-    - "relatable_financial_problem"
-    - "escalating_real_world_stakes"
-    - "clear_explanation_of_why_it_matters"
-    - "hopeful_and_realistic_possibility"
-    - "practical_action_viewers_can_take"
-    - "empowering_close"
-  acceptable_urgency_topics:
-    - "poverty"
-    - "debt"
-    - "inflation"
-    - "unemployment"
-    - "financial_insecurity"
-    - "unexpected_expenses"
-    - "scams_and_fraud"
+  mission: "Make personal finance easy to understand through accurate, engaging and practical stories."
+  categories:
+    - "budgeting and money management"
+    - "saving and emergency funds"
+    - "debt and loans"
+    - "banking and financial services"
+    - "investing fundamentals"
+    - "stocks, bonds and ETFs"
+    - "compound interest"
+    - "wealth creation"
+    - "retirement planning"
+    - "financial psychology"
+    - "inflation and purchasing power"
+    - "insurance"
+    - "financial scams and fraud"
+    - "entrepreneurship and cash flow"
+    - "financial literacy"
+  geographic_policy:
+    audience: "global, including Uganda and East Africa"
+    identify_country_specific_rules: true
+    use_relevant_local_examples: true
+  narration:
+    tone: "clear, natural, engaging, confident and accessible"
+    avoid: ["shaming", "manufactured panic", "false urgency", "guaranteed wealth claims"]
   safeguards:
     require_evidence_for_factual_claims: true
     label_hypothetical_examples: true
     distinguish_risk_from_certainty: true
-    prohibit_guaranteed_wealth_claims: true
     prohibit_guaranteed_investment_returns: true
-    prohibit_shaming_people_in_financial_difficulty: true
-    prohibit_exploitative_fear: true
+    prohibit_personalized_financial_advice: true
     always_offer_a_realistic_next_step: true
