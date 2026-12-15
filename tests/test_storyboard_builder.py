@@ -405,3 +405,65 @@ def test_protagonist_has_body_movement_in_every_story_scene():
         assert person["motion"]["to_x"] != person["motion"]["from_x"]
         assert person["walk_cycle"]["end_seconds"] > person["walk_cycle"]["start_seconds"]
         assert person["interaction_target"]
+
+
+
+def test_subject_led_expenditure_scene_shows_named_costs_without_the_guide():
+    script = _script()
+    script["sections"]["relatable_financial_problem"] = (
+        "Expenditure includes food, rent, electricity, transport and medicine."
+    )
+    storyboard = build_storyboard(
+        script, video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    scene = storyboard["scenes"][0]
+    kinds = {item["type"] for item in scene["elements"]}
+    labels = {item.get("text") for item in scene["elements"] if item["type"] == "text"}
+    assert {"basket", "house", "electricity", "transport", "medicine"} <= kinds
+    assert {"FOOD", "RENT", "ELECTRICITY", "TRANSPORT", "MEDICINE"} <= labels
+    assert not any(item["type"] == "person" for item in scene["elements"])
+
+
+def test_family_narration_uses_family_artwork_not_the_recurring_character():
+    script = _script()
+    script["sections"]["relatable_financial_problem"] = (
+        "A family plans its household budget together."
+    )
+    storyboard = build_storyboard(
+        script, video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    scene = storyboard["scenes"][0]
+    assert any(item["type"] == "family" for item in scene["elements"])
+    assert not any(item["type"] == "person" for item in scene["elements"])
+
+
+def test_abstract_financial_concepts_are_emphasized_as_animated_words():
+    script = _script()
+    script["sections"]["relatable_financial_problem"] = (
+        "Inflation increases the cost of everyday living."
+    )
+    storyboard = build_storyboard(
+        script, video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    assert any(
+        item["type"] == "text" and item.get("text") == "INFLATION"
+        for item in storyboard["scenes"][0]["elements"]
+    )
+
+
+def test_recurring_guide_uses_white_shirt_navy_trousers_and_is_optional():
+    script = _script()
+    storyboard = build_storyboard(
+        script, video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    guide = next(
+        item for item in storyboard["scenes"][0]["elements"]
+        if item["type"] == "person"
+    )
+    assert guide["outfit_color"] == "#FFFFFF"
+    assert guide["trouser_color"] == "#243E68"
+    assert guide["visible"] is False
