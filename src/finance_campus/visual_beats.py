@@ -32,6 +32,42 @@ def _pose_for(text: str, index: int) -> tuple[str, str]:
     return (("thinking", "calm"), ("reaching", "calm"), ("confident", "calm"))[index % 3]
 
 
+def _character_identity(text: str, index: int) -> dict[str, str]:
+    """Choose a recurring original character identity from the narrated role."""
+    value = text.casefold()
+    profiles = (
+        (("shopkeeper", "seller", "market stall", "customer"), "finance-campus-shopkeeper", "#70452F", "#3B241C", "headwrap", "#E8755D"),
+        (("banker", "bank staff", "loan officer", "lender"), "finance-campus-banker", "#B87955", "#1E1B2A", "bun", "#2879B8"),
+        (("parent", "mother", "father", "family", "children"), "finance-campus-parent", "#965F45", "#30221E", "afro", "#E8755D"),
+        (("worker", "employee", "salary", "payday", "employer"), "finance-campus-worker", "#C58A65", "#4B2F22", "short", "#2879B8"),
+        (("student", "young person", "teenager"), "finance-campus-student", "#70452F", "#30221E", "afro", "#6D79C7"),
+        (("friend", "colleague", "partner"), "finance-campus-friend", "#B87955", "#3B241C", "bun", "#2E9D87"),
+    )
+    for terms, identity, skin, hair, style, outfit in profiles:
+        if any(term in value for term in terms):
+            return {
+                "character_id": identity,
+                "skin_tone": skin,
+                "hair_color": hair,
+                "hair_style": style,
+                "outfit_color": outfit,
+            }
+    variants = (
+        ("#965F45", "#30221E", "short", "#2879B8"),
+        ("#B87955", "#3B241C", "afro", "#E8755D"),
+        ("#70452F", "#1E1B2A", "bun", "#6D79C7"),
+        ("#C58A65", "#4B2F22", "headwrap", "#2E9D87"),
+    )
+    skin, hair, style, outfit = variants[index % len(variants)]
+    return {
+        "character_id": "finance-campus-guide",
+        "skin_tone": skin,
+        "hair_color": hair,
+        "hair_style": style,
+        "outfit_color": outfit,
+    }
+
+
 def _prop_for(text: str, fallback: list[str], index: int) -> str:
     value = text.casefold()
     for terms, prop in _PROP_RULES:
@@ -114,12 +150,8 @@ def enrich_storyboard_with_visual_beats(
             side = 0.08 if index % 2 else 0.66
             character = {
                 "type": "person",
-                "character_id": "finance-campus-guide",
-                "hair_color": ("#30221E", "#3B241C", "#1E1B2A", "#4B2F22")[index % 4],
-                "hair_style": ("short", "afro", "bun", "headwrap")[index % 4],
+                **_character_identity(sentence, index),
                 "accessory": "glasses" if index % 4 == 1 else "none",
-                "skin_tone": ("#965F45", "#B87955", "#70452F", "#C58A65")[index % 4],
-                "outfit_color": "#2879B8" if index % 2 else "#E8755D",
                 "pose": pose,
                 "expression": expression,
                 "x": round(width * side),
