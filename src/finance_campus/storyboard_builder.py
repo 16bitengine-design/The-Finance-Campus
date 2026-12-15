@@ -374,6 +374,26 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "stride": .075,
         }
 
+    # Every scene gives the guide a visible, purposeful body movement.
+    # This is layered with the reach/gesture beats so the character does not
+    # remain a static cut-out while only props and captions change.
+    if "motion" not in person:
+        person["motion"] = {
+            "from_x": round(person["x"]),
+            "from_y": round(person["y"]),
+            "to_x": round(person["x"] + width * .025),
+            "to_y": round(person["y"]),
+            "start_seconds": .45,
+            "end_seconds": 1.75,
+            "easing": "ease_in_out",
+        }
+        person["walk_cycle"] = {
+            "start_seconds": .45,
+            "end_seconds": 1.75,
+            "cycle_seconds": .48,
+            "stride": .065,
+        }
+
     # Add a supporting actor only when the narration describes social influence
     # or another person's behaviour; otherwise keep the scene focused.
     social_cues = (
