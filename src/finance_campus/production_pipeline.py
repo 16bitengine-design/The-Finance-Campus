@@ -24,8 +24,8 @@ from finance_campus.script_quality import validate_script
 from finance_campus.storyboard import validate_storyboard
 from finance_campus.storyboard_builder import build_storyboard
 from finance_campus.video_renderer import render_video
-from finance_campus.visual_review import create_visual_review_sheet
 from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
+from finance_campus.visual_review import create_visual_review_sheet
 
 
 def _source_urls(script: dict[str, Any]) -> list[str]:
