@@ -201,8 +201,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.0, "draw_seconds": .5,
         }, jar, coin]
     else:
-        person["x"], person["y"] = round(width*.18), round(height*.30)
-        person["width"], person["height"] = round(width*.42), round(height*.45)
+        person["x"], person["y"] = round(width*.10), round(height*.37)
+        person["width"], person["height"] = round(width*.36), round(height*.39)
         jar["x"], jar["y"] = round(width*.44), round(height*.50)
         jar["width"], jar["height"] = round(width*.22), round(height*.20)
         elements = [person, jar,
