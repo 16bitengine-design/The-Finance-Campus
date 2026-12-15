@@ -380,6 +380,7 @@ def build_storyboard(
         })
     scenes.append({
         "id": "financial-education-disclaimer",
+        "environment": "disclaimer",
         "narration": disclaimer["spoken"],
         "duration_seconds": 6.0,
         "minimum_duration_seconds": max(6.0, float(disclaimer_config["disclaimer"].get("minimum_on_screen_seconds", 6))),
