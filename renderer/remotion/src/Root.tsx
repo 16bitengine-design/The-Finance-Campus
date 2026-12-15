@@ -8,11 +8,11 @@ const emptyProductionProps: ProductionProps = {
   manifest: {
     schema_version: 1,
     fps: 30,
-    width: 1080,
-    height: 1920,
+    width: 1920,
+    height: 1080,
     duration_frames: 1,
-    coordinate_width: 1000,
-    coordinate_height: 1778,
+    coordinate_width: 1778,
+    coordinate_height: 1000,
     scenes: [],
     captions: [],
   },
@@ -27,8 +27,8 @@ export const RemotionRoot: React.FC = () => (
     component={NarratedProduction}
     durationInFrames={1}
     fps={30}
-    width={1080}
-    height={1920}
+    width={1920}
+    height={1080}
     defaultProps={emptyProductionProps}
     calculateMetadata={({ props }) => ({
       durationInFrames: props.manifest.duration_frames,
