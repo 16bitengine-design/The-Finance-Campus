@@ -2,7 +2,7 @@ name: Kokoro to Remotion production validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/cinematic-cartoon-visual-identity]
     paths:
       - 'src/finance_campus/narration.py'
       - 'src/finance_campus/remotion_manifest.py'
