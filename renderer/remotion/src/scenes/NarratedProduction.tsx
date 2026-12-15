@@ -83,6 +83,20 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
   const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
+  const thinking = ["thinking", "confused"].includes(action.pose ?? "") || action.expression === "thinking";
+  const shocked = ["surprised", "shocked", "overwhelmed"].includes(action.pose ?? "") || action.expression === "surprised";
+  const determined = ["determined", "confident"].includes(action.pose ?? "") || action.expression === "determined";
+  const mouthPath = worried ? "M88 164 Q110 145 132 164"
+    : shocked ? "M100 151 Q110 174 120 151"
+    : thinking ? "M94 163 Q110 157 126 163"
+    : happy ? "M82 151 Q110 187 138 151"
+    : determined ? "M91 160 H129"
+    : "M91 163 Q110 170 129 163";
+  const browPath = worried ? "M66 101 Q82 87 98 101 M123 101 Q140 87 155 101"
+    : shocked ? "M66 91 Q82 78 98 91 M123 91 Q140 78 155 91"
+    : determined ? "M66 102 L98 96 M123 96 L155 102"
+    : thinking ? "M66 99 Q82 94 98 101 M123 101 Q140 94 155 99"
+    : "M66 100 Q82 108 98 100 M123 100 Q140 108 155 100";
   const target = action.interaction_target;
   const activeGesture = action.gesture_beats?.find(
     (beat) => frame >= beat.start_frame && frame <= beat.end_frame,
@@ -167,12 +181,12 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
         <rect x="115" y="111" width="48" height="34" rx="12"/>
         <path d="M107 126 H115 M59 123 L45 118 M163 123 L177 118"/>
       </g>}
-      <path d={worried ? "M66 101 Q82 87 98 101 M123 101 Q140 87 155 101" : "M66 100 Q82 108 98 100 M123 100 Q140 108 155 100"}
+      <path d={browPath}
         fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
       <ellipse cx="83" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
       <ellipse cx="138" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
       <circle cx="85" cy="126" r="4.5" fill={INK}/><circle cx="140" cy="126" r="4.5" fill={INK}/>
-      <path d={worried ? "M88 164 Q110 145 132 164" : happy ? "M82 151 Q110 187 138 151" : "M91 163 Q110 170 129 163"}
+      <path d={mouthPath}
         fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round"/>
       {worried && <path d="M49 83 L65 89 M155 89 L171 82" stroke={INK} strokeWidth="5" strokeLinecap="round"/>}
       {happy && <path d="M24 70 L12 58 M194 70 L207 58" stroke={YELLOW} strokeWidth="8" strokeLinecap="round"/>}
