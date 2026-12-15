@@ -102,3 +102,23 @@ def test_disclaimer_scene_does_not_receive_invented_character_actions():
     }
     result = enrich_storyboard_with_visual_beats(source)
     assert [item["type"] for item in result["scenes"][0]["elements"]] == ["bank", "text"]
+
+
+def test_gesture_beats_are_clamped_to_the_final_scene_duration():
+    source = {
+        "canvas": {"width": 1000, "height": 1778},
+        "scenes": [{
+            "id": "shortened-gesture", "duration_seconds": 2.0,
+            "elements": [{
+                "type": "person", "x": 80, "y": 400, "width": 250, "height": 700,
+                "start_seconds": 0.15, "draw_seconds": 0.5,
+                "gesture_beats": [{
+                    "start_seconds": 1.5, "peak_seconds": 1.8,
+                    "return_start_seconds": 2.1, "end_seconds": 2.5,
+                    "target_x": 500, "target_y": 600,
+                }],
+            }],
+        }],
+    }
+    result = enrich_storyboard_with_visual_beats(source)
+    assert result["scenes"][0]["elements"][0]["gesture_beats"] == []
