@@ -59,7 +59,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
         production_pipeline,
         "_probe_video",
         lambda path, video_format: {
-            "width": 1080, "height": 1920, "audio_sample_rate": 24000,
+            "width": 1920, "height": 1080, "audio_sample_rate": 24000,
             "audio_channels": 1, "duration_seconds": 60.0,
         },
     )
