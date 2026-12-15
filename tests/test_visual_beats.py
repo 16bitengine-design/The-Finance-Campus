@@ -69,3 +69,26 @@ def test_existing_action_end_times_are_clamped_to_final_scene_duration():
     assert wallet["end_seconds"] == 2.0
     assert wallet["motion"]["end_seconds"] == 2.0
     assert all(item["start_seconds"] < 2.0 for item in elements)
+
+
+def test_environment_and_text_end_times_are_clamped_after_narration_shrinks():
+    source = {
+        "canvas": {"width": 1000, "height": 1778},
+        "scenes": [{
+            "id": "shortened-layers",
+            "duration_seconds": 2.0,
+            "narration": "A brief explanation.",
+            "elements": [
+                {"type": "rect", "layer": "environment", "x": 0, "y": 0,
+                 "width": 1000, "height": 1778, "start_seconds": 0,
+                 "draw_seconds": 0.2, "end_seconds": 8.0},
+                {"type": "text", "text": "SAVE FIRST", "x": 100, "y": 100,
+                 "width": 300, "height": 80, "start_seconds": 0.2,
+                 "draw_seconds": 0.2, "end_seconds": 5.0},
+            ],
+        }],
+    }
+    result = enrich_storyboard_with_visual_beats(source)
+    elements = result["scenes"][0]["elements"]
+    assert next(item for item in elements if item["layer"] == "environment")["end_seconds"] == 2.0
+    assert next(item for item in elements if item["type"] == "text")["end_seconds"] == 2.0
