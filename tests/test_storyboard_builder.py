@@ -367,3 +367,38 @@ def test_story_scenes_give_the_protagonist_additional_prop_gestures():
         ))
         assert nearest["x"] <= beat["target_x"] <= nearest["x"] + nearest["width"]
         assert nearest["y"] <= beat["target_y"] <= nearest["y"] + nearest["height"]
+
+def test_foreground_props_are_relaid_out_without_intersections():
+    storyboard = build_storyboard(
+        _script(), video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    for scene in storyboard["scenes"][:-1]:
+        props = [
+            item for item in scene["elements"]
+            if item["type"] in {
+                "wallet", "money_note", "savings_jar", "coin", "house", "bank",
+                "phone", "shield", "calendar", "chart", "basket",
+            } and float(item.get("end_seconds", 9999)) > 0.01
+        ]
+        for index, first in enumerate(props):
+            a = (first["x"], first["y"], first["x"] + first["width"], first["y"] + first["height"])
+            for second in props[index + 1:]:
+                b = (second["x"], second["y"], second["x"] + second["width"], second["y"] + second["height"])
+                assert not (
+                    a[0] < b[2] and a[2] > b[0]
+                    and a[1] < b[3] and a[3] > b[1]
+                ), f"Foreground props overlap in {scene['id']}: {first['type']} and {second['type']}"
+
+
+def test_protagonist_has_body_movement_in_every_story_scene():
+    storyboard = build_storyboard(
+        _script(), video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    for scene in storyboard["scenes"][:-1]:
+        person = next(item for item in scene["elements"] if item["type"] == "person")
+        assert person["motion"]["to_x"] != person["motion"]["from_x"]
+        assert person["walk_cycle"]["end_seconds"] > person["walk_cycle"]["start_seconds"]
+        assert person["interaction_target"]
+
