@@ -8,7 +8,7 @@ This document distinguishes committed code from integrations that have been exer
 
 The sole visual standard is the colourful 2D cartoon explainer in docs/BRIGHT_2D_CARTOON_VISUAL_SYSTEM.md. Remotion is the sole production renderer and FinanceCampusNarratedProduction is the only registered composition. Kokoro is the required narration engine. The production pipeline exports a manifest from the storyboard after Kokoro timing is available.
 
-No alternate visual style or legacy renderer is permitted in the production path. YouTube and TikTok publishing remain disabled until the complete rendered output has been inspected and approved.
+The production path is locked to the approved Remotion composition and official visual contract. YouTube and TikTok publishing remain disabled until the complete rendered output has been inspected and approved.
 
 ## Implemented capabilities
 
