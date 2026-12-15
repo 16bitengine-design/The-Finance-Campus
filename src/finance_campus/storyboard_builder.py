@@ -133,12 +133,15 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
                 for other in occupied
             ):
                 continue
-            prop["x"], prop["y"] = round(px), round(py)
+            # Coin artwork is centered on x/y; other props use top-left anchors.
+            anchor_x = px + fitted_w * .5 if prop["type"] == "coin" else px
+            anchor_y = py + fitted_h * .5 if prop["type"] == "coin" else py
+            prop["x"], prop["y"] = round(anchor_x), round(anchor_y)
             prop["width"], prop["height"] = round(fitted_w), round(fitted_h)
             if isinstance(prop.get("motion"), dict):
-                prop["motion"]["from_x"], prop["motion"]["from_y"] = round(px), round(py)
-                prop["motion"]["to_x"] = round(px + fitted_w * .12)
-                prop["motion"]["to_y"] = round(py - fitted_h * .12)
+                prop["motion"]["from_x"], prop["motion"]["from_y"] = round(anchor_x), round(anchor_y)
+                prop["motion"]["to_x"] = round(anchor_x + fitted_w * .12)
+                prop["motion"]["to_y"] = round(anchor_y - fitted_h * .12)
             occupied.append(box)
             placed = True
             break
