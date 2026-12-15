@@ -63,7 +63,7 @@ def validate_final_video(
     if not video or not audio:
         raise RuntimeError("Final MP4 must contain both video and narration audio streams")
 
-    expected_size = (1080, 1920) if video_format == "short" else (1920, 1080)
+    expected_size = (1920, 1080)
     actual_size = (int(video.get("width", 0)), int(video.get("height", 0)))
     if actual_size != expected_size:
         raise RuntimeError(f"Final video dimensions {actual_size} do not match {expected_size}")
