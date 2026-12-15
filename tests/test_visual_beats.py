@@ -42,3 +42,27 @@ def test_visual_beat_interval_rejects_unreasonable_values():
 
     with pytest.raises(ValueError, match="between 1 and 3"):
         enrich_storyboard_with_visual_beats({"scenes": []}, beat_seconds=4.0)
+
+
+def test_existing_action_end_times_are_clamped_to_final_scene_duration():
+    source = {
+        "canvas": {"width": 1000, "height": 1778},
+        "scenes": [{
+            "id": "shortened",
+            "duration_seconds": 2.0,
+            "narration": "A short scene.",
+            "elements": [
+                {"type": "wallet", "x": 10, "y": 20, "width": 100, "height": 80,
+                 "start_seconds": 0.5, "draw_seconds": 0.2, "end_seconds": 4.0,
+                 "motion": {"start_seconds": 0.5, "end_seconds": 4.0}},
+                {"type": "coin", "x": 30, "y": 40, "width": 20, "height": 20,
+                 "start_seconds": 2.5, "draw_seconds": 0.2},
+            ],
+        }],
+    }
+    result = enrich_storyboard_with_visual_beats(source)
+    elements = result["scenes"][0]["elements"]
+    wallet = next(item for item in elements if item["type"] == "wallet")
+    assert wallet["end_seconds"] == 2.0
+    assert wallet["motion"]["end_seconds"] == 2.0
+    assert all(item["start_seconds"] < 2.0 for item in elements)
