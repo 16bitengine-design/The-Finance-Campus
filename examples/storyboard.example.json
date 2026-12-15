@@ -19,14 +19,14 @@
           "y1": 230,
           "x2": 560,
           "y2": 230,
-          "color": "gold"
+          "color": "yellow"
         },
         {
           "type": "circle",
           "cx": 650,
           "cy": 230,
           "r": 80,
-          "color": "green"
+          "color": "teal"
         },
         {
           "type": "text",
@@ -40,7 +40,7 @@
           "x": 590,
           "y": 355,
           "text": "Growing balance",
-          "color": "green"
+          "color": "teal"
         }
       ]
     }
