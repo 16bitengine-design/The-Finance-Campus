@@ -325,5 +325,6 @@ def test_storyboard_authors_graphic_interludes_for_explanation_and_close():
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
     assert storyboard["scenes"][2]["environment"] == "graphic"
-    assert storyboard["scenes"][5]["environment"] == "graphic"
+    # A concrete setting mentioned in the closing narration overrides the generic graphic default.
+    assert storyboard["scenes"][5]["environment"] == "bank"
     assert storyboard["scenes"][0]["environment"] == "room"
