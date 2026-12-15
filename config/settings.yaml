@@ -48,9 +48,14 @@ visual_identity:
   animation:
     synchronize_actions_to_narration: true
     require_story_specific_character_performance: true
+    require_character_in_every_scene: false
+    show_character_only_for_emotional_story_beats: true
+    prioritize_narrated_subject_visuals: true
+    use_animated_words_for_abstract_concepts: true
+    label_concrete_narrated_objects: true
     allow_multiple_characters_per_scene: true
     preserve_character_identity: true
-    require_prop_interaction: true
+    require_prop_interaction: false
     animate_faces_hands_and_body: true
     animate_props_with_visible_origin_and_destination: true
     use_camera_moves_and_scene_continuity: true
