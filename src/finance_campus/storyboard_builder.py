@@ -111,7 +111,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
         ax, ay = float(actor.get("x", 0)), float(actor.get("y", 0))
-        aw, ah = float(actor.get("width", 0)), float(actor.get("height", 0))
+        aw, ah = float(actor.get("width", 0)) * .82, float(actor.get("height", 0))
         occupied.append((ax, ay, ax + aw, ay + ah))
 
     # Preserve narrative order, but assign each prop a separate safe slot.
@@ -162,7 +162,11 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         }
         primary["interaction_target"] = target
         for beat in primary.get("gesture_beats", []):
-            beat["target_x"], beat["target_y"] = target["x"], target["y"]
+            beat["target_x"] = round(min(
+                float(target_prop["x"]) + float(target_prop["width"]) * .5,
+                float(primary["x"]) + float(primary["width"]) * .98,
+            ))
+            beat["target_y"] = target["y"]
 
 
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
@@ -224,16 +228,16 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         }
         elements.append(cash)
     elif section == "escalating_real_world_stakes":
-        person["x"], person["y"] = round(width*.08), round(height*.18)
-        person["width"], person["height"] = round(height*.34), round(height*.65)
+        person["x"], person["y"] = round(width*.07), round(height*.10)
+        person["width"], person["height"] = round(height*.40), round(height*.76)
         elements = [person, house, expense, {
             "type": "arrow", "x1": round(width*.70), "y1": round(height*.49),
             "x2": round(width*.48), "y2": round(height*.63), "color": "yellow",
             "start_seconds": 2.4, "draw_seconds": .5,
         }, wallet]
     elif section == "clear_explanation_of_why_it_matters":
-        person["x"], person["y"] = round(width*.08), round(height*.18)
-        person["width"], person["height"] = round(height*.34), round(height*.65)
+        person["x"], person["y"] = round(width*.07), round(height*.10)
+        person["width"], person["height"] = round(height*.40), round(height*.76)
         paycheck["x"], paycheck["y"] = round(width*.68), round(height*.30)
         paycheck["width"], paycheck["height"] = round(width*.20), round(height*.12)
         jar["x"], jar["y"] = round(width*.44), round(height*.50)
@@ -251,8 +255,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.35, "draw_seconds": .45,
         }, jar, coin]
     elif section == "hopeful_and_realistic_possibility":
-        person["x"], person["y"] = round(width*.08), round(height*.18)
-        person["width"], person["height"] = round(height*.34), round(height*.65)
+        person["x"], person["y"] = round(width*.07), round(height*.10)
+        person["width"], person["height"] = round(height*.40), round(height*.76)
         jar["x"], jar["y"] = round(width*.44), round(height*.50)
         jar["width"], jar["height"] = round(width*.22), round(height*.20)
         elements = [person, jar,
@@ -262,8 +266,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
              "x2": round(width*.43), "y2": round(height*.58), "color": "teal",
              "start_seconds": 2.2, "draw_seconds": .5}]
     elif section == "practical_action_viewers_can_take":
-        person["x"], person["y"] = round(width*.08), round(height*.18)
-        person["width"], person["height"] = round(height*.34), round(height*.65)
+        person["x"], person["y"] = round(width*.07), round(height*.10)
+        person["width"], person["height"] = round(height*.40), round(height*.76)
         paycheck["x"], paycheck["y"] = round(width*.68), round(height*.28)
         paycheck["width"], paycheck["height"] = round(width*.20), round(height*.12)
         jar["x"], jar["y"] = round(width*.44), round(height*.32)
@@ -281,8 +285,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.0, "draw_seconds": .5,
         }, jar, coin]
     else:
-        person["x"], person["y"] = round(width*.08), round(height*.18)
-        person["width"], person["height"] = round(height*.34), round(height*.65)
+        person["x"], person["y"] = round(width*.07), round(height*.10)
+        person["width"], person["height"] = round(height*.40), round(height*.76)
         jar["x"], jar["y"] = round(width*.44), round(height*.46)
         jar["width"], jar["height"] = round(width*.22), round(height*.20)
         elements = [person, jar,
