@@ -25,7 +25,6 @@ from finance_campus.script_generator import generate_from_library, generate_pend
 from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
 from finance_campus.storyboard import validate_storyboard
-from finance_campus.timeline_renderer import render_2d_timeline
 
 
 def _read_json(path: str) -> object:
@@ -35,7 +34,7 @@ def _read_json(path: str) -> object:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="The Finance Campus project tools")
-    parser.add_argument("command", choices=("validate-config", "validate-script", "prepare-script", "refresh-topics", "generate-script", "generate-pending-scripts", "validate-storyboard", "synthesize-narration", "produce-video", "validate-layered-scene", "render-layered-scene", "render-2d-timeline", "validate-character-rig", "render-character", "validate-multi-character-scene", "render-multi-character"))
+    parser.add_argument("command", choices=("validate-config", "validate-script", "prepare-script", "refresh-topics", "generate-script", "generate-pending-scripts", "validate-storyboard", "synthesize-narration", "produce-video", "validate-layered-scene", "render-layered-scene", "validate-character-rig", "render-character", "validate-multi-character-scene", "render-multi-character"))
     parser.add_argument("script_path", nargs="?", help="Input JSON script or storyboard")
     parser.add_argument("output_path", nargs="?", help="Output path for approved data or narration assets")
     parser.add_argument("--format", choices=("short", "long"), default="short", dest="video_format")
@@ -126,16 +125,6 @@ def main() -> int:
             return 0
         except (OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
             print(f"FAIL multi-character rendering: {exc}")
-            return 1
-    if args.command == "render-2d-timeline":
-        if not args.script_path or not args.output_path:
-            parser.error("render-2d-timeline requires an input manifest and output MP4")
-        try:
-            result = render_2d_timeline(args.script_path, args.output_path)
-            print(json.dumps(result, indent=2))
-            return 0
-        except (OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
-            print(f"FAIL animation rendering: {exc}")
             return 1
     if args.command == "refresh-topics":
         if not args.script_path:
