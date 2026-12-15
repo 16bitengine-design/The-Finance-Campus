@@ -50,7 +50,7 @@ Research sources supply evidence and factual grounding only. Topic titles, brief
 ## Canonical files
 
 - Topic library: production/topic-library.json
-- Weekly workflow: .github/workflows/daily-topic-replenishment.yml
+- Weekly workflow: .github/workflows/weekly-topic-replenishment.yml
 - Source and duplicate logic: src/finance_campus/research_pipeline.py
 - Curated topic catalogue: src/finance_campus/topic_blueprints.py
 - Tests: tests/test_topics.py, tests/test_research_pipeline.py
