@@ -57,7 +57,7 @@ def _camera_beats(
 ) -> list[dict[str, Any]]:
     """Create narration-paced reframing beats around the scene's authored visuals."""
     if not math.isfinite(interval_seconds) or not 1.0 <= interval_seconds <= 3.0:
-        interval_seconds = 2.2
+        interval_seconds = 1.8
     focus_types = {"person", "character", "wallet", "money_note", "savings_jar", "coin",
                    "house", "phone", "bank", "shield", "calendar", "chart", "basket"}
     candidates = []
@@ -80,6 +80,12 @@ def _camera_beats(
         return [{"frame": 0, "focus_x": coordinate_width / 2,
                  "focus_y": coordinate_height / 2, "zoom": 1.0}]
     candidates.sort(key=lambda item: item["start_frame"])
+    character = next((item for item in candidates if item["type"] in {"person", "character"}), None)
+    for item in candidates:
+        if character is not None and item is not character:
+            # Keep the protagonist and the prop they are interacting with in the same shot.
+            item["focus_x"] = (character["focus_x"] + item["focus_x"]) / 2
+            item["focus_y"] = (character["focus_y"] + item["focus_y"]) / 2
     beats = [{"frame": 0, "focus_x": coordinate_width / 2,
               "focus_y": coordinate_height / 2, "zoom": 1.0}]
     interval_frames = max(1, round(interval_seconds * fps))
@@ -89,7 +95,7 @@ def _camera_beats(
         if not eligible:
             continue
         target = eligible[(beat_index) % len(eligible)]
-        zoom = 1.10 if beat_index % 2 == 0 else 1.16
+        zoom = 1.08 if beat_index % 2 == 0 else 1.11
         beats.append({"frame": frame, "focus_x": target["focus_x"],
                       "focus_y": target["focus_y"], "zoom": zoom})
         beat_index += 1
