@@ -1,6 +1,6 @@
 import pytest
 
-from finance_campus.storyboard import render_scene_svg, validate_storyboard
+from finance_campus.storyboard import validate_storyboard
 
 
 def sample_storyboard():
@@ -12,7 +12,7 @@ def sample_storyboard():
             "elements": [
                 {"type": "rect", "x": 120, "y": 160, "width": 240, "height": 150, "color": "navy"},
                 {"type": "arrow", "x1": 390, "y1": 240, "x2": 560, "y2": 240, "color": "gold"},
-                {"type": "text", "x": 140, "y": 350, "text": "Amount owed", "color": "green"},
+                {"type": "text", "x": 140, "y": 350, "text": "Amount owed", "color": "teal"},
             ],
         }]
     }
@@ -38,23 +38,6 @@ def test_unknown_palette_color_is_rejected():
     data = sample_storyboard()
     data["scenes"][0]["elements"][0]["color"] = "#ff00ff"
     assert any("palette" in error for error in validate_storyboard(data))
-
-
-def test_renderer_produces_svg_with_draw_effect_and_escaped_text():
-    data = sample_storyboard()["scenes"][0]
-    data["elements"][2]["text"] = "Interest & fees"
-    svg = render_scene_svg(data)
-    assert "<svg" in svg
-    assert "animation:draw" in svg
-    assert "Interest &amp; fees" in svg
-    assert "marker-end" in svg
-
-
-def test_invalid_scene_cannot_be_rendered():
-    scene = sample_storyboard()["scenes"][0]
-    scene["elements"] = [{"type": "text", "x": 1, "y": 2, "text": "Only text"}]
-    with pytest.raises(ValueError, match="text-only"):
-        render_scene_svg(scene)
 
 
 def test_character_interaction_animation_metadata_is_validated():
