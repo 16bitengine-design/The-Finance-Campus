@@ -44,7 +44,7 @@ def main() -> int:
     parser.add_argument("--duration", choices=("short", "long"), default="short")
     parser.add_argument("--draw-fps", type=int, default=24)
     parser.add_argument("--transition-seconds", type=float, default=0.25)
-    parser.add_argument("--voice", choices=("af_heart", "am_michael", "bf_emma", "bm_george"), default="af_heart")
+    parser.add_argument("--voice", choices=("af_heart", "am_michael", "bf_emma", "bm_george"), default="am_michael")
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--scene-tail-seconds", type=float, default=0.35)
