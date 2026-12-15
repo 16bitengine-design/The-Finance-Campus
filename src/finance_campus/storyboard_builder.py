@@ -113,7 +113,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["pose"], person["expression"] = character_direction.get(
         section, ("neutral", "calm"),
     )
-    paycheck = _element("money_note", width * .48, height * .20, width * .30, height * .17, "teal", .75)
+    paycheck = _element("money_note", width * .48, height * .40, width * .30, height * .16, "teal", .75)
     wallet = _element("wallet", width * .58, height * .49, width * .29, height * .19, "navy", 1.55)
     jar = _element("savings_jar", width * .60, height * .38, width * .27, height * .31, "teal", 1.75)
     coin = _element("coin", width * .43, height * .28, width * .09, height * .055, "yellow", 1.15)
@@ -231,7 +231,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     # Targets are expressed in storyboard canvas coordinates and are consumed by
     # the renderer when drawing the character's arm and hand.
     interaction_targets = {
-        "relatable_financial_problem": ("receives_paycheck", width * .48, height * .285),
+        "relatable_financial_problem": ("receives_paycheck", width * .48, height * .48),
         "escalating_real_world_stakes": ("reaches_for_bill", width * .58, height * .605),
         "clear_explanation_of_why_it_matters": ("moves_money_to_savings", width * .58, height * .57),
         "hopeful_and_realistic_possibility": ("reaches_savings_jar", width * .57, height * .39),
