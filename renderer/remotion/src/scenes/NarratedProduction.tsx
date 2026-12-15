@@ -10,7 +10,7 @@ type GestureBeat = {
 };
 type Motion = { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
 type Action = {
-  type: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
+  type: string; visible?: boolean; trouser_color?: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; font_size?: number; color?: string; label?: string; pose?: string; expression?: string;
   fill?: boolean; start_frame?: number; end_frame?: number; draw_frames?: number; motion?: Motion;
@@ -52,7 +52,7 @@ const colors: Record<string, string> = {
 const colorOf = (name?: string, fallback = YELLOW) => colors[name ?? ""] ?? fallback;
 
 const Character: React.FC<{ action: Action; frame: number; progress: number }> = ({ action, frame, progress }) => {
-  const x = action.x ?? 100, y = action.y ?? 100;
+  if (action.visible === false) return null;\n  const x = action.x ?? 100, y = action.y ?? 100;
   const width = action.width ?? 240, height = action.height ?? 440;
   const local = Math.max(0, frame - (action.start_frame ?? 0));
   const idle = action.idle_animation;
@@ -76,7 +76,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const walking = Boolean(action.walk_cycle) && frame >= (action.walk_cycle?.start_frame ?? Infinity) &&
     frame <= (action.walk_cycle?.end_frame ?? -Infinity);
   const legSwing = walking ? Math.sin(walk * Math.PI * 2 * 2) * 13 : 0;
-  const outfit = action.outfit_color ?? colorOf(action.color, "#788B9D");
+  const outfit = action.outfit_color ?? "#FFFFFF";\n  const trousers = action.trouser_color ?? "#243E68";
   const skin = action.skin_tone ?? "#9B8174";
   const hair = action.hair_color ?? "#463C37";
   const hairStyle = action.hair_style ?? "short";
@@ -124,7 +124,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
       <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".11"/>
       {/* legs and bright trainers */}
       <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
-        fill="#586A7D" stroke={INK} strokeWidth="4.5" strokeLinejoin="round"/>
+        fill={trousers} stroke={INK} strokeWidth="4.5" strokeLinejoin="round"/>
       <path d={`M${80-legSwing} 386 Q61 390 58 404 Q61 416 105 414 L111 405 L104 390Z`}
         fill={WHITE} stroke={INK} strokeWidth="7"/>
       <path d={`M${132+legSwing} 386 Q153 390 158 404 Q156 416 174 414 L178 405 L157 390Z`}
@@ -298,6 +298,42 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
       <rect width={w} height={h} rx="10" fill="#FFF9EA"/>
       <path d={`M${w*.12} ${h*.82} L${w*.34} ${h*.62} L${w*.52} ${h*.68} L${w*.83} ${h*.25}`} fill="none" stroke={TEAL} strokeWidth="12"/>
       <path d={`M${w*.72} ${h*.27} L${w*.84} ${h*.22} L${w*.82} ${h*.38}`} fill="none" stroke={CORAL} strokeWidth="8"/>
+    </g>;
+  }
+  if (action.type === "electricity") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <path d={`M${w*.56} 0 L${w*.22} ${h*.52} H${w*.45} L${w*.34} ${h} L${w*.82} ${h*.38} H${w*.58}Z`} fill="#FFD34E"/>
+      <circle cx={w*.5} cy={h*.5} r={Math.min(w,h)*.48} fill="none" stroke="#F47762" strokeWidth="7"/>
+    </g>;
+  }
+  if (action.type === "transport") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect x={w*.06} y={h*.22} width={w*.88} height={h*.55} rx="18" fill="#3977B8"/>
+      <rect x={w*.15} y={h*.30} width={w*.20} height={h*.22} fill="#D9F0F5"/>
+      <rect x={w*.40} y={h*.30} width={w*.20} height={h*.22} fill="#D9F0F5"/>
+      <rect x={w*.65} y={h*.30} width={w*.20} height={h*.22} fill="#D9F0F5"/>
+      <circle cx={w*.25} cy={h*.78} r={h*.12} fill={INK}/>
+      <circle cx={w*.75} cy={h*.78} r={h*.12} fill={INK}/>
+    </g>;
+  }
+  if (action.type === "medicine") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      <rect x={w*.25} y={h*.12} width={w*.50} height={h*.82} rx="14" fill="#FFFFFF"/>
+      <rect x={w*.32} y="0" width={w*.36} height={h*.18} rx="7" fill="#F47762"/>
+      <path d={`M${w*.5} ${h*.38} V${h*.70} M${w*.34} ${h*.54} H${w*.66}`} stroke="#F47762" strokeWidth="12"/>
+    </g>;
+  }
+  if (action.type === "family") {
+    return <g transform={`translate(${tx} ${ty})`} {...outline}>
+      {[
+        {x:.25,y:.27,r:.13,c:"#965F45"},
+        {x:.72,y:.27,r:.13,c:"#B87958"},
+        {x:.49,y:.48,r:.105,c:"#D49A70"},
+      ].map((p,i)=><g key={i}>
+        <circle cx={w*p.x} cy={h*p.y} r={Math.min(w,h)*p.r} fill={p.c}/>
+        <path d={`M${w*(p.x-.16)} ${h*(p.y+.15)} Q${w*p.x} ${h*(p.y+.02)} ${w*(p.x+.16)} ${h*(p.y+.15)} L${w*(p.x+.21)} ${h*.94} H${w*(p.x-.21)}Z`} fill={i===1?"#F47762":i===2?"#FFD34E":"#3977B8"}/>
+        <path d={`M${w*(p.x-.05)} ${h*(p.y+.02)} Q${w*p.x} ${h*(p.y+.07)} ${w*(p.x+.05)} ${h*(p.y+.02)}`} fill="none" stroke={INK} strokeWidth="4"/>
+      </g>)}
     </g>;
   }
   if (action.type === "basket") {
@@ -545,7 +581,7 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
 const EmotionPop: React.FC<{ scene: SceneTrack }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const person = scene.actions.find((item) => item.type === "person" || item.type === "character");
-  if (!person) return null;
+  if (!person || person.visible === false) return null;
   const emotion = (person.expression ?? person.pose ?? "").toLowerCase();
   const cues: Record<string, { emoji: string; label: string }> = {
     worried: { emoji: "😟", label: "WORRIED" },
