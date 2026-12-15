@@ -4,7 +4,7 @@ from finance_campus.research_pipeline import refresh_topics
 
 
 def fake_fetch(url):
-    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses mobile money prices insurance deposit stock company bonds fund exchange fraud security repayment record family investor investment windfall subscription recurring overdraft pension bonus liquidity deductible dividend"}
+    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses mobile money prices insurance deposit stock company bonds fund exchange fraud security bank stocks inflation repayment record family investor investment windfall subscription recurring overdraft pension bonus liquidity deductible dividend"}
 
 
 def test_refresh_adds_unique_researched_topics(tmp_path):
