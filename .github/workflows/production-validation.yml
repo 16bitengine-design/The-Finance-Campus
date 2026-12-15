@@ -76,7 +76,7 @@ jobs:
         env:
           SCRIPT_PATH: ${{ inputs.script_path || 'examples/sample-video-pay-yourself-first.json' }}
           VIDEO_FORMAT: ${{ inputs.format || 'short' }}
-          KOKORO_VOICE: ${{ inputs.voice || 'af_heart' }}
+          KOKORO_VOICE: ${{ inputs.voice || 'am_michael' }}
         run: |
           python -m finance_campus.cli produce-video \
             "$SCRIPT_PATH" artifacts/kokoro \
