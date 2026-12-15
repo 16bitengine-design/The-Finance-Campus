@@ -8,7 +8,7 @@ type Motion = { from_x: number; from_y: number; to_x: number; to_y: number; star
 type Action = {
   type: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
-  text?: string; color?: string; label?: string; pose?: string; expression?: string;
+  text?: string; font_size?: number; color?: string; label?: string; pose?: string; expression?: string;
   fill?: boolean; start_frame?: number; end_frame?: number; draw_frames?: number; motion?: Motion;
   character_id?: string; skin_tone?: string; hair_color?: string; hair_style?: string; accessory?: string; outfit_color?: string; interaction?: string;
   interaction_target?: { x: number; y: number };
@@ -145,7 +145,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
         fontSize={action.font_size ?? Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={INK}
         stroke={WHITE} strokeWidth="9" paintOrder="stroke">{action.text}</text>
       <text x={x} y={y} textAnchor="start" fontFamily="Arial Black, Arial, sans-serif"
-        fontSize={Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={accent}
+        fontSize={action.font_size ?? Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={accent}
         stroke={INK} strokeWidth="3" paintOrder="stroke">{action.text}</text>
     </g>;
   }
