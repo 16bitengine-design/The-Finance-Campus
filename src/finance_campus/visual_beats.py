@@ -5,7 +5,7 @@ import copy
 import math
 from typing import Any
 
-BEAT_SECONDS = 2.2
+BEAT_SECONDS = 1.8
 
 
 def enrich_storyboard_with_visual_beats(
