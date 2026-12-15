@@ -104,9 +104,9 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     # Two narrow columns on the right keep the protagonist's silhouette clear.
     # Three rows provide six distinct, non-overlapping foreground positions.
     slots = [
-        (.51, .13), (.73, .13),
-        (.51, .34), (.73, .34),
-        (.51, .55), (.73, .55),
+        (.51, .42), (.73, .42),
+        (.51, .59), (.73, .59),
+        (.51, .76), (.73, .76),
     ]
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
@@ -135,6 +135,10 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
                 continue
             prop["x"], prop["y"] = round(px), round(py)
             prop["width"], prop["height"] = round(fitted_w), round(fitted_h)
+            if isinstance(prop.get("motion"), dict):
+                prop["motion"]["from_x"], prop["motion"]["from_y"] = round(px), round(py)
+                prop["motion"]["to_x"] = round(px + fitted_w * .12)
+                prop["motion"]["to_y"] = round(py - fitted_h * .12)
             occupied.append(box)
             placed = True
             break
@@ -142,6 +146,14 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
             # Too many props for the available safe slots: hide decorative
             # duplicates rather than allowing visual collisions.
             prop["end_seconds"] = min(float(prop.get("end_seconds", 9999)), 0.01)
+    visible_props = [item for item in props if float(item.get("end_seconds", 9999)) > 0.01]
+    if actors and visible_props:
+        primary = actors[0]
+        target_prop = visible_props[0]
+        primary["interaction_target"] = {
+            "x": round(float(target_prop["x"]) + float(target_prop["width"]) * .12),
+            "y": round(float(target_prop["y"]) + float(target_prop["height"]) * .5),
+        }
 
 
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
