@@ -214,7 +214,7 @@ def build_remotion_manifest(
             "visual_intent": str(scene.get("visual_intent", "")),
             "environment": str(scene.get("environment", "room")),
             "camera_beats": camera_beats,
-            "character_performance_required: bool(scene.get("character_performance_required", False)),
+            "character_performance_required": bool(scene.get("character_performance_required", False)),
             "actions": actions,
         })
         cursor_frames += scene_frames
