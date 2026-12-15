@@ -31,3 +31,4 @@ target-version = "py311"
 "src/finance_campus/post_metadata.py" = ["I001"]
 "src/finance_campus/buffer_publisher.py" = ["I001"]
 "src/finance_campus/related_videos.py" = ["I001"]
+"src/finance_campus/storyboard_builder.py" = ["I001"]
