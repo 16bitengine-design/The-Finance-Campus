@@ -456,7 +456,7 @@ def test_abstract_financial_concepts_are_emphasized_as_animated_words():
 
 def test_recurring_guide_uses_white_shirt_navy_trousers_and_is_optional():
     script = _script()
-    storyboard = build_storyboard(
+    script["sections"]["relatable_financial_problem"] = "A monthly budget lists rent and groceries before other spending."\n    storyboard = build_storyboard(
         script, video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
