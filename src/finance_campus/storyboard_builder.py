@@ -508,6 +508,21 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
                 item["motion"][coordinate] = round(item["motion"][coordinate] + shift_x)
             for coordinate in ("from_y", "to_y"):
                 item["motion"][coordinate] = round(item["motion"][coordinate] + shift_y)
+        # Keep every character-local/world-space interaction anchor aligned
+        # with the same composition offset applied to the character artwork.
+        for target_key in ("interaction_target", "story_interaction_target"):
+            target = item.get(target_key)
+            if isinstance(target, dict):
+                target["x"] = round(target["x"] + shift_x)
+                target["y"] = round(target["y"] + shift_y)
+        interaction_animation = item.get("interaction_animation")
+        if isinstance(interaction_animation, dict):
+            for coordinate in ("from_x", "to_x"):
+                if coordinate in interaction_animation:
+                    interaction_animation[coordinate] = round(interaction_animation[coordinate] + shift_x)
+            for coordinate in ("from_y", "to_y"):
+                if coordinate in interaction_animation:
+                    interaction_animation[coordinate] = round(interaction_animation[coordinate] + shift_y)
         for gesture in item.get("gesture_beats", []):
             gesture["target_x"] = round(gesture["target_x"] + shift_x)
             gesture["target_y"] = round(gesture["target_y"] + shift_y)
