@@ -241,7 +241,9 @@ def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
         person = next(item for item in scene["elements"] if item["type"] == "person")
         target = person["interaction_target"]
         local_target_x = (target["x"] - person["x"]) / person["width"] * 220
+        local_target_y = (target["y"] - person["y"]) / person["height"] * 420
         assert 0 <= local_target_x <= 220
+        assert 70 <= local_target_y <= 355
     pressure = scenes[1]
     assert any(item["type"] in {"house", "wallet", "calendar", "money_note"} for item in pressure["elements"])
 
