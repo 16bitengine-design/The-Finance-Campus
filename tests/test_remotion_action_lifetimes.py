@@ -33,7 +33,7 @@ def test_manifest_converts_walk_cycle_duration_to_frames(tmp_path):
     audio.write_bytes(b"audio")
     captions = tmp_path / "captions.srt"
     captions.write_text(
-        "1\\n00:00:00,000 --> 00:00:00,500\\nHello\\n",
+        "1\n00:00:00,000 --> 00:00:00,500\nHello\n",
         encoding="utf-8",
     )
     storyboard = {
