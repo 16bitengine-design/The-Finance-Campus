@@ -258,8 +258,29 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         "from_y": round(person["y"] + person["height"] * .32),
         "start_seconds": 1.8,
         "end_seconds": 3.2,
+        "return_start_seconds": 3.6,
+        "return_end_seconds": 4.2,
         "easing": "ease_out",
     }
+    gesture_props = [
+        item for item in elements
+        if item is not person and item.get("type") in {
+            "wallet", "money_note", "savings_jar", "coin", "house", "bank",
+            "phone", "shield", "calendar", "chart", "basket",
+        }
+    ]
+    gesture_props.sort(key=lambda item: float(item.get("start_seconds", 0)))
+    for gesture_index, prop in enumerate(gesture_props[-2:]):
+        gesture_start = 4.4 + gesture_index * 2.2
+        person.setdefault("gesture_beats", []).append({
+            "start_seconds": gesture_start,
+            "peak_seconds": gesture_start + 0.5,
+            "return_start_seconds": gesture_start + 0.72,
+            "end_seconds": gesture_start + 1.12,
+            "target_x": round(float(prop.get("x", 0)) + float(prop.get("width", 0)) / 2),
+            "target_y": round(float(prop.get("y", 0)) + float(prop.get("height", 0)) / 2),
+            "gesture": "point" if prop.get("type") in {"chart", "phone", "calendar", "bank"} else "reach",
+        })
     if section in {"hopeful_and_realistic_possibility", "practical_action_viewers_can_take"}:
         walk_from_x = round(person["x"])
         person["motion"] = {
@@ -311,6 +332,9 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
                 item["motion"][coordinate] = round(item["motion"][coordinate] + shift_x)
             for coordinate in ("from_y", "to_y"):
                 item["motion"][coordinate] = round(item["motion"][coordinate] + shift_y)
+        for gesture in item.get("gesture_beats", []):
+            gesture["target_x"] = round(gesture["target_x"] + shift_x)
+            gesture["target_y"] = round(gesture["target_y"] + shift_y)
         if item["type"] in {"coin", "money_note", "savings_jar"}:
             item["color"] = accent
     elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
