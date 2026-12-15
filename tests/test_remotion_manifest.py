@@ -78,14 +78,16 @@ def test_manifest_accounts_for_inter_scene_transition_gap(tmp_path):
     assert manifest["duration_frames"] == 248
 
 
-def test_manifest_rejects_motion_outside_scene(tmp_path):
+def test_manifest_clamps_motion_to_final_scene_boundary(tmp_path):
     storyboard, audio, captions = _inputs(tmp_path)
     storyboard["scenes"][0]["elements"][0]["motion"]["end_seconds"] = 5
-    with pytest.raises(ValueError, match="outside the scene"):
-        build_remotion_manifest(
-            storyboard, audio_path=audio, captions_path=captions,
-            video_format="short",
-        )
+    manifest = build_remotion_manifest(
+        storyboard, audio_path=audio, captions_path=captions,
+        video_format="short",
+    )
+    motion = manifest["scenes"][0]["actions"][0]["motion"]
+    assert motion["end_seconds"] == 4.0
+    assert motion["end_frame"] == 120
 
 
 def test_caption_reader_rejects_overlapping_or_malformed_cues(tmp_path):
