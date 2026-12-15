@@ -41,7 +41,7 @@ def test_refresh_uses_new_topics_without_repeating_previous_batch(tmp_path):
     fourth = refresh_topics(path, target=20, fetcher=fake_fetch)
     fifth = refresh_topics(path, target=20, fetcher=fake_fetch)
     assert first["added_count"] == 20
-    assert second["added_count"] == 4
+    assert second["added_count"] == 20
     assert {item["id"] for item in first["added"]}.isdisjoint(
         {item["id"] for item in second["added"]}
     )
