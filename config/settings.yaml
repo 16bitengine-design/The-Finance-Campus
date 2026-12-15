@@ -12,8 +12,8 @@ platforms:
     short_videos_per_day: 2
     cross_publish_daily_shorts: true
     shorts:
-      width: 1080
-      height: 1920
+      width: 1920
+      height: 1080
       fps: 30
     long_form:
       width: 1920
@@ -23,8 +23,8 @@ platforms:
     enabled: false
     short_videos_per_day: 2
     cross_publish_daily_shorts: true
-    width: 1080
-    height: 1920
+    width: 1920
+    height: 1080
     fps: 30
 audio:
   provider: "kokoro"
