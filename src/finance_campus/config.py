@@ -31,7 +31,7 @@ def validate_branding(config: dict[str, Any]) -> list[str]:
         if not str(brand.get(key, "")).strip():
             errors.append(f"Missing brand.{key}")
     palette = brand.get("palette", {})
-    for colour in ("background", "charcoal", "amber", "gold", "warm_white"):
+    for colour in ("sky_blue", "ink", "coral", "yellow", "cream"):
         value = str(palette.get(colour, ""))
         if len(value) != 7 or not value.startswith("#"):
             errors.append(f"Invalid or missing brand.palette.{colour}")
@@ -87,6 +87,6 @@ def validate_settings(config: dict[str, Any]) -> list[str]:
         errors.append("Automatic publishing cannot be enabled before platform release validation")
     if automation.get("auto_publication_verification") is not False:
         errors.append("Automatic publication verification is not implemented yet")
-    if automation.get("require_routine_human_approval") is not True:
+    if automation.get("require_human_visual_review_before_release") is not True:
         errors.append("Human visual review must remain required until semantic visual QC is validated")
     return errors
