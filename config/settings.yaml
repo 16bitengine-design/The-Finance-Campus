@@ -44,7 +44,7 @@ visual_identity:
     accents: ["yellow", "coral", "teal", "blue"]
     typography: ["white", "yellow", "coral", "teal", "ink_outline"]
   environments: "story-specific homes, shops, banks, offices, streets, schools, community spaces and graphic explainer stages; vary the setting and composition to fit each narrated lesson"
-  character_design: "distinctive original expressive 2D cartoon cast with readable faces, thick ink outlines, memorable silhouettes, clear costumes and purposeful gestures; do not reproduce any reference mascot or character"
+  character_design: "distinctive original expressive 2D cartoon cast with readable faces, thick ink outlines, memorable silhouettes; recurring male guide wears a clean white shirt and navy-blue trousers; show the guide selectively only when facial expression and posture add emotional meaning; do not reproduce any reference mascot or character"
   animation:
     synchronize_actions_to_narration: true
     require_story_specific_character_performance: true
