@@ -127,6 +127,7 @@ def test_only_approved_https_publisher_domains_are_accepted():
     from finance_campus.research_pipeline import is_approved_research_url
 
     assert is_approved_research_url("https://www.consumerfinance.gov/guide")
+    assert is_approved_research_url("https://www.mymoney.gov/saveandinvest")
     assert is_approved_research_url("https://www.bou.or.ug/financial_literacy")
     assert not is_approved_research_url("http://www.consumerfinance.gov/guide")
     assert not is_approved_research_url("https://consumerfinance.gov.attacker.example/guide")
