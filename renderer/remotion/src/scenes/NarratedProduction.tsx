@@ -293,6 +293,100 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
       </>
     );
   }
+  if (environment === "shop") {
+    return (
+      <>
+        <rect width={width} height={height} fill="#FFF0D7"/>
+        <path d={`M0 ${height*.72} H${width} V${height} H0Z`} fill="#E9C6A0"/>
+        <path d={`M0 ${height*.18} H${width} V${height*.31} H0Z`} fill="#F47762" stroke={INK} strokeWidth="8"/>
+        {Array.from({length: 8}, (_, i) => <path key={i} d={`M${i*width/8} ${height*.18} L${(i+1)*width/8} ${height*.31}`} stroke="#FFD34E" strokeWidth="16"/>)}
+        <g stroke={INK} strokeWidth="8" strokeLinejoin="round">
+          <rect x={width*.06} y={height*.37} width={width*.35} height={height*.25} rx="12" fill="#A7D8E8"/>
+          <path d={`M${width*.06} ${height*.46} H${width*.41} M${width*.06} ${height*.54} H${width*.41}`} fill="none"/>
+          {[0,1,2,3].map((n) => <g key={n}>
+            <circle cx={width*(.12+n*.075)} cy={height*.43} r={width*.027} fill={["#F47762","#FFD34E","#68B77B","#8E77C8"][n]}/>
+            <circle cx={width*(.12+n*.075)} cy={height*.52} r={width*.027} fill={["#FFD34E","#68B77B","#F47762","#8E77C8"][n]}/>
+          </g>)}
+          <rect x={width*.57} y={height*.37} width={width*.35} height={height*.25} rx="12" fill="#D6E8F1"/>
+          <path d={`M${width*.57} ${height*.46} H${width*.92} M${width*.57} ${height*.54} H${width*.92}`} fill="none"/>
+          <rect x={width*.12} y={height*.66} width={width*.76} height={height*.035} rx="12" fill="#A9784F"/>
+        </g>
+      </>
+    );
+  }
+  if (environment === "bank") {
+    return (
+      <>
+        <rect width={width} height={height} fill="#D9EEF5"/>
+        <rect y={height*.73} width={width} height={height*.27} fill="#B8D2DF"/>
+        <g stroke={INK} strokeWidth="9" strokeLinejoin="round">
+          <path d={`M${width*.08} ${height*.28} L${width*.5} ${height*.08} L${width*.92} ${height*.28}Z`} fill="#FFD34E"/>
+          <rect x={width*.11} y={height*.28} width={width*.78} height={height*.42} fill="#FFF9E9"/>
+          {[.22,.41,.59,.78].map((v) => <g key={v}>
+            <rect x={width*v-width*.045} y={height*.32} width={width*.09} height={height*.36} rx="12" fill="#82B8D1"/>
+            <path d={`M${width*v} ${height*.35} V${height*.66}`} stroke="#FFFFFF" strokeWidth="5"/>
+          </g>)}
+          <rect x={width*.30} y={height*.53} width={width*.40} height={height*.17} rx="12" fill="#A9784F"/>
+          <rect x={width*.34} y={height*.49} width={width*.32} height={height*.06} rx="8" fill="#E8C89B"/>
+        </g>
+        <circle cx={width*.5} cy={height*.20} r={width*.035} fill="#F47762" stroke={INK} strokeWidth="6"/>
+      </>
+    );
+  }
+  if (environment === "office") {
+    return (
+      <>
+        <rect width={width} height={height} fill="#DCEFF5"/>
+        <path d={`M0 ${height*.75} H${width} V${height} H0Z`} fill="#B8D0E0"/>
+        <g stroke={INK} strokeWidth="8" strokeLinejoin="round">
+          <rect x={width*.62} y={height*.10} width={width*.29} height={height*.30} rx="8" fill="#A7DCEC"/>
+          <path d={`M${width*.765} ${height*.10} V${height*.40} M${width*.62} ${height*.25} H${width*.91}`} fill="none"/>
+          <rect x={width*.12} y={height*.52} width={width*.55} height={height*.045} rx="10" fill="#A9784F"/>
+          <path d={`M${width*.17} ${height*.565} V${height*.75} M${width*.62} ${height*.565} V${height*.75}`} fill="none"/>
+          <rect x={width*.29} y={height*.30} width={width*.22} height={height*.19} rx="12" fill="#344A68"/>
+          <rect x={width*.31} y={height*.32} width={width*.18} height={height*.14} rx="6" fill="#8ED6E6" strokeWidth="4"/>
+          <path d={`M${width*.40} ${height*.49} V${height*.52} M${width*.35} ${height*.52} H${width*.45}`} fill="none"/>
+          <path d={`M${width*.80} ${height*.68} Q${width*.74} ${height*.50} ${width*.80} ${height*.42} Q${width*.89} ${height*.50} ${width*.85} ${height*.68}Z`} fill="#68B77B"/>
+          <path d={`M${width*.82} ${height*.68} V${height*.78}`} fill="none"/>
+        </g>
+      </>
+    );
+  }
+  if (environment === "home") {
+    return (
+      <>
+        <rect width={width} height={height} fill="#F8E8D4"/>
+        <path d={`M0 ${height*.74} H${width} V${height} H0Z`} fill="#D7BDA4"/>
+        <g stroke={INK} strokeWidth="8" strokeLinejoin="round">
+          <rect x={width*.10} y={height*.14} width={width*.28} height={height*.26} rx="12" fill="#A7DCEC"/>
+          <path d={`M${width*.24} ${height*.14} V${height*.40} M${width*.10} ${height*.27} H${width*.38}`} fill="none"/>
+          <rect x={width*.55} y={height*.49} width={width*.34} height={height*.17} rx="24" fill="#6D94CC"/>
+          <rect x={width*.55} y={height*.39} width={width*.34} height={height*.13} rx="24" fill="#8EACD8"/>
+          <path d={`M${width*.59} ${height*.66} V${height*.75} M${width*.85} ${height*.66} V${height*.75}`} fill="none"/>
+          <rect x={width*.12} y={height*.56} width={width*.23} height={height*.035} rx="10" fill="#A9784F"/>
+          <path d={`M${width*.16} ${height*.595} V${height*.73} M${width*.31} ${height*.595} V${height*.73}`} fill="none"/>
+        </g>
+      </>
+    );
+  }
+  if (environment === "street") {
+    return (
+      <>
+        <rect width={width} height={height} fill="#BFE4F2"/>
+        <circle cx={width*.82} cy={height*.14} r={width*.055} fill="#FFD34E"/>
+        <path d={`M0 ${height*.68} H${width} V${height} H0Z`} fill="#6E8297"/>
+        <g stroke={INK} strokeWidth="8" strokeLinejoin="round">
+          <rect x={width*.07} y={height*.26} width={width*.30} height={height*.42} fill="#F6C98A"/>
+          <path d={`M${width*.05} ${height*.27} L${width*.22} ${height*.12} L${width*.39} ${height*.27}Z`} fill="#F47762"/>
+          <rect x={width*.13} y={height*.40} width={width*.18} height={height*.16} fill="#A7DCEC"/>
+          <rect x={width*.60} y={height*.24} width={width*.29} height={height*.44} fill="#D9D2F0"/>
+          <rect x={width*.68} y={height*.39} width={width*.13} height={height*.29} fill="#A7DCEC"/>
+          <path d={`M${width*.48} ${height*.18} V${height*.68} M${width*.48} ${height*.18} Q${width*.58} ${height*.12} ${width*.60} ${height*.20}`} fill="none"/>
+          <path d={`M${width*.05} ${height*.84} H${width*.95}`} stroke="#FFFFFF" strokeWidth="12" strokeDasharray="38 28"/>
+        </g>
+      </>
+    );
+  }
   return (
     <>
       <defs>
