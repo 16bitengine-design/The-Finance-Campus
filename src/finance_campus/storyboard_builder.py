@@ -182,9 +182,17 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
             "x": round(float(nearest_prop.get("x", 0)) + float(nearest_prop.get("width", 0)) / 2),
             "y": round(float(nearest_prop.get("y", 0)) + float(nearest_prop.get("height", 0)) / 2),
         }
-        for beat in primary.get("gesture_beats", []):
-            beat["target_x"] = gesture_target["x"]
-            beat["target_y"] = gesture_target["y"]
+        for beat_index, beat in enumerate(primary.get("gesture_beats", [])):
+            # Each performance beat addresses a different visible story prop
+            # where possible, so the guide demonstrates the narrated sequence
+            # instead of repeating one empty reach toward a single point.
+            beat_prop = visible_props[min(beat_index, len(visible_props) - 1)]
+            beat["target_x"] = round(
+                float(beat_prop.get("x", 0)) + float(beat_prop.get("width", 0)) / 2
+            )
+            beat["target_y"] = round(
+                float(beat_prop.get("y", 0)) + float(beat_prop.get("height", 0)) / 2
+            )
 
 
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
@@ -362,15 +370,9 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         "x": round(float(person["x"]) + float(person["width"]) * .92),
         "y": round(float(person["y"]) + float(person["height"]) * .58),
     }
-    person["interaction_animation"] = {
-        "from_x": round(person["x"] + person["width"]),
-        "from_y": round(person["y"] + person["height"] * .32),
-        "start_seconds": 1.8,
-        "end_seconds": 3.2,
-        "return_start_seconds": 3.6,
-        "return_end_seconds": 4.2,
-        "easing": "ease_out",
-    }
+    # The guide performs several distinct, timed actions during each scene;
+    # this replaces the old single reach that left long stretches visually idle.
+
     gesture_props = [
         item for item in elements
         if item is not person and item.get("type") in {
@@ -383,26 +385,26 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         + (float(item.get("y", 0)) + float(item.get("height", 0)) / 2 - target_y) ** 2
     ))
     if gesture_props:
-        prop = gesture_props[0]
-        gesture_start = 4.4
-        person.setdefault("gesture_beats", []).append({
-            "start_seconds": gesture_start,
-            "peak_seconds": gesture_start + 0.5,
-            "return_start_seconds": gesture_start + 0.72,
-            "end_seconds": gesture_start + 1.12,
-            "target_x": round(float(prop.get("x", 0)) + float(prop.get("width", 0)) / 2),
-            "target_y": round(float(prop.get("y", 0)) + float(prop.get("height", 0)) / 2),
-            "gesture": "point" if prop.get("type") in {"chart", "phone", "calendar", "bank"} else "reach",
-        })
+        for beat_index, gesture_start in enumerate((0.95, 2.65, 4.45)):
+            prop = gesture_props[min(beat_index, len(gesture_props) - 1)]
+            person.setdefault("gesture_beats", []).append({
+                "start_seconds": gesture_start,
+                "peak_seconds": gesture_start + 0.32,
+                "return_start_seconds": gesture_start + 0.58,
+                "end_seconds": gesture_start + 0.92,
+                "target_x": round(float(prop.get("x", 0)) + float(prop.get("width", 0)) / 2),
+                "target_y": round(float(prop.get("y", 0)) + float(prop.get("height", 0)) / 2),
+                "gesture": "point" if prop.get("type") in {"chart", "phone", "calendar", "bank"} else "reach",
+            })
     if section in {"hopeful_and_realistic_possibility", "practical_action_viewers_can_take"}:
         walk_from_x = round(person["x"])
         person["motion"] = {
             "from_x": walk_from_x,
             "from_y": round(person["y"]),
-            "to_x": round(walk_from_x + width * .04),
+            "to_x": round(walk_from_x + width * .07),
             "to_y": round(person["y"]),
-            "start_seconds": .8,
-            "end_seconds": 2.4,
+            "start_seconds": .35,
+            "end_seconds": 2.25,
             "easing": "ease_in_out",
         }
         person["walk_cycle"] = {
@@ -421,8 +423,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "from_y": round(person["y"]),
             "to_x": round(person["x"] + width * .025),
             "to_y": round(person["y"]),
-            "start_seconds": .45,
-            "end_seconds": 1.75,
+            "start_seconds": .35,
+            "end_seconds": 2.25,
             "easing": "ease_in_out",
         }
         person["walk_cycle"] = {
