@@ -5,7 +5,7 @@ This policy applies to every Finance Campus script, character, illustration, thu
 ## Clean-room creation
 - Write all Finance Campus code independently. Reference repositories may inform high-level engineering ideas only; do not copy, fork, paste, port, translate, adapt or lightly modify their source code.
 - Never reuse third-party characters, character sheets, distinctive costumes, logos, storyboards, compositions, thumbnails, scripts, dialogue, artwork, music, sound effects or footage.
-- Do not recreate recognisable scenes, protected characters, franchise designs, creator-specific expression or a living artist's signature style. Broad techniques and generic descriptors such as dark cinematic lighting, glowing amber linework and expressive 2D characters are acceptable when independently executed.
+- Do not recreate recognisable scenes, protected characters, franchise designs, creator-specific expression or a living artist's signature style. Broad techniques and generic descriptors such as colourful 2D cartoon illustration, expressive original characters, bold outlines and layered environments are acceptable when independently executed.
 - Do not imitate a living person's voice, delivery, likeness or identifiable persona. Use generic rhetorical archetypes, never impersonation.
 - Do not assume AI output is automatically non-infringing. Inspect every final visual and audio asset for recognisable protected material and suspicious similarity.
 
