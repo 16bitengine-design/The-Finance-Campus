@@ -2,9 +2,10 @@ name: Project quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/cinematic-cartoon-visual-identity]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
