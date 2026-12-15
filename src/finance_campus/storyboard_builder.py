@@ -95,7 +95,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_x = ((variation % 7) - 3) * width * .012
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "teal", "yellow")[variation % 3]
-    person = _element("person", width * .08 + shift_x, height * .30 + shift_y, width * .30, height * .43, accent, .15)
+    person = _element("person", width * .18 + shift_x, height * .30 + shift_y, width * .42, height * .45, accent, .15)
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
     person["character_id"] = "finance-campus-guide"
@@ -144,17 +144,17 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         }
         elements.append(cash)
     elif section == "escalating_real_world_stakes":
-        person["x"], person["y"] = round(width*.06), round(height*.34)
-        person["width"], person["height"] = round(width*.24), round(height*.38)
+        person["x"], person["y"] = round(width*.18), round(height*.30)
+        person["width"], person["height"] = round(width*.42), round(height*.45)
         elements = [person, house, expense, {
             "type": "arrow", "x1": round(width*.70), "y1": round(height*.49),
             "x2": round(width*.48), "y2": round(height*.63), "color": "yellow",
             "start_seconds": 2.4, "draw_seconds": .5,
         }, wallet]
     elif section == "clear_explanation_of_why_it_matters":
-        person["x"], person["width"] = round(width*.05), round(width*.23)
+        person["x"], person["width"] = round(width*.18), round(width*.42)
         paycheck["x"], paycheck["y"] = round(width*.35), round(height*.22)
-        jar["x"], jar["y"] = round(width*.67), round(height*.43)
+        jar["x"], jar["y"] = round(width*.58), round(height*.43)
         coin["x"], coin["y"] = round(width*.49), round(height*.30)
         coin["motion"] = {
             "from_x": round(width*.49), "from_y": round(height*.30),
@@ -167,8 +167,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.35, "draw_seconds": .45,
         }, jar, coin]
     elif section == "hopeful_and_realistic_possibility":
-        person["x"], person["y"] = round(width*.08), round(height*.35)
-        person["width"], person["height"] = round(width*.25), round(height*.39)
+        person["x"], person["y"] = round(width*.18), round(height*.30)
+        person["width"], person["height"] = round(width*.42), round(height*.45)
         jar["x"], jar["y"] = round(width*.57), round(height*.38)
         jar["width"], jar["height"] = round(width*.31), round(height*.34)
         elements = [person, jar,
@@ -178,10 +178,10 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
              "x2": round(width*.56), "y2": round(height*.43), "color": "teal",
              "start_seconds": 2.2, "draw_seconds": .5}]
     elif section == "practical_action_viewers_can_take":
-        person["x"], person["y"] = round(width*.05), round(height*.35)
-        person["width"], person["height"] = round(width*.24), round(height*.39)
+        person["x"], person["y"] = round(width*.18), round(height*.30)
+        person["width"], person["height"] = round(width*.42), round(height*.45)
         paycheck["x"], paycheck["y"] = round(width*.34), round(height*.18)
-        jar["x"], jar["y"] = round(width*.66), round(height*.48)
+        jar["x"], jar["y"] = round(width*.58), round(height*.48)
         coin["x"], coin["y"] = round(width*.50), round(height*.34)
         coin["motion"] = {
             "from_x": round(width*.50), "from_y": round(height*.34),
@@ -194,8 +194,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "start_seconds": 1.0, "draw_seconds": .5,
         }, jar, coin]
     else:
-        person["x"], person["y"] = round(width*.12), round(height*.32)
-        person["width"], person["height"] = round(width*.27), round(height*.42)
+        person["x"], person["y"] = round(width*.18), round(height*.30)
+        person["width"], person["height"] = round(width*.42), round(height*.45)
         jar["x"], jar["y"] = round(width*.58), round(height*.34)
         jar["width"], jar["height"] = round(width*.30), round(height*.37)
         elements = [person, jar,
@@ -231,12 +231,12 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     # Targets are expressed in storyboard canvas coordinates and are consumed by
     # the renderer when drawing the character's arm and hand.
     interaction_targets = {
-        "relatable_financial_problem": ("receives_paycheck", width * .63, height * .285),
-        "escalating_real_world_stakes": ("reaches_for_bill", width * .705, height * .605),
-        "clear_explanation_of_why_it_matters": ("moves_money_to_savings", width * .825, height * .57),
-        "hopeful_and_realistic_possibility": ("reaches_savings_jar", width * .725, height * .39),
-        "practical_action_viewers_can_take": ("deposits_money", width * .815, height * .64),
-        "empowering_close": ("protects_savings", width * .73, height * .48),
+        "relatable_financial_problem": ("receives_paycheck", width * .48, height * .285),
+        "escalating_real_world_stakes": ("reaches_for_bill", width * .58, height * .605),
+        "clear_explanation_of_why_it_matters": ("moves_money_to_savings", width * .58, height * .57),
+        "hopeful_and_realistic_possibility": ("reaches_savings_jar", width * .57, height * .39),
+        "practical_action_viewers_can_take": ("deposits_money", width * .58, height * .64),
+        "empowering_close": ("protects_savings", width * .58, height * .48),
     }
     interaction, target_x, target_y = interaction_targets.get(
         section, ("neutral", width * .5, height * .5),
