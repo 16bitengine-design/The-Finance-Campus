@@ -319,10 +319,16 @@ def test_social_pressure_scenes_add_an_original_supporting_character():
     ]
     assert len(people) >= 2
     assert people[0]["character_id"] == "finance-campus-guide"
-    assert any(
-        item.get("character_id") == "finance-campus-supporting-character"
-        for item in people
+    supporting = next(
+        item for item in people
+        if item.get("character_id") == "finance-campus-supporting-character"
     )
+    assert supporting["interaction"] == "responds_to_shared_decision"
+    assert supporting["interaction_target"]
+    assert supporting["interaction_animation"]["return_end_seconds"] > supporting["interaction_animation"]["return_start_seconds"]
+    assert supporting["gesture_beats"]
+    assert supporting["motion"]["to_x"] < supporting["motion"]["from_x"]
+    assert supporting["walk_cycle"]["end_seconds"] > supporting["walk_cycle"]["start_seconds"]
 
 
 def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults():
