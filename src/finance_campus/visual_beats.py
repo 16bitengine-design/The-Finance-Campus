@@ -80,6 +80,22 @@ def _prop_for(text: str, fallback: list[str], index: int) -> str:
     return supported[index % len(supported)] if supported else ("coin", "wallet", "chart")[index % 3]
 
 
+def _interaction_for_prop(prop: str) -> str:
+    return {
+        "savings_jar": "deposits_money",
+        "wallet": "opens_wallet",
+        "phone": "inspects_phone",
+        "chart": "points_to_chart",
+        "shield": "holds_shield",
+        "calendar": "checks_calendar",
+        "basket": "selects_food",
+        "bank": "speaks_to_teller",
+        "house": "points_to_home",
+        "coin": "receives_coin",
+        "money_note": "receives_paycheck",
+    }.get(prop, "reaching")
+
+
 def enrich_storyboard_with_visual_beats(
     storyboard: dict[str, Any], *, beat_seconds: float = BEAT_SECONDS,
 ) -> dict[str, Any]:
@@ -175,6 +191,15 @@ def enrich_storyboard_with_visual_beats(
             prop_y = round(height * (0.43 if index % 2 else 0.49))
             prop_width = round(width * 0.19)
             prop_height = round(height * 0.14)
+            character["interaction"] = _interaction_for_prop(prop_type)
+            character["interaction_target"] = {
+                "x": prop_x + prop_width // 2,
+                "y": prop_y + prop_height // 2,
+            }
+            character["interaction_animation"] = {
+                "start_seconds": start + 0.2,
+                "end_seconds": min(end, start + 1.25),
+            }
             prop = {
                 "type": prop_type,
                 "x": prop_x,
