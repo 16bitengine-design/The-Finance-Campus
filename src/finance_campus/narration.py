@@ -188,7 +188,7 @@ def synthesize_storyboard(
     storyboard: dict[str, Any],
     output_dir: str | Path,
     *,
-    voice: str = "af_heart",
+    voice: str = "am_michael",
     speed: float = 1.0,
     device: str = "auto",
     transition_seconds: float = 0.25,
