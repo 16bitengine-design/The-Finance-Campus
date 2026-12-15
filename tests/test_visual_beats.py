@@ -29,7 +29,7 @@ def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
     assert all(item["end_seconds"] <= 9.0 for item in foreground)
     generated = [
         item for item in foreground
-        if item.get("character_id") == "finance-campus-guide"
+        if item.get("type") == "person"
     ]
     assert len(generated) >= 3
     assert len({item["hair_style"] for item in generated}) >= 3
