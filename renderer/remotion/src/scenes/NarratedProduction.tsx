@@ -80,7 +80,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const handX = target ? 112 + ((target.x - characterX) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
   const handY = target ? 286 + ((target.y - characterY) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
   const leftHandX = reaching ? Math.max(18, Math.min(205, handX)) : 50;
-  const leftHandY = reaching ? Math.max(190, Math.min(355, handY)) : 300;
+  const leftHandY = reaching ? Math.max(70, Math.min(355, handY)) : 300;
   const rightHandX = reaching ? 176 : 166;
   const rightHandY = reaching ? 305 : 300;
   return (
