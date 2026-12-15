@@ -37,6 +37,10 @@ on:
         type: choice
         options: [short, long]
 
+concurrency:
+  group: finance-campus-production-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
