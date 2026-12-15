@@ -34,7 +34,10 @@ def _inputs(tmp_path):
                     },
                 },
                 {"type": "wallet", "x": 500, "y": 300, "width": 180, "height": 100,
-                 "start_seconds": 1.5},
+                 "start_seconds": 1.5,
+                 "idle_animation": {"start_seconds": 2.0, "end_seconds": 4.0,
+                                    "cycle_seconds": 2.2, "phase_seconds": 0.4,
+                                    "amplitude": 3.0}},
             ],
         }]
     }
@@ -58,6 +61,11 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert scene["actions"][0]["motion"]["start_frame"] == 30
     assert scene["actions"][0]["motion"]["end_frame"] == 60
     assert scene["actions"][0]["pose"] == "worried"
+    idle = scene["actions"][1]["idle_animation"]
+    assert idle["start_frame"] == 60
+    assert idle["end_frame"] == 120
+    assert idle["cycle_frames"] == 66
+    assert idle["phase_frames"] == 12
     assert scene["environment"] == "graphic"
     assert len(manifest["captions"]) == 2
     assert manifest["caption_mode"] == "three_word_karaoke"
