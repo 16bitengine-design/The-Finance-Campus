@@ -451,7 +451,7 @@ def build_storyboard(
     })
     return {
         "visual_style": "bright_2d_cartoon_explainer",
-        "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
+        "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "ink"],
         "title": str(script["title"]).strip(),
         "canvas": {"width": width, "height": height},
         "scenes": scenes,
