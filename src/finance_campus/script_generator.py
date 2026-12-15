@@ -72,22 +72,22 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             raise ValueError("inspiration kind must be paraphrase or direct_quote")
     if duration == "short":
         sections = {
-            "relatable_financial_problem": f"Have you ever found yourself in this situation? {problem} Listen closely: this is not just about money. It is about the decision happening underneath the transaction.",
-            "escalating_real_world_stakes": f"Here is the part people often miss: {stakes} And this is where the pattern tightens its grip. What feels small today can shape tomorrow's choices.",
-            "clear_explanation_of_why_it_matters": f"Here is the money lesson: {explanation}{inspiration_line} Understand the mechanism. Name the trade-off. Then decide with your eyes open.",
-            "hopeful_and_realistic_possibility": "Hear this clearly: your present circumstances are not your identity. You do not need a perfect income or a heroic overnight transformation. You need one honest decision, repeated with discipline and adapted to real life.",
-            "practical_action_viewers_can_take": f"Try this: {action} Make it your next move. Keep it realistic. Execute it consistently.",
-            "empowering_close": "Stand by your priorities. Do not measure your progress by appearances or someone else's timeline. You are not here to impress the crowd; you are here to build options. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Have you ever faced a situation like this? {problem} Let’s unpack the financial idea behind it.",
+            "escalating_real_world_stakes": f"Why does this matter? {stakes} Understanding the choices and trade-offs can help you plan more clearly.",
+            "clear_explanation_of_why_it_matters": f"The key financial principle is this: {explanation}{inspiration_line} Here is how it applies to everyday decisions.",
+            "hopeful_and_realistic_possibility": "You do not have to change everything at once. Start with a step that fits your income and responsibilities, then review it as circumstances change.",
+            "practical_action_viewers_can_take": f"Try this: {action} Choose a step you can realistically maintain.",
+            "empowering_close": "Understanding your options is a strong first step. Make decisions using reliable information, your priorities and your circumstances. Learn, apply, and grow.",
         }
         target_seconds = [45, 90]
     else:
         sections = {
-            "relatable_financial_problem": f"Start with an honest question: have you ever recognised this pattern in your own life? {problem} Look beyond the transaction. What belief, fear, habit or pressure is driving the decision? This can happen at many income levels and in very different households.",
-            "escalating_real_world_stakes": f"The problem is not always obvious at first. {stakes} And when the pattern repeats, it can influence confidence, relationships, choices and the options available when life changes. Do not ignore the pattern; understand it.",
-            "clear_explanation_of_why_it_matters": f"The key idea is simple: {explanation} This is not a verdict on your character. It is a mechanism you can learn to recognise. Once you can name the behaviour and understand the financial trade-off, you can choose a more deliberate response.",
-            "hopeful_and_realistic_possibility": "Now hear this: change does not require a perfect income, perfect discipline or an overnight transformation. It can begin with noticing one trigger, setting one boundary or repeating one manageable habit. Progress should fit real circumstances. The objective is not perfection; it is greater control over the next decision.",
-            "practical_action_viewers_can_take": f"Here is your next move: {action} Put the step on a calendar, make it small enough to repeat and review what happens. If the decision is complex, seek qualified help before acting.",
-            "empowering_close": "You are not defined by your current balance or your past mistakes. Take responsibility without taking on shame. Set your priorities, protect your options and measure progress against your own starting point. Do not surrender your future to appearances or someone else's timeline. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Start with a familiar situation: {problem} People encounter financial decisions in different circumstances, so it helps to understand the details before choosing what to do.",
+            "escalating_real_world_stakes": f"Here is why it matters: {stakes} Seeing the likely costs, timing and trade-offs makes it easier to compare possible responses.",
+            "clear_explanation_of_why_it_matters": f"The key financial idea is: {explanation} Understanding the terms and the trade-offs can help you make a more informed decision.",
+            "hopeful_and_realistic_possibility": "A useful plan should fit real circumstances. You can begin by comparing the available options, setting a realistic priority and reviewing the result as your situation changes.",
+            "practical_action_viewers_can_take": f"Here is a practical next step: {action} Write down what you will do and when you will review it. If the decision is complex, seek qualified help before acting.",
+            "empowering_close": "Financial decisions are easier to evaluate when you understand the options, costs and risks. Use reliable information, consider your circumstances and seek qualified guidance when needed. Learn, apply, and grow.",
         }
         target_seconds = [300, 600]
 
@@ -108,15 +108,6 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
         "geographic_relevance": topic.get("geographic_relevance", ["global"]),
         "target_audience": topic.get("target_audience", []),
         "format": duration,
-        "editorial_lens": "psychological_finance",
-        "narrative_voice": {
-            "blend": [
-                "preacher_conviction", "motivational_energy", "statesperson_rhetoric",
-                "superheroic_agency", "villain_strategist_intensity",
-                "army_general_command", "entrepreneurial_ownership",
-            ],
-            "delivery_notes": "Commanding, cinematic, deliberate and emotionally forceful; vary sentence length, use purposeful pauses and memorable repetition. Remain evidence-led, nonpartisan and non-shaming.",
-        },
         "target_duration_seconds": target_seconds,
         "sections": sections,
         "sources": [item["url"] for item in source_records],
@@ -136,7 +127,7 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             "Consult a qualified professional about your circumstances."
         ),
         "script_generation": {
-            "method": "deterministic_psychological_finance_rhetorical_template",
+            "method": "deterministic_financial_education_template",
             "human_or_claim_level_review_required": True,
             "approved_for_production": False,
             "spoken_word_count": spoken_word_count,
