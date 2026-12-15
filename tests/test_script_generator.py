@@ -1,6 +1,6 @@
 import pytest
 
-from finance_campus.mindset_topics import MINDSET_TOPIC_BLUEPRINTS
+from finance_campus.topic_blueprints import TOPIC_BLUEPRINTS
 from finance_campus.script_generator import generate_script
 from finance_campus.script_quality import validate_script
 
@@ -34,7 +34,7 @@ def test_generate_short_script_contains_all_required_sections():
     assert script["format"] == "short"
     assert script["sections"]["relatable_financial_problem"].startswith("Have you ever")
     assert script["sections"]["practical_action_viewers_can_take"].startswith("Try this:")
-    assert "someone else's timeline" in script["sections"]["empowering_close"]
+    assert "Learn, apply, and grow" in script["sections"]["empowering_close"]
     assert script["script_generation"]["approved_for_production"] is False
     report = validate_script(script)
     assert report.passed is False
@@ -107,31 +107,23 @@ def test_direct_quote_rejects_more_than_fifteen_words():
         generate_script(item)
 
 
-def test_all_book_inspiration_blueprints_are_compatible_with_script_generator():
-    inspired = [item for item in MINDSET_TOPIC_BLUEPRINTS if item.get("inspiration")]
-    assert len(inspired) == 5
-    for blueprint in inspired:
-        candidate = {
-            "id": "TFC-INSPIRATION",
-            "title": blueprint["title"],
-            "category": blueprint["category"],
-            "editorial_brief": {
-                "problem": blueprint["problem"],
-                "stakes": blueprint["stakes"],
-                "explanation": blueprint["explanation"],
-                "action": blueprint["action"],
-            },
-            "research_sources": [{
-                "url": "https://www.consumerfinance.gov/educator-tools/",
-                "verification": "reachable_and_keyword_checked",
-            }],
-            "inspiration": blueprint["inspiration"],
-        }
-        script = generate_script(candidate)
-        explanation = script["sections"]["clear_explanation_of_why_it_matters"]
-        assert blueprint["inspiration"]["author"] in explanation
-        assert blueprint["inspiration"]["work"] in explanation
-        assert "“" not in explanation
+def test_topic_blueprints_cover_the_full_financial_education_curriculum():
+    categories = {item["category"] for item in TOPIC_BLUEPRINTS}
+    assert len(TOPIC_BLUEPRINTS) >= 20
+    assert {
+        "Budgeting and Money Management",
+        "Saving and Emergency Funds",
+        "Debt and Loans",
+        "Banking and Financial Services",
+        "Investing Fundamentals",
+        "Stocks, Bonds and ETFs",
+        "Inflation and Purchasing Power",
+        "Insurance",
+        "Financial Scams and Fraud",
+        "Entrepreneurship and Cash Flow",
+        "Retirement Planning",
+    }.issubset(categories)
+    assert all(item.get("source") and item.get("keywords") for item in TOPIC_BLUEPRINTS)
 
 
 def test_generated_scripts_report_realistic_narration_duration():

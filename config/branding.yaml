@@ -4,19 +4,23 @@ brand:
   slogan: "Learn. Apply. Grow."
   language: "en"
   palette:
-    navy: "#102B55"
-    green: "#168C43"
-    gold: "#F5B817"
-    white: "#FFFFFF"
+    sky_blue: "#D9F0F5"
+    ink: "#263746"
+    coral: "#F47762"
+    yellow: "#FFD34E"
+    cream: "#FFF7E8"
+    teal: "#28A7A0"
+    blue: "#3977B8"
+    navy: "#243E68"
   visual_identity:
-    primary_style: "premium whiteboard illustration combined with modern motion graphics"
-    illustration: "off-screen narration with interactive hand-drawn financial diagrams, charts, money flows, objects, and illustrative scenario characters; never show a presenter or narrator avatar"
-    recurring_characters: false
+    primary_style: "bright 2D cartoon explainer animation with expressive characters, furnished environments and colorful financial storytelling"
+    illustration: "off-screen Kokoro narration with original cartoon characters that act out the lesson, expressive faces and gestures, illustrated financial props, furnished pastel-blue settings, graphic interludes and bold outlined display words; never show a static presenter or narrator avatar"
+    recurring_characters: true
     visible_presenter: false
     narration_mode: off-screen voice only
     consistent_character_design: true
-    typography: "professional, highly readable, consistent"
-    transitions: "smooth and restrained"
+    typography: "bold playful display typography with thick dark outlines, strong shadows and high-contrast yellow, white, coral and teal emphasis"
+    transitions: "fast purposeful scene cuts, graphic wipes, object-led transitions, animated prop reveals and narration-synchronized character actions"
   prohibited_visuals:
     - "graduation caps"
     - "graduation gowns"

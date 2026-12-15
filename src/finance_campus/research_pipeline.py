@@ -1,7 +1,7 @@
-"""Zero-cost, evergreen money-mindset topic discovery with authoritative source checks.
+"""Zero-cost financial education topic discovery with authoritative source checks.
 
-Topics are selected from human money behaviours and beliefs. Official educational
-sources are checked for relevance; candidates remain unapproved pending claim review.
+Topics span the full Finance Campus curriculum. Official educational sources are
+checked for relevance; candidates remain unapproved pending claim-level review.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from finance_campus.mindset_topics import MINDSET_TOPIC_BLUEPRINTS
+from finance_campus.topic_blueprints import TOPIC_BLUEPRINTS
 from finance_campus.topics import add_topic, load_topics, save_topics
 
 USER_AGENT = "TheFinanceCampusResearchBot/1.0 (educational research; contact via GitHub repository)"
@@ -152,9 +152,8 @@ def refresh_topics(
     cache: dict[str, dict[str, Any]] = {}
     added: list[dict[str, Any]] = []
     rejected: list[dict[str, str]] = []
-    # Topic discovery is deliberately evergreen and mindset-first. News feeds are
-    # not used to set the editorial agenda; official sources only validate principles.
-    for blueprint in MINDSET_TOPIC_BLUEPRINTS:
+    # Topics cover the full financial education curriculum; sources verify relevance.
+    for blueprint in TOPIC_BLUEPRINTS:
         if len(added) >= target:
             break
         topic_id = "TFC-" + hashlib.sha1(blueprint["slug"].encode()).hexdigest()[:10].upper()
@@ -240,10 +239,10 @@ def refresh_topics(
                 "action": blueprint["action"],
             },
             "topic_slug": blueprint["slug"],
-            "content_focus": "money_mindset_and_behaviour",
+            "content_focus": "financial_education",
             "research_role": "verify_educational_principles_not_report_financial_news",
             **({"inspiration": blueprint["inspiration"]} if blueprint.get("inspiration") else {}),
-            "discovery_metadata": {"method": "evergreen_money_mindset_blueprint", "candidate_only": True},
+            "discovery_metadata": {"method": "curated_financial_education_blueprint", "candidate_only": True},
         }
         if add_topic(topics, topic):
             added.append(topic)
@@ -256,7 +255,7 @@ def refresh_topics(
         for item in topics
     }
     unused_blueprints = [
-        item for item in MINDSET_TOPIC_BLUEPRINTS
+        item for item in TOPIC_BLUEPRINTS
         if "TFC-" + hashlib.sha1(item["slug"].encode()).hexdigest()[:10].upper() not in existing_ids
         and re.sub(r"[^a-z0-9]+", " ", item["title"].casefold()).strip() not in existing_titles
     ]
@@ -266,22 +265,22 @@ def refresh_topics(
         "added_count": len(added),
         "library_count": len(topics),
         "library_path": str(library_path),
-        "blueprint_catalogue_count": len(MINDSET_TOPIC_BLUEPRINTS),
+        "blueprint_catalogue_count": len(TOPIC_BLUEPRINTS),
         "unused_blueprints_remaining": len(unused_blueprints),
-        "estimated_weeks_of_catalogue_cover_at_21_per_week": round(len(unused_blueprints) / 21, 1),
+        "estimated_weeks_of_catalogue_cover_at_20_per_week": round(len(unused_blueprints) / 20, 1),
         "catalogue_exhaustion_warning": (
-            "The curated blueprint reserve is below one full week of daily replenishment. "
+            "The curated blueprint reserve is below one full week of topic replenishment. "
             "Add and research more distinct blueprints before the next refresh."
-            if len(unused_blueprints) < 21 else None
+            if len(unused_blueprints) < 20 else None
         ),
         "added": added,
         "rejected": rejected,
-        "discovery_method": "evergreen_money_mindset_blueprints",
+        "discovery_method": "curated_financial_education_blueprints",
         "news_feed_topics_added": 0,
-        "mindset_topics_added": len(added),
+        "financial_education_topics_added": len(added),
         "target_met": len(added) >= target,
         "saved_to": str(library_path),
-        "research_limitations": "Topics are selected from an evergreen money-mindset library. Official source pages are checked for reachability and mapped relevance keywords; this does not prove claim-level support. Every candidate requires editorial review.",
+        "research_limitations": "Topics are selected across the full financial education curriculum. Official source pages are checked for reachability and mapped relevance keywords; this does not prove claim-level support. Every candidate requires claim-level editorial review.",
     }
 
 

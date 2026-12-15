@@ -60,6 +60,22 @@ Books and talks may enrich a lesson when they clarify a useful money belief, beh
 
 For modern speakers such as Zig Ziglar, default to a verified, independently worded summary of the idea and cite the original book or talk in the research record. Do not reproduce memorable lines from books or speeches merely because they are widely shared online.
 
+## The signature narrator: conviction, strategy and command
+
+The delivery is a deliberate fusion of seven rhetorical energies:
+
+1. **Preacher:** conviction, moral clarity, repetition and a memorable call to action—without assuming a religious audience.
+2. **Motivational speaker:** emotional lift, hope, momentum and direct address.
+3. **Statesperson/politician:** commanding rhetoric, memorable declarations and a sense of public consequence—never partisan campaigning.
+4. **Superhero:** courage, agency, responsibility and the possibility of transformation.
+5. **Villain strategist:** controlled intensity, strategic pauses and sharp insight into incentives and traps—never admiration for exploitation.
+6. **Army general:** concise commands, discipline, urgency and mission-oriented structure.
+7. **Entrepreneur:** ownership, opportunity, cash flow, trade-offs and execution.
+
+Do not perform all seven at maximum intensity in every sentence. Blend them into one recognisable narrator: calm authority at the opening, rising pressure as the psychological trap is revealed, clear explanation at the teaching moment, then decisive and hopeful direction. Let the subject determine the intensity. Stories involving poverty, debt distress, grief or financial shame must be compassionate and grounded.
+
+The narrator challenges behaviour, not a person's worth. No fabricated urgency, humiliation, partisan persuasion, guaranteed wealth or claims that mindset alone can overcome structural hardship. Financial claims remain sourced and the practical action must be appropriate to the viewer's circumstances.
+
 ## Emotional destination
 
 A viewer should leave thinking:

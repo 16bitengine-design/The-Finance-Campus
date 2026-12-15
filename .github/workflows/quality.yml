@@ -38,6 +38,8 @@ jobs:
               print(f"Valid YAML: {path}")
           print(f"Validated {len(paths)} workflow files.")
           PY
+      - name: Validate media asset provenance and commercial-use rights
+        run: python -c "from finance_campus.asset_rights import validate_asset_register; errors = validate_asset_register(); print('\\n'.join(errors) if errors else 'Asset provenance check passed.'); raise SystemExit(bool(errors))"
       - name: Run tests
         run: python -m pytest -q
       - name: Check formatting and lint
@@ -147,11 +149,3 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Type-check animation compositions
         run: npm run typecheck
-      - name: Render 150-second monochrome vector sample
-        run: npm run render:sample
-      - name: Upload monochrome vector sample
-        uses: actions/upload-artifact@v4
-        with:
-          name: finance-campus-monochrome-vector-sample
-          path: renderer/remotion/out/finance-campus-monochrome-sample.mp4
-          if-no-files-found: error

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "policy": "docs/ORIGINALITY_AND_COPYRIGHT_POLICY.md",
+  "assets": [],
+  "note": "Add one complete provenance record for every non-code media asset before storing or using it in production."
+}

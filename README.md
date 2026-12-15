@@ -1,251 +1,51 @@
 # The Finance Campus
 
-Automated financial education media production for YouTube and TikTok.
+The Finance Campus is an English-language financial education channel for global audiences, including Uganda and East Africa. It publishes clear, engaging lessons about everyday money decisions, banking, saving, debt, investing fundamentals, insurance, financial safety, entrepreneurship and long-term financial wellbeing.
 
-## Mission
-Make personal finance understandable through accurate, engaging, professionally illustrated educational videos for global audiences, including Uganda and East Africa.
+## Official video identity
 
-## Brand
-- Name: The Finance Campus
-- Tagline: Your classroom for smarter money decisions.
-- Slogan: Learn. Apply. Grow.
-- Palette: navy, green, gold, white
-- Visual language: premium whiteboard illustration and modern motion graphics. No graduation imagery.
-- Narration: Kokoro TTS only.
+The single approved visual identity is a colourful, polished 2D cartoon explainer style:
 
-## Safety and publishing policy
-Every video must include a spoken disclaimer, a readable on-screen disclaimer, and a description disclaimer. Financial claims require reputable sources; calculations must be independently computed and tested. No personalized financial advice or guaranteed returns. Failed quality checks block publishing. A video is only counted as published after public availability is verified.
+- Expressive original characters with confident dark outlines, readable silhouettes and distinctive clothing.
+- Richly illustrated homes, shops, banks, workplaces, streets and other settings chosen to fit each story.
+- Large, recognizable financial props that characters handle and use.
+- Purposeful character acting, facial reactions, gestures, object interactions and movement synchronized to the narration.
+- Bright, balanced colours, clear typography, graphic emphasis and motivated transitions.
+- Multiple characters when the story requires them; no static presenter or narrator avatar.
+- The visual track must explain the spoken lesson. Text-only slides and static full-scene reveals are not acceptable.
 
-## Current implementation
-- Central YAML brand, project, and disclaimer configuration.
-- Configuration validation and CLI checks.
-- Shared brand-token and asset-metadata validation helpers.
-- Canonical disclaimer helpers.
-- JSON topic-library utilities with duplicate protection.
-- Fail-closed video-package quality gate, including mandatory script editorial validation.
-- Structured script validator and atomic fail-closed approval handoff.
-- GitHub Actions test/lint workflow.
+The authoritative visual contract is docs/BRIGHT_2D_CARTOON_VISUAL_SYSTEM.md. The style is implemented clean-room: reference clips inform high-level principles only. Do not copy their characters, artwork, compositions, scripts, logos, footage, music or distinctive expression.
 
-The progressive whiteboard renderer, Kokoro narration integration, Buffer publishing adapter, publication ledger and GitHub automation workflows are implemented in code. Their live end-to-end operation still requires successful integration runs and artifact review. Claim-level financial fact-checking, semantic visual QC, unattended daily production, verified public publishing and operational notifications are not yet production-validated. Topic discovery is mindset-first and evergreen: it selects recurring money beliefs, habits, emotional triggers and everyday decisions rather than chasing financial headlines. Official financial education sources are used to check relevance and principles, not to turn press releases into videos. All topic candidates remain unapproved until editorial and claim-level review.
+## Production architecture
 
+- Remotion is the sole registered production composition and default renderer.
+- Kokoro TTS is the required narration engine.
+- The final Remotion manifest must be built from the actual Kokoro-timed storyboard and narration assets.
+- Character performances, props, transitions and captions must follow the final scene timeline.
+- Python orchestrates research, scripts, storyboards, narration, validation and rendering.
+- FFmpeg performs final media inspection and encoding checks.
 
+See the visual system contract, renderer architecture, fast-paced editing and captions, and final video QC documentation.
 
-## Books, quotations and public-speaker inspiration
+## Financial accuracy and audience trust
 
-Scripts may include carefully verified ideas from classical financial books and respected speakers. Modern copyrighted material is normally paraphrased in original language with attribution; direct quotations require documented permission, a compatible licence or verified public-domain status. Attribution alone does not make a quote free to use. The script generator enforces rights metadata and a conservative 15-word internal limit for direct quotes, but human rights review remains necessary. See `docs/BOOKS_QUOTES_AND_SPEAKER_INSPIRATION.md`.
+Every video must include:
+1. A spoken disclaimer.
+2. A readable on-screen disclaimer.
+3. A disclaimer in the platform description.
 
-## Mindset-first topic discovery
+Content is educational, not personalized financial, investment, tax or legal advice. Viewers should consult qualified professionals about their circumstances. Financial claims require reputable sources; calculations are independently verified; hypothetical examples are labelled; country-specific rules are clearly identified. No guaranteed investment returns or wealth promises.
 
-The daily repository workflow selects evergreen topics about money beliefs, everyday habits, emotional spending, comparison, avoidance, patience, debt behaviour, financial boundaries and resilience. The editorial agenda is not driven by news volume, market movements or the latest institutional press release.
+## Publishing and release safety
 
-Authoritative sources are used as research checks for the underlying educational principles and relevant local rules. Statistics and technical details are included only when essential to the lesson. A source being reachable or containing mapped keywords does not prove every proposed claim; each candidate remains subject to editorial review and claim-level verification. Topic refresh does not generate, render or publish videos.
+YouTube and TikTok publishing remain disabled until the complete production pipeline has passed end-to-end validation and a finished video has passed visual and audio review. Technical tests alone do not establish visual approval. A video is only counted as published after its public availability is verified.
 
-## Kokoro narration integration
+Credentials belong in environment variables or GitHub Secrets, never in source files. Recoverable failures must be retried safely, duplicate publication must be prevented, and blocking failures must be reported.
 
-Kokoro is the project's only approved narration engine. The integration supports four English voice profiles: female voices `af_heart` and `bf_emma`, and male voices `am_michael` and `bm_george`. Synthesis runs locally on CPU by default when explicitly selected; CUDA is optional. No paid speech API or API key is used.
+## Development
 
-### Install
+Use the repository's GitHub Actions workflows for repeatable validation. The production renderer must remain Remotion; no retired visual system or unregistered demo composition may become a production fallback. Run Python tests, Ruff, the Remotion TypeScript check, and a complete Kokoro-to-Remotion render before release approval.
 
-1. Install FFmpeg and `espeak-ng` (the latter provides pronunciation fallback for unfamiliar English words).
-2. Install the CPU build of PyTorch, suitable for machines without a supported GPU:
+## Originality and rights
 
-   `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`
-
-3. Install the project with the Kokoro extra:
-
-   `python -m pip install -e ".[dev,tts]"`
-
-3. The first synthesis downloads the open-weight Kokoro model and selected voice pack from Hugging Face. The model is cached for later runs. The first run therefore needs an internet connection and enough disk space; inference can then run locally.
-
-### Generate scene-aligned narration
-
-```bash
-python -m finance_campus.cli synthesize-narration \
-  examples/illustrated-savings-short.json production/kokoro \
-  --voice af_heart --device cpu --speed 1.0 \
-  --transition-seconds 0.25 --draw-fps 24
-```
-
-The command creates:
-- `narration.wav`: assembled mono PCM narration at 24 kHz.
-- `captions.srt`: caption cues aligned to synthesized narration chunks.
-- `storyboard_with_audio_timing.json`: storyboard with scene durations recalculated from the generated speech, plus a short drawing hold and transition silence.
-
-Then render the video using those exact generated assets and the same transition/drawing frame settings:
-
-```bash
-python -m finance_campus.cli render-video \
-  production/kokoro/storyboard_with_audio_timing.json production/kokoro/finance-campus.mp4 \
-  --format short --fps 30 --draw-fps 24 \
-  --audio production/kokoro/narration.wav \
-  --captions production/kokoro/captions.srt \
-  --transition-seconds 0.25
-```
-
-Available voice choices: `af_heart`, `am_michael`, `bf_emma`, `bm_george`. Use `--device cpu` on machines without a supported GPU. Keep `--draw-fps` and `--transition-seconds` identical in both commands so the speech, scene holds and cross-dissolves stay aligned.
-
-The synthesis step checks for empty/non-finite audio, silence, peak level and output WAV integrity, and applies consistent loudness normalization with a peak ceiling. It fails rather than silently substituting another TTS provider.
-
-### Real-model verification
-
-The manually triggered `Production validation and visual samples` workflow (mode `kokoro`) installs Kokoro and `espeak-ng`, downloads the actual model, synthesizes the sample storyboard on CPU, renders the MP4 with narration and captions, and uploads the resulting files for review. The normal lightweight test suite uses a mocked Kokoro pipeline so it does not download model weights on every commit.
-
-
-## End-to-end narrated video production
-
-The automated production entry point starts from an approved structured script and creates the complete illustrated video package:
-
-1. Validate the six required editorial sections, prohibited claims and source links.
-2. Build six illustrated whiteboard scenes using a deterministic financial-visual mapping (people, wallets, bank buildings, money notes, coins, savings jars and connecting arrows).
-3. Add the spoken disclaimer and a visible disclaimer scene held for at least six seconds.
-4. Synthesize every scene with Kokoro, using the selected voice and actual generated speech duration.
-5. Generate synchronized SRT captions and insert silent holds for scene transitions.
-6. Render the progressive whiteboard animation with smooth cross-dissolves, narration and burned-in captions.
-7. Verify the MP4 dimensions and audio/video streams, append the description disclaimer, and run the fail-closed quality gate.
-8. Save a production manifest. The pipeline does not upload or publish videos.
-
-The storyboard mapper is deliberately deterministic: it selects suitable financial illustrations from the approved narration. It is not yet a generative visual-understanding system, so the storyboard should still be reviewed during production-quality development.
-
-### One-command production
-
-Use an approved script package with at least one reputable source URL (see examples/script-package.example.json):
-
-```bash
-python -m finance_campus.cli produce-video \
-  examples/script-package.example.json production/emergency-fund-short \
-  --format short --voice af_heart --device cpu \
-  --fps 30 --draw-fps 24 --transition-seconds 0.25
-```
-
-For a YouTube long-form video, use --format long. Available voice IDs are af_heart, am_michael, bf_emma, and bm_george.
-
-A successful run writes approved_script.json, storyboard.json, storyboard_with_audio_timing.json, narration.wav, captions.srt, finance-campus-video.mp4, description.txt, and production-manifest.json. The manifest records generated, rendered, and quality-approved states separately from upload and public availability. Publishing remains disabled.
-
-The real-model Kokoro end-to-end production test is available in the consolidated `production-validation.yml` workflow (mode `kokoro`). It downloads the model and performs actual CPU synthesis; mocked unit tests do not count as proof of real voice quality.
-
-## Development status
-Publishing remains disabled until the production pipeline and platform integrations pass end-to-end quality checks.
-
-## Planned architecture
-Python orchestration; Kokoro TTS; SVG/custom whiteboard renderer; Manim for suitable mathematical scenes; Remotion for advanced motion graphics; FFmpeg for media processing; PostgreSQL with JSON topic exports; GitHub Actions for repository-native automation; YouTube Data API and TikTok Content Posting API.
-
-## Local setup
-1. Use Python 3.11 or newer.
-2. Create a virtual environment: `python -m venv .venv`.
-3. Activate it and install: `python -m pip install -e ".[dev]"`.
-4. Run tests: `python -m pytest -q`.
-5. Validate configuration: `python -m finance_campus.cli validate-config`.
-6. Copy `.env.example` to `.env` only when local secrets are needed. Never commit secrets.
-
-## Zero-cost requirement
-The complete system is designed for zero monetary cost from ideation through publishing. Paid AI APIs, paid subscriptions, paid media assets, paid hosting/compute, and paid publishing intermediaries are not permitted. Prefer free/open-source software, locally runnable tools, and direct platform APIs. See config/cost-policy.md.
-
-Zero monetary cost does not mean unlimited free cloud compute or guaranteed platform API access. GitHub Actions and social-platform APIs have quotas, eligibility/review requirements, and terms that can change. The system must use quota guards and stop rather than silently incur charges if a zero-cost route is unavailable. Local/self-hosted execution is the fallback where practical.
-
-The rendering engine and Kokoro integration remain under end-to-end verification. Topic refresh and script-candidate generation share `daily-topic-replenishment.yml` (scheduled topic refresh; manual script generation). Kokoro and progressive Remotion sample runs share `production-validation.yml`. Buffer media hosting, scheduling and monitoring share `buffer-operations.yml`. Platform publishing remains disabled until all production and publication gates pass.
-
-## Publishing cadence target
-- Two distinct short videos are produced each day.
-- Each of the two videos is cross-published to YouTube Shorts and TikTok, resulting in two posts per day on each platform (four platform posts total).
-- The configured target slots remain 09:00 and 18:00 Africa/Kampala time.
-- Publishing is still disabled until the full pipeline, account access, quality gates, and public-verification checks are tested.
-
-## Unattended operation
-After one-time setup and platform authorization, the target system runs end to end without routine human intervention: research, topic selection, scriptwriting, illustration, Kokoro narration, rendering, quality control, scheduled publishing, and public-post verification. It retries recoverable failures safely, prevents duplicate uploads, resumes from recorded state, and reports blocking failures.
-
-Publishing remains disabled until end-to-end tests pass and platform authorization is configured. Initial account authorization and any platform-mandated app review cannot be skipped or guaranteed by code.
-## Editorial promise: urgency that leads to hope and action
-
-Our videos are designed to move viewers to act. We may directly address poverty, debt, inflation, unemployment, financial insecurity, fear, and other difficult money realities. We should not soften genuine problems until they lose their urgency. Use honest escalation to show how financial pressures can compound and why timely decisions matter.
-
-The required story arc is: relatable financial problem → escalating real-world stakes → clear explanation → hopeful and realistic possibility → practical action → empowering close.
-
-Urgency must be evidence-based, not manufactured. Never shame people facing hardship, present risks as certainties, exploit fear, or promise guaranteed wealth or investment returns. Every video should leave viewers with a realistic next step and a sense that improvement is possible.
-
-See `config/editorial-policy.md`. The policy describes the target editorial standard; automated script-level enforcement is implemented as a deterministic first-line gate; deeper semantic and source-support verification remains outstanding.
-
-## Script editorial quality gate
-
-Structured scripts are checked before production with:
-
-`python -m finance_campus.cli validate-script path/to/script.json`
-
-The JSON package must include all six editorial story sections, a claims list (which may be empty), and explicit labels for hypothetical examples. Every listed factual claim must have at least one valid HTTP(S) source URL. The gate rejects a defined set of guaranteed-wealth promises and shaming phrases. It intentionally permits honest discussion of poverty, fear, debt, inflation, unemployment, and financial insecurity.
-
-This is a deterministic first-line gate. It checks required structure, source metadata, and known prohibited phrases; it does not prove that a source supports a claim or reliably understand every possible manipulative statement. Independent research verification and deeper semantic review remain necessary before publishing.
-
-### Prepare a script for production
-
-A script generator or researcher must first produce a JSON package following `examples/script-package.example.json`. The production handoff validates the complete package and writes it to the approved location only if every deterministic editorial check passes:
-
-`python -m finance_campus.cli prepare-script candidate.json production/approved/script.json`
-
-An invalid candidate exits with an error and does not create or overwrite the approved output. To run the checks without writing an approved copy:
-
-`python -m finance_campus.cli validate-script candidate.json`
-
-The handoff is ready for a future generator to call. It does not itself generate scripts or call an AI service; no script-generation provider has been integrated. All production stages must consume only approved script packages.
-
-
-## Financial calculation library
-
-The first calculation layer is implemented in `src/finance_campus/calculations.py`:
-- Compound growth with configurable periodic compounding.
-- Fixed-payment amortizing loan estimates.
-- Inflation-adjusted purchasing-power estimates.
-- Monthly savings deposits for a target under an explicitly assumed return.
-
-Run its automated checks with `python -m pytest -q`. Inputs are validated and invalid or non-finite values are rejected. Loan estimates use nominal APR divided by 12; savings deposits are assumed to occur at month-end and the annual return is converted to an equivalent monthly rate. These are educational mathematical models, not quotes or forecasts. Actual fees, taxes, variable rates, deposit timing, and product terms may change outcomes. Any assumed return must be clearly labelled hypothetical and never presented as guaranteed.
-
-## Illustrated whiteboard storyboard pipeline
-
-Storyboards map each spoken scene to a duration and a sequence of visual elements. A scene containing only text is rejected. Supported visual elements include geometric primitives plus line-art people, banks, wallets, houses, coins, banknotes and savings jars. Set the storyboard canvas to 1000×1778 for native portrait composition or 1000×562 for landscape composition.
-
-Validate a storyboard:
-
-`python -m finance_campus.cli validate-storyboard examples/storyboard.example.json`
-
-Render each scene to a standalone animated SVG whiteboard frame:
-
-`python -m finance_campus.cli render-storyboard examples/storyboard.example.json production/storyboards/debt-example`
-
-The SVG renderer produces scene assets at the storyboard canvas aspect ratio. The MP4 renderer in `src/finance_campus/video_renderer.py` progressively reveals the line-art illustrations into raster frames with Pillow, then encodes and validates a playable H.264 MP4 with FFmpeg. It supports vertical 1080×1920 Shorts and horizontal 1920×1080 long-form layouts, preserving the composition rather than stretching it. The built-in person and financial-object drawings are intentionally simple reusable line-art assets; richer custom character artwork remains a visual-quality upgrade.
-
-Render an MP4:
-
-`python -m finance_campus.cli render-video examples/illustrated-savings-short.json production/renders/example.mp4 --format short`
-
-Use `--format long` for 16:9. FFmpeg and Pillow are required. Narration audio and SRT captions can be supplied to the same render command and will be muxed/burned into the MP4:
-
-`python -m finance_campus.cli render-video storyboard.json output.mp4 --format short --audio narration.wav --captions captions.srt`
-
-The renderer validates the requested audio stream and the final MP4 playback. Drawing defaults to 24 progressive frames per second, with 30 fps output; tune it using `--draw-fps` and `--fps`. Tune scene fades using `--transition-seconds`. Kokoro narration generation is available as a separate command and is also integrated into the end-to-end `produce-video` command. Captions are generated from the synthesized narration and burned into the rendered video. A gentle whiteboard cross-dissolve is applied at scene boundaries and can be tuned with `--transition-seconds`. More advanced hand-drawn character animation and broader audiovisual quality checks remain outstanding. CI renders and stores a sample illustrated portrait video as a workflow artifact.
-
-
-## Automated topic research and script drafting
-
-The consolidated workflow `.github/workflows/daily-topic-replenishment.yml` manages both topic refresh and manual script-candidate generation.
-
-### Daily topic refresh
-
-GitHub Actions runs the topic refresh daily at 08:30 Africa/Kampala time (05:30 UTC), targeting three new topics per run. The workflow:
-- checks a curated catalogue of authoritative financial education and regulatory sources;
-- creates distinct topic candidates from editorially defined learning briefs;
-- checks source reachability and mapped keyword relevance;
-- rejects unavailable or irrelevant source pages;
-- checks the persistent JSON library for duplicate IDs and normalized titles;
-- saves topic records with category, audience, geographic relevance, source metadata and research/production/publication states.
-
-The workflow reports the actual number added; it does not invent replacements when sources are unavailable. URL reachability and keyword presence are not proof that a source supports every claim. Topic records remain subject to claim-level review. Topic refresh does not generate, render or publish videos.
-
-### Generate script candidates
-
-Open the **Daily researched topic replenishment** workflow in GitHub Actions and manually select `generate_scripts`. Choose `short` or `long` for the candidate format. The workflow reads `production/topic-library.json`, creates candidates for unused topics in `production/script-candidates/`, and commits the report. This action does not start video production or publishing.
-
-The current generator is a deterministic editorial-template engine, not an LLM. It does not call a paid API, does not invent numerical statistics, and does not mark its output production-approved. Generated candidates remain subject to claim-level source verification and editorial approval.
-
-## Implementation and release status
-
-See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the verified capability matrix, current limitations, release controls and engineering sequence. Configuration validation now rejects early publishing activation, non-Kokoro narration, paid-service settings and removal of the required human visual review gate.
-
-Generated scripts now report their spoken word count and estimated narration duration using a 145 words/minute planning assumption. This helps identify drafts that cannot realistically fill their declared format; it does not replace pacing review.
+Every third-party media asset must have documented provenance and appropriate commercial-use rights in production/asset-register.json. CI rejects unregistered media and assets without explicit commercial-use approval. Do not imitate a living person's voice or style or reproduce protected characters. Attribution alone does not grant permission. See the originality and copyright policy.

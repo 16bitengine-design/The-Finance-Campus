@@ -16,12 +16,14 @@ from finance_campus.narration import synthesize_storyboard
 from finance_campus.post_metadata import generate_post_metadata
 from finance_campus.quality_gates import validate_video_package
 from finance_campus.related_videos import attach_related_video
+from finance_campus.remotion_manifest import build_remotion_manifest, write_remotion_manifest
+from finance_campus.remotion_renderer import render_remotion_video
 from finance_campus.research_pipeline import is_approved_research_url
 from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
 from finance_campus.storyboard import validate_storyboard
 from finance_campus.storyboard_builder import build_storyboard
-from finance_campus.video_renderer import render_video
+from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
 from finance_campus.visual_review import create_visual_review_sheet
 
 
@@ -105,12 +107,15 @@ def produce_video_from_script(
     transition_seconds: float = 0.25,
     scene_tail_seconds: float = 0.35,
     pipeline_factory: Any = None,
+    renderer_backend: str = "remotion",
 ) -> dict[str, Any]:
     """Validate, storyboard, narrate, render and quality-gate one approved script.
 
     Publishing is intentionally outside this function and remains disabled until
     separate platform authorization and end-to-end publication checks are approved.
     """
+    if renderer_backend != "remotion":
+        raise ValueError("Remotion is the only supported production renderer")
     related_video = attach_related_video(script)
     report = validate_script(script)
     if not report.passed:
@@ -165,15 +170,26 @@ def produce_video_from_script(
             f"minimum video duration is {minimum_duration:.3f}s"
         )
     timed_storyboard = json.loads(Path(narration["storyboard_path"]).read_text(encoding="utf-8"))
-    video_path = render_video(
+    timed_storyboard = enrich_storyboard_with_visual_beats(timed_storyboard)
+    Path(narration["storyboard_path"]).write_text(
+        json.dumps(timed_storyboard, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    remotion_manifest = build_remotion_manifest(
         timed_storyboard,
-        destination / "finance-campus-video.mp4",
-        video_format=video_format,
-        fps=fps,
-        draw_fps=draw_fps,
         audio_path=narration["audio_path"],
         captions_path=narration["captions_path"],
+        video_format=video_format,
+        fps=fps,
         transition_seconds=transition_seconds,
+    )
+    remotion_manifest_path = write_remotion_manifest(
+        remotion_manifest, destination / "remotion-render-manifest.json",
+    )
+    video_path = render_remotion_video(
+        remotion_manifest,
+        audio_path=narration["audio_path"],
+        output_path=destination / "finance-campus-video.mp4",
     )
     media = _probe_video(video_path, video_format=video_format)
     final_video_report = validate_final_video(
@@ -280,6 +296,7 @@ def produce_video_from_script(
             "script_approved": True,
             "storyboard_generated": True,
             "kokoro_narration_generated": True,
+            "remotion_manifest_generated": remotion_manifest_path.is_file(),
             "captions_generated": True,
             "captions_validated": caption_report["passed"],
             "caption_cue_count": caption_report["cue_count"],
@@ -297,6 +314,7 @@ def produce_video_from_script(
         },
         "voice": voice,
         "video_format": video_format,
+        "renderer_backend": renderer_backend,
         "sources": sources,
         "related_video": related_video,
         "narration": narration,

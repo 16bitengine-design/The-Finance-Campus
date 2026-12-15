@@ -1,6 +1,6 @@
 # Books, quotations and speaker inspiration policy
 
-The Finance Campus may draw on classical financial books, respected financial educators, behavioural thinkers, entrepreneurs and public speakers. Their ideas should deepen a mindset lesson without turning a script into a quote compilation.
+The Finance Campus may draw on classical financial books, respected financial educators, behavioural thinkers, entrepreneurs and public speakers. Their ideas may enrich a financial education lesson without turning a script into a quote compilation.
 
 ## Preferred order of use
 
@@ -45,4 +45,4 @@ The generator rejects direct quotes without those rights fields and rejects quot
 
 ## Example: using a modern speaker
 
-For a modern speaker such as Zig Ziglar, the default is not to reproduce a famous line verbatim. Find the original book or talk, verify the idea, then explain it in our own words and attribute the idea to that work. The script should then connect the lesson to a relatable money decision and a practical action.
+For a modern speaker such as Zig Ziglar, the default is not to reproduce a famous line verbatim. Find the original book or talk, verify the idea, then explain it in our own words and attribute the idea to that work. The script should then connect the idea to the relevant financial concept and a practical action.

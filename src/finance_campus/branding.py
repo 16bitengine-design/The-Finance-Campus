@@ -10,10 +10,14 @@ class BrandTokens:
     name: str
     tagline: str
     slogan: str
+    sky_blue: str
+    ink: str
+    coral: str
+    yellow: str
+    cream: str
+    teal: str
+    blue: str
     navy: str
-    green: str
-    gold: str
-    white: str
 
 
 def tokens_from_config(config: dict[str, Any]) -> BrandTokens:
@@ -23,10 +27,14 @@ def tokens_from_config(config: dict[str, Any]) -> BrandTokens:
         name=brand["name"],
         tagline=brand["tagline"],
         slogan=brand["slogan"],
+        sky_blue=palette["sky_blue"],
+        ink=palette["ink"],
+        coral=palette["coral"],
+        yellow=palette["yellow"],
+        cream=palette["cream"],
+        teal=palette["teal"],
+        blue=palette["blue"],
         navy=palette["navy"],
-        green=palette["green"],
-        gold=palette["gold"],
-        white=palette["white"],
     )
 
 

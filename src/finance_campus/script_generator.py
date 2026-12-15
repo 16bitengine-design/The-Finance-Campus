@@ -72,22 +72,22 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             raise ValueError("inspiration kind must be paraphrase or direct_quote")
     if duration == "short":
         sections = {
-            "relatable_financial_problem": f"Have you ever found yourself in this situation? {problem}",
-            "escalating_real_world_stakes": f"Here is the part people often miss: {stakes}",
-            "clear_explanation_of_why_it_matters": f"Here is the money lesson: {explanation}{inspiration_line}",
-            "hopeful_and_realistic_possibility": "This pattern does not have to define your future. You may not control every circumstance, but you can learn to recognise the pattern and make a more deliberate next decision.",
-            "practical_action_viewers_can_take": f"Try this: {action}",
-            "empowering_close": "Do not measure your progress by appearances or someone else's timeline. Make the next decision with intention. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Have you ever faced a situation like this? {problem} Let’s unpack the financial idea behind it.",
+            "escalating_real_world_stakes": f"Why does this matter? {stakes} Understanding the choices and trade-offs can help you plan more clearly.",
+            "clear_explanation_of_why_it_matters": f"The key financial principle is this: {explanation}{inspiration_line} Here is how it applies to everyday decisions.",
+            "hopeful_and_realistic_possibility": "You do not have to change everything at once. Start with a step that fits your income and responsibilities, then review it as circumstances change.",
+            "practical_action_viewers_can_take": f"Try this: {action} Choose a step you can realistically maintain.",
+            "empowering_close": "Understanding your options is a strong first step. Make decisions using reliable information, your priorities and your circumstances. Learn, apply, and grow.",
         }
         target_seconds = [45, 90]
     else:
         sections = {
-            "relatable_financial_problem": f"Start with an honest question: have you ever recognised this pattern in your own life? {problem} This can happen to people with different incomes and responsibilities.",
-            "escalating_real_world_stakes": f"The problem is not always obvious at first. {stakes} Over time, the pattern can influence confidence, choices and the options available when life changes.",
-            "clear_explanation_of_why_it_matters": f"The key idea is simple: {explanation} The point is not to judge anyone. It is to understand the behaviour and see where a different choice may help.",
-            "hopeful_and_realistic_possibility": "Change does not require a perfect income, perfect discipline or an overnight transformation. It can begin with noticing one trigger, setting one boundary or repeating one manageable habit. Progress should fit real circumstances.",
-            "practical_action_viewers_can_take": f"Here is a practical place to begin: {action} Review what happens, adjust the approach to your circumstances and seek qualified help when a decision is complex.",
-            "empowering_close": "Your current financial situation is not your identity. You can learn, question old habits and make the next decision more deliberately. Learn, apply, and grow.",
+            "relatable_financial_problem": f"Start with a familiar situation: {problem} People encounter financial decisions in different circumstances, so it helps to understand the details before choosing what to do.",
+            "escalating_real_world_stakes": f"Here is why it matters: {stakes} Seeing the likely costs, timing and trade-offs makes it easier to compare possible responses.",
+            "clear_explanation_of_why_it_matters": f"The key financial idea is: {explanation} Understanding the terms and the trade-offs can help you make a more informed decision.",
+            "hopeful_and_realistic_possibility": "A useful plan should fit real circumstances. You can begin by comparing the available options, setting a realistic priority and reviewing the result as your situation changes.",
+            "practical_action_viewers_can_take": f"Here is a practical next step: {action} Write down what you will do and when you will review it. If the decision is complex, seek qualified help before acting.",
+            "empowering_close": "Financial decisions are easier to evaluate when you understand the options, costs and risks. Use reliable information, consider your circumstances and seek qualified guidance when needed. Learn, apply, and grow.",
         }
         target_seconds = [300, 600]
 
@@ -127,7 +127,7 @@ def generate_script(topic: dict[str, Any], *, duration: str = "short") -> dict[s
             "Consult a qualified professional about your circumstances."
         ),
         "script_generation": {
-            "method": "deterministic_editorial_template",
+            "method": "deterministic_financial_education_template",
             "human_or_claim_level_review_required": True,
             "approved_for_production": False,
             "spoken_word_count": spoken_word_count,

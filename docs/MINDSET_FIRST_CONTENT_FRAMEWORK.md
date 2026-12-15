@@ -1,58 +1,42 @@
-# Mindset-first content framework
+# Financial education content framework
 
-The Finance Campus is a financial mindset and behaviour education brand, not a financial-news or financial-data channel.
+The Finance Campus is a broad personal-finance education channel. Every video should make a financial idea easier to understand and help viewers apply it in realistic circumstances.
 
-## Editorial north star
+## Content categories
 
-Every video should help viewers recognise a money behaviour or belief, understand its consequences, and consider a healthier response. Financial concepts are supporting tools; they are not the destination.
+- Budgeting and everyday money management.
+- Saving, emergency funds and financial goals.
+- Debt, borrowing, interest and responsible repayment.
+- Banking and financial services.
+- Investing fundamentals, stocks, bonds and ETFs.
+- Compound interest, inflation and purchasing power.
+- Wealth creation and retirement planning.
+- Financial psychology and decision-making.
+- Insurance, scams, fraud prevention and consumer protection.
+- Entrepreneurship, business cash flow and financial literacy.
 
-## Primary content pillars
+## Topic selection
 
-1. **Money beliefs:** beliefs about wealth, poverty, success, luck, money and self-worth.
-2. **Everyday habits:** spending, saving, planning, impulse buying and consistency.
-3. **Financial psychology:** fear, shame, avoidance, comparison, social pressure and emotional spending.
-4. **Choices and consequences:** debt decisions, lifestyle inflation, procrastination and short-term thinking.
-5. **Resilience:** managing low or irregular income, setbacks, emergencies and uncertainty without shame.
-6. **Long-term thinking:** patience, delayed gratification, goal-setting and the power of repeated small decisions.
-7. **Financial independence:** boundaries, responsibility, ownership and building stability over time.
+Choose useful questions and concepts with lasting educational value. Balance foundational global principles with relevant Ugandan and East African examples. Do not treat U.S. rules, products or institutions as if they apply in Uganda. Clearly identify country-specific regulations, rates, taxes and consumer protections.
 
-## Topic selection rule
+Topic research must produce distinct, source-checked candidates and must not automatically start production or publishing. Avoid duplicate topics and report shortfalls honestly rather than inventing ideas or weakening source standards.
 
-Choose topics from recurring human problems and audience questions, not from the latest headlines. News feeds do not drive the topic calendar. Official educational publications may be consulted only when they help verify a durable lesson about money behaviour.
+## Research and accuracy
 
-## Research rule
+Prefer central banks, financial regulators, government agencies, academic research and established financial education institutions. Verify claims against the source itself. Statistics, current rates and technical details must be checked for date, context and geography. Financial calculations must be independently computed and tested.
 
-Use reputable sources to verify the principle being taught, check important risks, and confirm country-specific rules where they are genuinely necessary. Prefer evergreen educational resources. Statistics, current rates and detailed regulations should appear only when essential to the lesson. Never add numbers just to make a video sound authoritative.
+Every video is general education, not personalized financial, investment, tax or legal advice. Label hypothetical examples, distinguish risk from certainty, never promise guaranteed returns and give viewers a realistic next step.
 
-## Video test
+## Story structure
 
-A topic qualifies when it can answer all four:
-- What familiar money belief, habit or decision are we examining?
-- Why does it matter in a person's real life?
-- What simple principle helps the viewer see it differently?
-- What one practical action can the viewer take?
+Use a relatable opening, a clear explanation, an illustrative example, a practical takeaway and an encouraging close. The emotional tone should be engaging and hopeful without manufactured panic, shame or exaggerated hardship.
 
-## Creative execution
+## Visual execution
 
-Use a relatable story, escalating but truthful consequences, a plain-language explanation, a practical step and a hopeful close. The whiteboard should illustrate the behaviour and its consequences—not display walls of financial facts. Every important spoken idea should have a meaningful visual explanation.
+The official visual style is the colourful 2D cartoon explainer defined in docs/BRIGHT_2D_CARTOON_VISUAL_SYSTEM.md. Use original characters, story-specific environments, recognizable financial props, active character performances and narration-synchronized graphics. The illustrations should explain the finance lesson, not simply decorate the narration.
 
-## What this is not
+## Source verification limits
 
-- Not a financial-news roundup.
-- Not daily market or exchange-rate reporting.
-- Not a statistics-heavy personal finance lecture.
-- Not product promotion or personalised investment recommendations.
-- Not fear-based motivation or promises of quick wealth.
+The topic refresher checks source reachability and topical relevance. Those checks do not prove that every claim in a future script is supported by a source. Each candidate must remain unapproved until the specific claims, context, geography and wording are verified. PDF sources without extracted text require separate review.
 
-## Topic-source verification and limits
-
-The repository topic refresher uses a fixed catalogue of official educational sources. It checks that each source:
-- Is configured with HTTPS on its approved publisher domain.
-- Returns a successful response and does not redirect outside that publisher domain.
-- Contains the mapped topic keywords when readable page text is available.
-- Is recorded with its original URL, final URL, publisher, checked time and matched keywords.
-
-These checks establish source reachability and topical relevance only. They do **not** establish that every claim in a future script is supported by the source. PDF sources without extracted text require separate human review. Each candidate must remain unapproved until an editor verifies the specific claims, context, geography and wording against the underlying source. U.S. SEC material must not be presented as Ugandan regulation or as a personal investment recommendation.
-
-The weekly refresh may add fewer than 20 topics when the unused catalogue is exhausted or source checks fail. It must report the shortfall honestly rather than invent topics or weaken verification. Refreshing the topic library does not start video production or publishing.
-
+The weekly refresh may add fewer than the target when the unused catalogue is exhausted or source checks fail. It must report the shortfall honestly rather than invent topics. Topic refresh does not trigger video production or publishing.

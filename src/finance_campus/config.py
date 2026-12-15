@@ -31,13 +31,14 @@ def validate_branding(config: dict[str, Any]) -> list[str]:
         if not str(brand.get(key, "")).strip():
             errors.append(f"Missing brand.{key}")
     palette = brand.get("palette", {})
-    for colour in ("navy", "green", "gold", "white"):
+    for colour in ("sky_blue", "ink", "coral", "yellow", "cream"):
         value = str(palette.get(colour, ""))
         if len(value) != 7 or not value.startswith("#"):
             errors.append(f"Invalid or missing brand.palette.{colour}")
     identity = brand.get("visual_identity", {})
-    if "whiteboard" not in str(identity.get("primary_style", "")).lower():
-        errors.append("Primary visual style must include whiteboard illustration")
+    primary_style = str(identity.get("primary_style", "")).lower()
+    if "bright 2d cartoon" not in primary_style or "cartoon" not in primary_style:
+        errors.append("Primary visual style must use the approved bright 2D cartoon explainer direction")
     prohibited = {str(x).lower() for x in brand.get("prohibited_visuals", [])}
     if "graduation caps" not in prohibited:
         errors.append("Graduation caps must remain explicitly prohibited")
@@ -86,6 +87,6 @@ def validate_settings(config: dict[str, Any]) -> list[str]:
         errors.append("Automatic publishing cannot be enabled before platform release validation")
     if automation.get("auto_publication_verification") is not False:
         errors.append("Automatic publication verification is not implemented yet")
-    if automation.get("require_routine_human_approval") is not True:
+    if automation.get("require_human_visual_review_before_release") is not True:
         errors.append("Human visual review must remain required until semantic visual QC is validated")
     return errors
