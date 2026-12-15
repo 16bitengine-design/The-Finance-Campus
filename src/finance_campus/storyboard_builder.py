@@ -108,6 +108,17 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         (.25, .48), (.63, .48),
         (.25, .72), (.63, .72),
     ]
+    if actors:
+        # Reserve the first interaction prop beside the guide's reaching hand.
+        # The remaining props use the general collision-free grid.
+        guide = actors[0]
+        guide_x = float(guide.get("x", 0))
+        guide_y = float(guide.get("y", 0))
+        guide_w = float(guide.get("width", 0))
+        guide_h = float(guide.get("height", 0))
+        adjacent_x = min(width * .78, guide_x + guide_w * .82)
+        adjacent_y = min(height * .78, guide_y + guide_h * .30)
+        slots = [(adjacent_x / width, adjacent_y / height), *slots]
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
         ax, ay = float(actor.get("x", 0)), float(actor.get("y", 0))
@@ -154,9 +165,9 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         primary = actors[0]
         target_prop = visible_props[0]
         target = {
-            # The hand reaches to the near edge of the protagonist's envelope;
-            # the prop is placed immediately beyond that edge by the safe-slot layout.
-            "x": round(float(primary["x"]) + float(primary["width"]) * .92),
+            # Aim at the first placed prop's centre. Its reserved adjacent slot
+            # keeps the hand target inside the character's natural reach envelope.
+            "x": round(float(target_prop["x"]) + float(target_prop["width"]) * .5),
             "y": round(float(target_prop["y"]) + float(target_prop["height"]) * .5),
         }
         primary["interaction_target"] = target
