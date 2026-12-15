@@ -60,8 +60,8 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
         video_format="short", fps=30, transition_seconds=0.25,
     )
     scene = manifest["scenes"][0]
-    assert manifest["width"] == 1080
-    assert manifest["height"] == 1920
+    assert manifest["width"] == 1920
+    assert manifest["height"] == 1080
     assert manifest["duration_frames"] == 120
     assert scene["start_frame"] == 0
     assert scene["duration_frames"] == 120
