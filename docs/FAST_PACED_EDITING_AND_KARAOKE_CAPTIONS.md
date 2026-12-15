@@ -50,5 +50,5 @@ A render is not eligible for human visual approval until automated checks confir
    seconds.
 5. The final MP4 contains the actual Kokoro narration audio and passes playback/QC.
 
-The legacy hard-coded cinematic composition is a visual style test, not evidence that
-the narration-driven Remotion pipeline has passed these requirements. Do not publish it.
+The active Remotion composition must meet these requirements using the final Kokoro-timed
+storyboard. A successful technical render is not proof of visual pacing or story quality.

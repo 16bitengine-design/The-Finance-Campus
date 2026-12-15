@@ -163,7 +163,6 @@ def build_remotion_manifest(
             "narration": str(scene.get("narration", "")),
             "visual_intent": str(scene.get("visual_intent", "")),
             "environment": str(scene.get("environment", "room")),
-            "psychological_angle": str(scene.get("psychological_angle", "")),
             "character_performance_required": bool(scene.get("character_performance_required", False)),
             "actions": actions,
         })
