@@ -1,20 +1,28 @@
-"""Structured whiteboard storyboards and a dependency-free SVG renderer.
+"""Validate narrated storyboards before creating the Remotion production manifest.
 
-Coordinates use a 1000 x 562 viewBox. Each scene must contain at least one
-non-text illustration so a storyboard cannot pass by animating captions alone.
+Each scene must contain a meaningful illustration so the production cannot pass
+by animating captions alone.
 """
 from __future__ import annotations
 
-import html
 import math
-from pathlib import Path
 from typing import Any
 
 WIDTH = 1000
 HEIGHT = 562
 ALLOWED_TYPES = {"circle", "rect", "line", "arrow", "text", "person", "bank", "wallet", "house", "coin", "money_note", "savings_jar", "phone", "shield", "calendar", "chart", "basket"}
 ILLUSTRATION_TYPES = {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar", "phone", "shield", "calendar", "chart", "basket"}
-ALLOWED_COLORS = {"navy": "#102B55", "green": "#168C43", "gold": "#F5B817", "white": "#FFFFFF", "black": "#17202A"}
+ALLOWED_COLORS = {
+    "ink": "#263746",
+    "navy": "#243E68",
+    "blue": "#3977B8",
+    "teal": "#28A7A0",
+    "coral": "#F47762",
+    "yellow": "#FFD34E",
+    "lavender": "#D8D3F0",
+    "cream": "#FFF7E8",
+    "white": "#FFFFFF",
+}
 
 
 def validate_storyboard(data: Any) -> list[str]:
@@ -192,121 +200,3 @@ def _color(element: dict[str, Any]) -> str:
     return ALLOWED_COLORS.get(element.get("color", "navy"), ALLOWED_COLORS["navy"])
 
 
-def _render_element(element: dict[str, Any], index: int) -> str:
-    kind = element["type"]
-    color = _color(element)
-    common = f'stroke="{color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-    delay = index * 0.35
-    animation = f'style="stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.1s ease-out {delay:.2f}s forwards"'
-    if kind == "circle":
-        if element.get("fill"):
-            tint = {"navy": "#DEE7F2", "green": "#DEEFE3", "gold": "#FFF6D3",
-                    "white": "#FFFFFF", "black": "#E6E8EB"}[element.get("color", "navy")]
-            return f'<circle cx="{_number(element["cx"])}" cy="{_number(element["cy"])}" r="{_number(element["r"])}" stroke="{color}" stroke-width="4" fill="{tint}" {animation}/>'
-        return f'<circle cx="{_number(element["cx"])}" cy="{_number(element["cy"])}" r="{_number(element["r"])}" {common} {animation}/>'
-    if kind == "rect":
-        if element.get("fill"):
-            tint = {"navy": "#DEE7F2", "green": "#DEEFE3", "gold": "#FFF6D3",
-                    "white": "#FFFFFF", "black": "#E6E8EB"}[element.get("color", "navy")]
-            return f'<rect x="{_number(element["x"])}" y="{_number(element["y"])}" width="{_number(element["width"])}" height="{_number(element["height"])}" rx="8" stroke="{color}" stroke-width="4" fill="{tint}" {animation}/>'
-        return f'<rect x="{_number(element["x"])}" y="{_number(element["y"])}" width="{_number(element["width"])}" height="{_number(element["height"])}" rx="8" {common} {animation}/>'
-    if kind in {"line", "arrow"}:
-        marker = ' marker-end="url(#arrowhead)"' if kind == "arrow" else ""
-        return f'<line x1="{_number(element["x1"])}" y1="{_number(element["y1"])}" x2="{_number(element["x2"])}" y2="{_number(element["y2"])}" {common}{marker} {animation}/>'
-    if kind in ILLUSTRATION_TYPES:
-        x, y = element["x"], element["y"]
-        w, h = element["width"], element["height"]
-        right, bottom = x + w, y + h
-        cx, cy = x + w / 2, y + h / 2
-        if kind == "person":
-            head = min(w, h) / 7
-            eye_y = y + head
-            eye_r = head / 12
-            shoulder = y + 2 * head + h / 24
-            waist = y + h * .66
-            art = (
-                f'<circle cx="{_number(cx)}" cy="{_number(y+head)}" r="{_number(head)}" {common}/>'
-                f'<circle cx="{_number(cx-head/3)}" cy="{_number(eye_y)}" r="{_number(eye_r)}" fill="{color}"/>'
-                f'<circle cx="{_number(cx+head/3)}" cy="{_number(eye_y)}" r="{_number(eye_r)}" fill="{color}"/>'
-                f'<path d="M {_number(cx-head/3)} {_number(y+head*1.35)} Q {_number(cx)} {_number(y+head*1.75)} {_number(cx+head/3)} {_number(y+head*1.35)}" {common}/>'
-                f'<path d="M {_number(cx)} {_number(y+2*head)} V {_number(shoulder)} M {_number(cx-w*.25)} {_number(shoulder)} L {_number(cx+w*.25)} {_number(shoulder)} L {_number(cx+w*.16)} {_number(waist)} L {_number(cx-w*.16)} {_number(waist)} Z" {common}/>'
-                f'<path d="M {_number(cx-w*.25)} {_number(shoulder)} L {_number(x+w*.2)} {_number(y+h*.43)} L {_number(x+w*.1)} {_number(y+h*.56)} M {_number(cx+w*.25)} {_number(shoulder)} L {_number(right-w*.2)} {_number(y+h*.43)} L {_number(right-w*.1)} {_number(y+h*.56)}" {common}/>'
-                f'<circle cx="{_number(x+w*.1)}" cy="{_number(y+h*.56)}" r="{_number(head/5)}" {common}/>'
-                f'<circle cx="{_number(right-w*.1)}" cy="{_number(y+h*.56)}" r="{_number(head/5)}" {common}/>'
-                f'<path d="M {_number(cx-w*.16)} {_number(waist)} L {_number(x+w*.25)} {_number(bottom-h*.08)} L {_number(x+w*.12)} {_number(bottom-h*.03)} M {_number(cx+w*.16)} {_number(waist)} L {_number(right-w*.25)} {_number(bottom-h*.08)} L {_number(right-w*.12)} {_number(bottom-h*.03)}" {common}/>'
-            )
-        elif kind == "bank":
-            roof = y + h / 4
-            art = f'<path d="M {_number(x)} {_number(roof)} L {_number(cx)} {_number(y)} L {_number(right)} {_number(roof)} M {_number(x)} {_number(roof)} H {_number(right)} M {_number(x)} {_number(bottom-h/6)} H {_number(right)} M {_number(x-w*.05)} {_number(bottom)} H {_number(right+w*.05)}" {common}/>' + "".join(f'<path d="M {_number(x+w*(i+.5)/4)} {_number(roof)} V {_number(bottom-h/6)}" {common}/>' for i in range(4))
-        elif kind == "wallet":
-            art = f'<rect x="{_number(x)}" y="{_number(y+h/4)}" width="{_number(w)}" height="{_number(h*3/4)}" rx="10" {common}/><rect x="{_number(cx)}" y="{_number(y+h/2)}" width="{_number(w/2)}" height="{_number(h/4)}" rx="6" {common}/><circle cx="{_number(right-w/8)}" cy="{_number(y+h*5/8)}" r="{_number(w/25)}" {common}/>'
-        elif kind == "house":
-            roof = y + h/3
-            art = f'<path d="M {_number(x)} {_number(roof)} L {_number(cx)} {_number(y)} L {_number(right)} {_number(roof)} M {_number(x+w/8)} {_number(roof)} V {_number(bottom)} H {_number(right-w/8)} V {_number(roof)} M {_number(cx-w/10)} {_number(bottom)} V {_number(bottom-h/3)} H {_number(cx+w/10)} V {_number(bottom)}" {common}/>'
-        elif kind == "phone":
-            art = f'<rect x="{_number(x+w*.18)}" y="{_number(y)}" width="{_number(w*.64)}" height="{_number(h)}" rx="16" {common}/><path d="M {_number(x+w*.25)} {_number(y+h*.14)} H {_number(x+w*.75)} M {_number(x+w*.25)} {_number(y+h*.78)} H {_number(x+w*.75)}" {common}/><circle cx="{_number(cx)}" cy="{_number(y+h*.9)}" r="{_number(w*.025)}" {common}/>'
-        elif kind == "shield":
-            art = f'<path d="M {_number(cx)} {_number(y)} L {_number(right)} {_number(y+h*.18)} L {_number(right-w*.08)} {_number(y+h*.62)} Q {_number(cx)} {_number(bottom)} {_number(x+w*.08)} {_number(y+h*.62)} L {_number(x)} {_number(y+h*.18)} Z" {common}/><path d="M {_number(x+w*.28)} {_number(y+h*.5)} L {_number(x+w*.44)} {_number(y+h*.66)} L {_number(x+w*.74)} {_number(y+h*.34)}" {common}/>'
-        elif kind == "calendar":
-            art = f'<rect x="{_number(x)}" y="{_number(y+h*.12)}" width="{_number(w)}" height="{_number(h*.88)}" rx="8" {common}/><path d="M {_number(x)} {_number(y+h*.34)} H {_number(right)} M {_number(x+w*.25)} {_number(y)} V {_number(y+h*.23)} M {_number(x+w*.75)} {_number(y)} V {_number(y+h*.23)} M {_number(x+w*.2)} {_number(y+h*.52)} H {_number(x+w*.8)} M {_number(x+w*.2)} {_number(y+h*.7)} H {_number(x+w*.8)}" {common}/>'
-        elif kind == "chart":
-            art = f'<path d="M {_number(x+w*.12)} {_number(y+h*.08)} V {_number(bottom)} H {_number(right)} M {_number(x+w*.2)} {_number(y+h*.78)} L {_number(x+w*.42)} {_number(y+h*.58)} L {_number(x+w*.59)} {_number(y+h*.66)} L {_number(x+w*.84)} {_number(y+h*.24)}" {common}/>'
-        elif kind == "basket":
-            art = f'<path d="M {_number(x+w*.08)} {_number(y+h*.32)} H {_number(right-w*.08)} L {_number(right-w*.2)} {_number(bottom)} H {_number(x+w*.2)} Z M {_number(x+w*.28)} {_number(y+h*.32)} Q {_number(cx)} {_number(y-h*.18)} {_number(right-w*.28)} {_number(y+h*.32)}" {common}/><path d="M {_number(x+w*.35)} {_number(y+h*.4)} L {_number(x+w*.4)} {_number(bottom-h*.08)} M {_number(cx)} {_number(y+h*.4)} V {_number(bottom-h*.08)} M {_number(right-w*.35)} {_number(y+h*.4)} L {_number(right-w*.4)} {_number(bottom-h*.08)}" {common}/>'
-        elif kind == "phone":
-            art = f'<rect x="{_number(x+w*.18)}" y="{_number(y)}" width="{_number(w*.64)}" height="{_number(h)}" rx="16" {common}/><path d="M {_number(x+w*.25)} {_number(y+h*.14)} H {_number(x+w*.75)} M {_number(x+w*.25)} {_number(y+h*.78)} H {_number(x+w*.75)}" {common}/><circle cx="{_number(cx)}" cy="{_number(y+h*.9)}" r="{_number(w*.025)}" {common}/>'
-        elif kind == "shield":
-            art = f'<path d="M {_number(cx)} {_number(y)} L {_number(right)} {_number(y+h*.18)} L {_number(right-w*.08)} {_number(y+h*.62)} Q {_number(cx)} {_number(bottom)} {_number(x+w*.08)} {_number(y+h*.62)} L {_number(x)} {_number(y+h*.18)} Z" {common}/><path d="M {_number(x+w*.28)} {_number(y+h*.5)} L {_number(x+w*.44)} {_number(y+h*.66)} L {_number(x+w*.74)} {_number(y+h*.34)}" {common}/>'
-        elif kind == "calendar":
-            art = f'<rect x="{_number(x)}" y="{_number(y+h*.12)}" width="{_number(w)}" height="{_number(h*.88)}" rx="8" {common}/><path d="M {_number(x)} {_number(y+h*.34)} H {_number(right)} M {_number(x+w*.25)} {_number(y)} V {_number(y+h*.23)} M {_number(x+w*.75)} {_number(y)} V {_number(y+h*.23)} M {_number(x+w*.2)} {_number(y+h*.52)} H {_number(x+w*.8)} M {_number(x+w*.2)} {_number(y+h*.7)} H {_number(x+w*.8)}" {common}/>'
-        elif kind == "chart":
-            art = f'<path d="M {_number(x+w*.12)} {_number(y+h*.08)} V {_number(bottom)} H {_number(right)} M {_number(x+w*.2)} {_number(y+h*.78)} L {_number(x+w*.42)} {_number(y+h*.58)} L {_number(x+w*.59)} {_number(y+h*.66)} L {_number(x+w*.84)} {_number(y+h*.24)}" {common}/>'
-        elif kind == "basket":
-            art = f'<path d="M {_number(x+w*.08)} {_number(y+h*.32)} H {_number(right-w*.08)} L {_number(right-w*.2)} {_number(bottom)} H {_number(x+w*.2)} Z M {_number(x+w*.28)} {_number(y+h*.32)} Q {_number(cx)} {_number(y-h*.18)} {_number(right-w*.28)} {_number(y+h*.32)}" {common}/><path d="M {_number(x+w*.35)} {_number(y+h*.4)} L {_number(x+w*.4)} {_number(bottom-h*.08)} M {_number(cx)} {_number(y+h*.4)} V {_number(bottom-h*.08)} M {_number(right-w*.35)} {_number(y+h*.4)} L {_number(right-w*.4)} {_number(bottom-h*.08)}" {common}/>'
-        elif kind == "coin":
-            art = f'<circle cx="{_number(cx)}" cy="{_number(cy)}" r="{_number(min(w,h)/2)}" {common}/><circle cx="{_number(cx)}" cy="{_number(cy)}" r="{_number(min(w,h)/3)}" {common}/><text x="{_number(cx)}" y="{_number(cy+h*.16)}" text-anchor="middle" fill="{color}" font-size="{_number(h*.45)}">$</text>'
-        elif kind == "money_note":
-            art = f'<rect x="{_number(x)}" y="{_number(y+h/6)}" width="{_number(w)}" height="{_number(h*2/3)}" rx="8" {common}/><circle cx="{_number(cx)}" cy="{_number(cy)}" r="{_number(h/8)}" {common}/><path d="M {_number(x+w/8)} {_number(y+h/3)} h {_number(w/8)} M {_number(right-w/4)} {_number(bottom-h/3)} h {_number(w/8)}" {common}/>'
-        else:
-            art = f'<path d="M {_number(x+w/4)} {_number(y+h/5)} H {_number(right-w/4)} M {_number(x+w/5)} {_number(y+h/4)} Q {_number(x)} {_number(y+h/4)} {_number(x+w/5)} {_number(bottom)} H {_number(right-w/5)} Q {_number(right)} {_number(y+h/4)} {_number(right-w/5)} {_number(y+h/4)}" {common}/><path d="M {_number(cx-w/8)} {_number(y+h/5)} H {_number(cx+w/8)}" {common}/><circle cx="{_number(cx)}" cy="{_number(cy)}" r="{_number(w/8)}" {common}/>'
-        return f'<g {animation}>{art}</g>'
-    x, y = _number(element["x"]), _number(element["y"])
-    label = html.escape(element["text"])
-    return f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial,sans-serif" font-size="25" font-weight="600" opacity="0" style="animation:appear .35s ease-out {delay:.2f}s forwards">{label}</text>'
-
-
-def render_scene_svg(scene: dict[str, Any], canvas: dict[str, Any] | None = None) -> str:
-    """Render one validated scene as an SVG matching its storyboard canvas."""
-    errors = validate_storyboard({"canvas": canvas or {"width": WIDTH, "height": HEIGHT}, "scenes": [scene]})
-    if errors:
-        raise ValueError("Invalid storyboard scene: " + "; ".join(errors))
-    elements = "\n".join(_render_element(item, index) for index, item in enumerate(scene["elements"]))
-    title = html.escape(scene["id"])
-    canvas_width = float((canvas or {}).get("width", WIDTH))
-    canvas_height = float((canvas or {}).get("height", HEIGHT))
-    output_width, output_height = (1920, 1080) if canvas_width >= canvas_height else (1080, 1920)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{output_width}" height="{output_height}" viewBox="0 0 {_number(canvas_width)} {_number(canvas_height)}">
-<title>{title}</title>
-<defs>
-  <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#102B55"/></marker>
-  <style>@keyframes draw {{ to {{ stroke-dashoffset: 0; }} }} @keyframes appear {{ to {{ opacity: 1; }} }}</style>
-</defs>
-<rect width="{_number(canvas_width)}" height="{_number(canvas_height)}" fill="#FFFFFF"/>
-{elements}
-</svg>
-"""
-
-
-def render_storyboard(data: dict[str, Any], output_dir: str | Path) -> list[Path]:
-    """Validate and render all scenes to separate SVG files."""
-    errors = validate_storyboard(data)
-    if errors:
-        raise ValueError("Invalid storyboard: " + "; ".join(errors))
-    destination = Path(output_dir)
-    destination.mkdir(parents=True, exist_ok=True)
-    outputs: list[Path] = []
-    for scene in data["scenes"]:
-        path = destination / f'{scene["id"]}.svg'
-        path.write_text(render_scene_svg(scene, data.get("canvas")), encoding="utf-8")
-        outputs.append(path)
-    return outputs
