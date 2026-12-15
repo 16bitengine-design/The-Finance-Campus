@@ -104,9 +104,9 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     # Two narrow columns on the right keep the protagonist's silhouette clear.
     # Three rows provide six distinct, non-overlapping foreground positions.
     slots = [
-        (.29, .24), (.63, .24),
-        (.29, .48), (.63, .48),
-        (.29, .72), (.63, .72),
+        (.25, .24), (.63, .24),
+        (.25, .48), (.63, .48),
+        (.25, .72), (.63, .72),
     ]
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
