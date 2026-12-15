@@ -321,6 +321,46 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         supporting["outfit_color"] = "#E8755D"
         supporting["pose"] = "concerned"
         supporting["expression"] = "worried"
+        # Give the second character an active role in the scene: they lean into
+        # the shared decision, gesture toward the same story prop, then settle.
+        shared_target_x = round(width * .56 + shift_x)
+        shared_target_y = round(height * .55 + shift_y)
+        supporting["interaction"] = "responds_to_shared_decision"
+        supporting["interaction_target"] = {
+            "x": shared_target_x,
+            "y": shared_target_y,
+        }
+        supporting["interaction_animation"] = {
+            "start_seconds": 2.25,
+            "end_seconds": 3.15,
+            "return_start_seconds": 3.45,
+            "return_end_seconds": 4.15,
+            "easing": "ease_out",
+        }
+        supporting["gesture_beats"] = [{
+            "start_seconds": 4.45,
+            "peak_seconds": 4.9,
+            "return_start_seconds": 5.1,
+            "end_seconds": 5.55,
+            "target_x": shared_target_x,
+            "target_y": shared_target_y,
+            "gesture": "point",
+        }]
+        supporting["motion"] = {
+            "from_x": round(supporting["x"]),
+            "from_y": round(supporting["y"]),
+            "to_x": round(supporting["x"] - width * .018),
+            "to_y": round(supporting["y"]),
+            "start_seconds": .8,
+            "end_seconds": 1.8,
+            "easing": "ease_in_out",
+        }
+        supporting["walk_cycle"] = {
+            "start_seconds": .8,
+            "end_seconds": 1.8,
+            "cycle_seconds": .5,
+            "stride": .05,
+        }
         elements.append(supporting)
 
     # Scene headings are omitted; synchronized narration captions carry the words.
