@@ -48,6 +48,16 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const width = action.width ?? 240, height = action.height ?? 440;
   const local = Math.max(0, frame - (action.start_frame ?? 0));
   const bob = Math.sin(local / 8) * 3;
+  const characterMotion = action.motion;
+  const motionProgress = characterMotion
+    ? interpolate(frame, [characterMotion.start_frame, characterMotion.end_frame], [0, 1], clamp)
+    : 0;
+  const characterX = characterMotion
+    ? characterMotion.from_x + (characterMotion.to_x - characterMotion.from_x) * motionProgress
+    : x;
+  const characterY = characterMotion
+    ? characterMotion.from_y + (characterMotion.to_y - characterMotion.from_y) * motionProgress
+    : y;
   const walk = action.walk_cycle
     ? interpolate(frame, [action.walk_cycle.start_frame, action.walk_cycle.end_frame], [0, 1], clamp)
     : 0;
@@ -66,10 +76,10 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const reachProgress = action.interaction_animation
     ? interpolate(frame, [action.interaction_animation.start_frame, action.interaction_animation.end_frame], [0, 1], clamp)
     : 0;
-  const handX = target ? 112 + ((target.x - x) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
-  const handY = target ? 286 + ((target.y - y) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
+  const handX = target ? 112 + ((target.x - characterX) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
+  const handY = target ? 286 + ((target.y - characterY) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
   return (
-    <g transform={`translate(${x} ${y + bob}) scale(${width / 220} ${height / 420})`} opacity={progress}>
+    <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420})`} opacity={progress}>
       <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".16"/>
       {/* legs and bright trainers */}
       <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
