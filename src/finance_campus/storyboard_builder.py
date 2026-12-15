@@ -127,6 +127,11 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
 
     # Preserve narrative order, but assign each prop a separate safe slot.
     for prop in props:
+        if prop.get("type") == "family":
+            fx, fy = float(prop.get("x", 0)), float(prop.get("y", 0))
+            fw, fh = float(prop.get("width", 0)), float(prop.get("height", 0))
+            occupied.append((fx, fy, fx + fw, fy + fh))
+            continue
         original_w = max(1.0, float(prop.get("width", width * .12)))
         original_h = max(1.0, float(prop.get("height", height * .10)))
         aspect = original_w / original_h
@@ -220,7 +225,7 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
     )
     found = [(label, kind) for label, terms, kind in expense_items if any(term in value for term in terms)]
     if found and any(term in value for term in ("expenditure", "expenses", "spending", "spend", "budget", "costs")):
-        elements[:] = [item for item in elements if item.get("type") not in {"person", "character"}]
+        elements[:] = [item for item in elements if item.get("type") not in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
         cols = 3
         for index, (label, kind) in enumerate(found):
             col, row = index % cols, index // cols
@@ -234,7 +239,7 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
                 "color": "navy", "start_seconds": .55 + index * .22, "draw_seconds": .35,
             })
     if re.search(r"\b(family|families|parents|children|household)\b", value):
-        elements[:] = [item for item in elements if item.get("type") not in {"person", "character"}]
+        elements[:] = [item for item in elements if item.get("type") not in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
         elements.append(_element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4))
     abstract_terms = (
         ("inflation", ("inflation",)), ("RISK", ("risk", "uncertainty")),
