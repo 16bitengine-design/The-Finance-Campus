@@ -34,11 +34,12 @@ const TEAL = "#28A7A0";
 const BLUE = "#3977B8";
 const NAVY = "#243E68";
 const CREAM = "#FFF7E8";
+const LAVENDER = "#D8D3F0";
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 
 const colors: Record<string, string> = {
-  navy: NAVY, green: TEAL, gold: YELLOW, white: WHITE, black: INK,
-  coral: CORAL, blue: BLUE, teal: TEAL,
+  navy: NAVY, blue: BLUE, teal: TEAL, coral: CORAL,
+  yellow: YELLOW, lavender: LAVENDER, cream: CREAM, white: WHITE, ink: INK,
 };
 const colorOf = (name?: string, fallback = YELLOW) => colors[name ?? ""] ?? fallback;
 
@@ -161,13 +162,16 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
     const r = action.r ?? Math.min(w,h)/2;
     return <g transform={`translate(${tx} ${ty})`} {...outline}>
       <circle r={r || 30} fill={YELLOW}/>
-      <circle r={(r || 30)*.72} fill="#F4B83F" stroke="#D78C24" strokeWidth="4"/>
-      <text y={(r || 30)*.38} textAnchor="middle" fontSize={(r || 30)*.95} fontWeight="900" fill="#9C641B" stroke="none">$</text>
+      <circle r={(r || 30)*.72} fill={CREAM} stroke={CORAL} strokeWidth="4"/>
+      <text y={(r || 30)*.38} textAnchor="middle" fontSize={(r || 30)*.95} fontWeight="900" fill={NAVY} stroke="none">$</text>
     </g>;
   }
   if (action.type === "person" || action.type === "character") return null;
   if (action.type === "rect") {
-    const fillPalette: Record<string, string> = { navy: "#D8EDF4", green: "#B9DED7", gold: "#FCE8A8", white: "#FFFFFF", black: "#E6E9ED" };
+    const fillPalette: Record<string, string> = {
+      navy: "#D8EDF4", blue: "#A7DCEC", teal: "#B9DED7", coral: "#FCE0DA",
+      yellow: "#FCE8A8", lavender: LAVENDER, cream: CREAM, white: WHITE, ink: "#E6E9ED",
+    };
     const fill = action.fill ? (fillPalette[action.color ?? ""] ?? "#E5F3F7") : "rgba(255,255,255,.28)";
     return <rect x={tx} y={ty} width={w} height={h} rx="12" fill={fill} {...outline}/>;
   }
@@ -181,10 +185,10 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
   }
   if (action.type === "money_note") {
     return <g transform={`translate(${tx} ${ty}) rotate(-5 ${w/2} ${h/2})`} {...outline}>
-      <rect width={w} height={h} rx="10" fill="#6BC58B"/>
-      <rect x="9" y="9" width={w-18} height={h-18} rx="7" fill="none" stroke="#267C59" strokeWidth="4"/>
-      <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.23} fill="#D7F3C9" stroke="#267C59" strokeWidth="4"/>
-      <text x={w/2} y={h/2+9} textAnchor="middle" fontSize={Math.min(36,h*.38)} fontWeight="900" fill="#267C59" stroke="none">$</text>
+      <rect width={w} height={h} rx="10" fill={TEAL}/>
+      <rect x="9" y="9" width={w-18} height={h-18} rx="7" fill="none" stroke={NAVY} strokeWidth="4"/>
+      <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.23} fill={CREAM} stroke={NAVY} strokeWidth="4"/>
+      <text x={w/2} y={h/2+9} textAnchor="middle" fontSize={Math.min(36,h*.38)} fontWeight="900" fill={NAVY} stroke="none">$</text>
     </g>;
   }
   if (action.type === "savings_jar") {
@@ -220,7 +224,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
       <path d={`M0 ${h*.3} L${w/2} 0 L${w} ${h*.3}Z`} fill="#F5C34B"/>
       <rect x="5" y={h*.3} width={w-10} height={h*.64} fill="#F7F3E8"/>
       {[.2,.4,.6,.8].map((v)=><rect key={v} x={w*v-7} y={h*.38} width="14" height={h*.48} rx="4" fill="#5E9BC1" stroke={INK} strokeWidth="3"/>)}
-      <rect x="0" y={h*.9} width={w} height={h*.1} fill="#DDAE46"/>
+      <rect x="0" y={h*.9} width={w} height={h*.1} fill="#FFD34E"/>
     </g>;
   }
   if (action.type === "shield") {
@@ -304,8 +308,8 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <rect x={width*.06} y={height*.37} width={width*.35} height={height*.25} rx="12" fill="#A7D8E8"/>
           <path d={`M${width*.06} ${height*.46} H${width*.41} M${width*.06} ${height*.54} H${width*.41}`} fill="none"/>
           {[0,1,2,3].map((n) => <g key={n}>
-            <circle cx={width*(.12+n*.075)} cy={height*.43} r={width*.027} fill={["#F47762","#FFD34E","#68B77B","#8E77C8"][n]}/>
-            <circle cx={width*(.12+n*.075)} cy={height*.52} r={width*.027} fill={["#FFD34E","#68B77B","#F47762","#8E77C8"][n]}/>
+            <circle cx={width*(.12+n*.075)} cy={height*.43} r={width*.027} fill={["#F47762","#FFD34E","#28A7A0","#8E77C8"][n]}/>
+            <circle cx={width*(.12+n*.075)} cy={height*.52} r={width*.027} fill={["#FFD34E","#28A7A0","#F47762","#8E77C8"][n]}/>
           </g>)}
           <rect x={width*.57} y={height*.37} width={width*.35} height={height*.25} rx="12" fill="#D6E8F1"/>
           <path d={`M${width*.57} ${height*.46} H${width*.92} M${width*.57} ${height*.54} H${width*.92}`} fill="none"/>
@@ -346,7 +350,7 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <rect x={width*.29} y={height*.30} width={width*.22} height={height*.19} rx="12" fill="#344A68"/>
           <rect x={width*.31} y={height*.32} width={width*.18} height={height*.14} rx="6" fill="#8ED6E6" strokeWidth="4"/>
           <path d={`M${width*.40} ${height*.49} V${height*.52} M${width*.35} ${height*.52} H${width*.45}`} fill="none"/>
-          <path d={`M${width*.80} ${height*.68} Q${width*.74} ${height*.50} ${width*.80} ${height*.42} Q${width*.89} ${height*.50} ${width*.85} ${height*.68}Z`} fill="#68B77B"/>
+          <path d={`M${width*.80} ${height*.68} Q${width*.74} ${height*.50} ${width*.80} ${height*.42} Q${width*.89} ${height*.50} ${width*.85} ${height*.68}Z`} fill={TEAL}/>
           <path d={`M${width*.82} ${height*.68} V${height*.78}`} fill="none"/>
         </g>
       </>
@@ -413,7 +417,7 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <rect x="10" y="12" width={width*.125} height={height*.31} fill="#E8C89B" strokeWidth="4"/>
           {[.09,.17,.25].map((v, i) => <g key={i}>
             <path d={`M12 ${height*v} H${width*.135}`} stroke="#704A36" strokeWidth="6"/>
-            {[0,1,2,3].map((n) => <rect key={n} x={18+n*width*.027} y={height*v-height*.055} width={width*.018} height={height*.05} rx="3" fill={["#E66C5D","#F0C34E","#4C91B9","#6BAF86"][(n+i)%4]} strokeWidth="3"/> )}
+            {[0,1,2,3].map((n) => <rect key={n} x={18+n*width*.027} y={height*v-height*.055} width={width*.018} height={height*.05} rx="3" fill={["#E66C5D","#F0C34E","#4C91B9","#28A7A0"][(n+i)%4]} strokeWidth="3"/> )}
           </g>)}
         </g>
         <g transform={`translate(${width*.70} ${height*.48})`}>
