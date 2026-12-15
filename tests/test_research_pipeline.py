@@ -4,7 +4,7 @@ from finance_campus.research_pipeline import refresh_topics
 
 
 def fake_fetch(url):
-    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses mobile money prices insurance deposit stock company bonds fund exchange fraud security"}
+    return {"status": 200, "final_url": url, "title": "Official financial education guide", "text": "emergency savings cash income bills debt loan interest credit digital financial safety investing risk retirement old age budget spending goals account financial products services control freedom security values habits planning decisions familiarity performance trading panic manias momentum diversification fees research information questions progress choices literacy wellbeing business education expenses mobile money prices insurance deposit stock company bonds fund exchange fraud security repayment record family investor investment windfall subscription recurring overdraft pension bonus liquidity deductible dividend"}
 
 
 def test_refresh_adds_unique_researched_topics(tmp_path):
@@ -45,8 +45,8 @@ def test_refresh_uses_new_topics_without_repeating_previous_batch(tmp_path):
     assert {item["id"] for item in first["added"]}.isdisjoint(
         {item["id"] for item in second["added"]}
     )
-    assert third["added_count"] == 0
-    assert fourth["added_count"] == 0
+    assert third["added_count"] == 20
+    assert fourth["added_count"] == 2
     assert fifth["added_count"] == 0
 
 
@@ -75,13 +75,13 @@ def test_catalogue_has_enough_distinct_topics_for_a_full_weekly_batch():
 
     slugs = [item["slug"] for item in TOPIC_BLUEPRINTS]
     titles = [item["title"].casefold() for item in TOPIC_BLUEPRINTS]
-    assert len(slugs) == 24
+    assert len(slugs) == 62
     assert len(slugs) == len(set(slugs))
     assert len(titles) == len(set(titles))
 
 
 def test_new_topic_sources_are_mapped_to_authoritative_educational_sources(tmp_path):
-    result = refresh_topics(tmp_path / "topics.json", target=24, fetcher=fake_fetch)
+    result = refresh_topics(tmp_path / "topics.json", target=62, fetcher=fake_fetch)
     added = {item["topic_slug"]: item for item in result["added"]}
     expected_urls = {
         "set-a-financial-goal-you-can-measure": "https://www.consumerfinance.gov/consumer-tools/financial-well-being/about/",
@@ -140,9 +140,9 @@ def test_refresh_report_tracks_remaining_catalogue_and_canonical_path(tmp_path):
     path = tmp_path / "production" / "topic-library.json"
     result = refresh_topics(path, target=5, fetcher=fake_fetch)
     assert result["library_path"] == str(path)
-    assert result["blueprint_catalogue_count"] == 24
-    assert result["unused_blueprints_remaining"] == 19
-    assert result["estimated_weeks_of_catalogue_cover_at_20_per_week"] == 1.0
+    assert result["blueprint_catalogue_count"] == 62
+    assert result["unused_blueprints_remaining"] == 57
+    assert result["estimated_weeks_of_catalogue_cover_at_20_per_week"] == 2.9
     assert result["catalogue_exhaustion_warning"] is None
 
 
