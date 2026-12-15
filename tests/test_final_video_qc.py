@@ -10,8 +10,8 @@ def _probe_json():
     return {
         "streams": [
             {
-                "codec_type": "video", "codec_name": "h264", "width": 1080,
-                "height": 1920, "pix_fmt": "yuv420p", "avg_frame_rate": "30/1",
+                "codec_type": "video", "codec_name": "h264", "width": 1920,
+                "height": 1080, "pix_fmt": "yuv420p", "avg_frame_rate": "30/1",
                 "nb_frames": "4500",
             },
             {
