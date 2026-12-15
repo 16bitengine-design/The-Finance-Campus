@@ -80,6 +80,7 @@ def test_manifest_clamps_action_lifetime_to_final_scene_duration(tmp_path):
             "elements": [{
                 "type": "text", "x": 10, "y": 20, "start_seconds": 0.5,
                 "draw_seconds": 0.2, "end_seconds": 9.0,
+                "motion": {"start_seconds": 0.5, "end_seconds": 9.0},
             }],
         }],
     }
@@ -90,3 +91,5 @@ def test_manifest_clamps_action_lifetime_to_final_scene_duration(tmp_path):
     action = manifest["scenes"][0]["actions"][0]
     assert action["end_seconds"] == 2.0
     assert action["end_frame"] == 60
+    assert action["motion"]["end_seconds"] == 2.0
+    assert action["motion"]["end_frame"] == 60
