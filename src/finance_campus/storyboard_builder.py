@@ -104,9 +104,9 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     # Two narrow columns on the right keep the protagonist's silhouette clear.
     # Three rows provide six distinct, non-overlapping foreground positions.
     slots = [
-        (.51, .42), (.73, .42),
-        (.51, .59), (.73, .59),
-        (.51, .76), (.73, .76),
+        (.29, .24), (.63, .24),
+        (.29, .48), (.63, .48),
+        (.29, .72), (.63, .72),
     ]
     occupied: list[tuple[float, float, float, float]] = []
     for actor in actors:
@@ -175,7 +175,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_x = ((variation % 7) - 3) * width * .012
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "teal", "yellow")[variation % 3]
-    person = _element("person", width * .10, height * .37, width * .36, height * .39, accent, .15)
+    person = _element("person", width * .08, height * .18, height * .34, height * .65, accent, .15)
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
     person["character_id"] = "finance-campus-guide"
@@ -224,8 +224,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         }
         elements.append(cash)
     elif section == "escalating_real_world_stakes":
-        person["x"], person["y"] = round(width*.10), round(height*.37)
-        person["width"], person["height"] = round(width*.36), round(height*.39)
+        person["x"], person["y"] = round(width*.08), round(height*.18)
+        person["width"], person["height"] = round(height*.34), round(height*.65)
         elements = [person, house, expense, {
             "type": "arrow", "x1": round(width*.70), "y1": round(height*.49),
             "x2": round(width*.48), "y2": round(height*.63), "color": "yellow",
@@ -501,7 +501,7 @@ def build_storyboard(
     """
     if video_format not in {"short", "long"}:
         raise ValueError("video_format must be 'short' or 'long'")
-    width, height = (1000, 1778) if video_format == "short" else (1778, 1000)
+    width, height = (1778, 1000)
     scenes: list[dict[str, Any]] = []
 
     for index, (section, title) in enumerate(SECTION_ORDER):
