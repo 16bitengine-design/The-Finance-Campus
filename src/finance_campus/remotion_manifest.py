@@ -51,6 +51,51 @@ def read_caption_cues(path: str | Path) -> list[dict[str, Any]]:
     return cues
 
 
+def _camera_beats(
+    actions: list[dict[str, Any]], *, duration_frames: int, fps: int,
+    coordinate_width: int, coordinate_height: int, interval_seconds: float,
+) -> list[dict[str, Any]]:
+    """Create narration-paced reframing beats around the scene's authored visuals."""
+    if not math.isfinite(interval_seconds) or not 1.0 <= interval_seconds <= 3.0:
+        interval_seconds = 2.2
+    focus_types = {"person", "character", "wallet", "money_note", "savings_jar", "coin",
+                   "house", "phone", "bank", "shield", "calendar", "chart", "basket"}
+    candidates = []
+    for action in actions:
+        if action.get("type") not in focus_types:
+            continue
+        x = float(action.get("x", action.get("cx", 0)))
+        y = float(action.get("y", action.get("cy", 0)))
+        width = float(action.get("width", 0))
+        height = float(action.get("height", 0))
+        radius = float(action.get("r", 0))
+        if action.get("type") in {"coin"} and width == 0:
+            width = height = radius * 2
+        candidates.append({
+            "start_frame": int(action.get("start_frame", 0)),
+            "focus_x": max(0.0, min(float(coordinate_width), x + width / 2)),
+            "focus_y": max(0.0, min(float(coordinate_height), y + height / 2)),
+        })
+    if not candidates:
+        return [{"frame": 0, "focus_x": coordinate_width / 2,
+                 "focus_y": coordinate_height / 2, "zoom": 1.0}]
+    candidates.sort(key=lambda item: item["start_frame"])
+    beats = [{"frame": 0, "focus_x": coordinate_width / 2,
+              "focus_y": coordinate_height / 2, "zoom": 1.0}]
+    interval_frames = max(1, round(interval_seconds * fps))
+    beat_index = 0
+    for frame in range(interval_frames, duration_frames, interval_frames):
+        eligible = [item for item in candidates if item["start_frame"] <= frame]
+        if not eligible:
+            continue
+        target = eligible[(beat_index) % len(eligible)]
+        zoom = 1.10 if beat_index % 2 == 0 else 1.16
+        beats.append({"frame": frame, "focus_x": target["focus_x"],
+                      "focus_y": target["focus_y"], "zoom": zoom})
+        beat_index += 1
+    return beats
+
+
 def build_remotion_manifest(
     storyboard: dict[str, Any],
     *,
@@ -153,6 +198,11 @@ def build_remotion_manifest(
                     action[motion_key] = normalized
             actions.append(action)
         scene_frames = round(duration * fps)
+        camera_beats = _camera_beats(
+            actions, duration_frames=scene_frames, fps=fps,
+            coordinate_width=coordinate_width, coordinate_height=coordinate_height,
+            interval_seconds=float(scene.get("visual_beat_interval_seconds", 2.2)),
+        )
         tracks.append({
             "id": str(scene.get("id", f"scene-{index + 1}")),
             "start_frame": cursor_frames,
@@ -163,7 +213,8 @@ def build_remotion_manifest(
             "narration": str(scene.get("narration", "")),
             "visual_intent": str(scene.get("visual_intent", "")),
             "environment": str(scene.get("environment", "room")),
-            "character_performance_required": bool(scene.get("character_performance_required", False)),
+            "camera_beats": camera_beats,
+            "character_performance_required: bool(scene.get("character_performance_required", False)),
             "actions": actions,
         })
         cursor_frames += scene_frames
