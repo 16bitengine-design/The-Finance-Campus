@@ -14,6 +14,7 @@ type Action = {
   interaction_target?: { x: number; y: number };
   interaction_animation?: { start_frame: number; end_frame: number };
   walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
+  idle_animation?: { start_frame: number; end_frame: number; cycle_frames: number; phase_frames?: number; amplitude?: number };
 };
 type SceneTrack = {
   id: string; start_frame: number; duration_frames: number;
@@ -47,7 +48,11 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const x = action.x ?? 100, y = action.y ?? 100;
   const width = action.width ?? 240, height = action.height ?? 440;
   const local = Math.max(0, frame - (action.start_frame ?? 0));
-  const bob = Math.sin(local / 8) * 3;
+  const idle = action.idle_animation;
+  const idleFrame = idle ? Math.max(0, frame - idle.start_frame + (idle.phase_frames ?? 0)) : 0;
+  const idleActive = Boolean(idle && frame >= idle.start_frame && frame <= idle.end_frame);
+  const idleBob = idleActive && idle ? Math.sin((idleFrame / Math.max(1, idle.cycle_frames)) * Math.PI * 2) * (idle.amplitude ?? 5) : 0;
+  const bob = Math.sin(local / 8) * 2 + idleBob;
   const characterMotion = action.motion;
   const motionProgress = characterMotion
     ? interpolate(frame, [characterMotion.start_frame, characterMotion.end_frame], [0, 1], clamp)
@@ -79,10 +84,13 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
     ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
   const handX = target ? 112 + ((target.x - characterX) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
   const handY = target ? 286 + ((target.y - characterY) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
-  const leftHandX = reaching ? Math.max(18, Math.min(205, handX)) : 50;
-  const leftHandY = reaching ? Math.max(70, Math.min(355, handY)) : 300;
-  const rightHandX = reaching ? 176 : 166;
-  const rightHandY = reaching ? 305 : 300;
+  const targetIsRight = !target || target.x >= characterX + width * 0.5;
+  const clampedHandX = Math.max(18, Math.min(205, handX));
+  const clampedHandY = Math.max(70, Math.min(355, handY));
+  const leftHandX = reaching && !targetIsRight ? clampedHandX : 50;
+  const leftHandY = reaching && !targetIsRight ? clampedHandY : 300;
+  const rightHandX = reaching && targetIsRight ? clampedHandX : 166;
+  const rightHandY = reaching && targetIsRight ? clampedHandY : 300;
   return (
     <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420})`} opacity={progress}>
       <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".16"/>
@@ -286,9 +294,17 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const pop = interpolate(frame, [start, start + duration * 0.5, start + duration], [.82, 1.06, 1], clamp);
   const ox = action.x ?? action.cx ?? action.x1 ?? 0;
   const oy = action.y ?? action.cy ?? action.y1 ?? 0;
+  const idle = action.idle_animation;
+  const idleFrame = idle ? Math.max(0, frame - idle.start_frame + (idle.phase_frames ?? 0)) : 0;
+  const idleActive = Boolean(idle && frame >= idle.start_frame && frame <= idle.end_frame);
+  const idlePhase = idleActive && idle ? (idleFrame / Math.max(1, idle.cycle_frames)) * Math.PI * 2 : 0;
+  const idleOffset = idleActive ? Math.sin(idlePhase) * (idle?.amplitude ?? 3) : 0;
+  const idleRotate = idleActive ? Math.sin(idlePhase) * 1.1 : 0;
+  const centerX = ox + (action.width ?? 0) / 2;
+  const centerY = oy + (action.height ?? 0) / 2;
   return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal * lifetime}/>
-    : <g opacity={reveal * lifetime} transform={`translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
+    : <g opacity={reveal * lifetime} transform={`translate(0 ${-idleOffset}) rotate(${idleRotate} ${centerX} ${centerY}) translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
 };
 
 const RoomBackground: React.FC<{ width: number; height: number; environment?: string }> = ({ width, height, environment }) => {
