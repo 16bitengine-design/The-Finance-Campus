@@ -413,6 +413,8 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <path d={`M${width*.59} ${height*.66} V${height*.75} M${width*.85} ${height*.66} V${height*.75}`} fill="none"/>
           <rect x={width*.12} y={height*.56} width={width*.23} height={height*.035} rx="10" fill="#A9784F"/>
           <path d={`M${width*.16} ${height*.595} V${height*.73} M${width*.31} ${height*.595} V${height*.73}`} fill="none"/>
+          <rect x={width*.42} y={height*.70} width={width*.46} height={height*.035} rx="10" fill="#A9784F"/>
+          <path d={`M${width*.47} ${height*.735} V${height*.75} M${width*.83} ${height*.735} V${height*.75}`} fill="none"/>
         </g>
       </>
     );
