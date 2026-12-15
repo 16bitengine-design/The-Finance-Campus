@@ -334,3 +334,19 @@ def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults()
     # A concrete setting mentioned in the closing narration overrides the generic graphic default.
     assert storyboard["scenes"][5]["environment"] == "bank"
     assert storyboard["scenes"][0]["environment"] == "home"
+
+
+def test_story_scenes_give_the_protagonist_additional_prop_gestures():
+    storyboard = build_storyboard(
+        _script(),
+        video_format="short",
+        disclaimer_config=load_yaml("config/disclaimer.yaml"),
+    )
+    for scene in storyboard["scenes"][:-1]:
+        protagonist = next(item for item in scene["elements"] if item["type"] == "person")
+        gestures = protagonist.get("gesture_beats", [])
+        assert gestures
+        assert all(
+            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
+            for beat in gestures
+        )
