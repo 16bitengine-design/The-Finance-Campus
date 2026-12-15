@@ -72,6 +72,7 @@ def _camera_beats(
         if action.get("type") in {"coin"} and width == 0:
             width = height = radius * 2
         candidates.append({
+            "type": action["type"],
             "start_frame": int(action.get("start_frame", 0)),
             "focus_x": max(0.0, min(float(coordinate_width), x + width / 2)),
             "focus_y": max(0.0, min(float(coordinate_height), y + height / 2)),
