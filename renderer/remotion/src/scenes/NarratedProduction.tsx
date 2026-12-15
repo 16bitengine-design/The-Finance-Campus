@@ -52,7 +52,8 @@ const colors: Record<string, string> = {
 const colorOf = (name?: string, fallback = YELLOW) => colors[name ?? ""] ?? fallback;
 
 const Character: React.FC<{ action: Action; frame: number; progress: number }> = ({ action, frame, progress }) => {
-  if (action.visible === false) return null;\n  const x = action.x ?? 100, y = action.y ?? 100;
+  if (action.visible === false) return null;
+  const x = action.x ?? 100, y = action.y ?? 100;
   const width = action.width ?? 240, height = action.height ?? 440;
   const local = Math.max(0, frame - (action.start_frame ?? 0));
   const idle = action.idle_animation;
@@ -76,7 +77,8 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const walking = Boolean(action.walk_cycle) && frame >= (action.walk_cycle?.start_frame ?? Infinity) &&
     frame <= (action.walk_cycle?.end_frame ?? -Infinity);
   const legSwing = walking ? Math.sin(walk * Math.PI * 2 * 2) * 13 : 0;
-  const outfit = action.outfit_color ?? "#FFFFFF";\n  const trousers = action.trouser_color ?? "#243E68";
+  const outfit = action.outfit_color ?? "#FFFFFF";
+  const trousers = action.trouser_color ?? "#243E68";
   const skin = action.skin_tone ?? "#9B8174";
   const hair = action.hair_color ?? "#463C37";
   const hairStyle = action.hair_style ?? "short";
