@@ -255,7 +255,7 @@ def refresh_topics(
         for item in topics
     }
     unused_blueprints = [
-        item for item in MINDSET_TOPIC_BLUEPRINTS
+        item for item in TOPIC_BLUEPRINTS
         if "TFC-" + hashlib.sha1(item["slug"].encode()).hexdigest()[:10].upper() not in existing_ids
         and re.sub(r"[^a-z0-9]+", " ", item["title"].casefold()).strip() not in existing_titles
     ]
@@ -265,7 +265,7 @@ def refresh_topics(
         "added_count": len(added),
         "library_count": len(topics),
         "library_path": str(library_path),
-        "blueprint_catalogue_count": len(MINDSET_TOPIC_BLUEPRINTS),
+        "blueprint_catalogue_count": len(TOPIC_BLUEPRINTS),
         "unused_blueprints_remaining": len(unused_blueprints),
         "estimated_weeks_of_catalogue_cover_at_20_per_week": round(len(unused_blueprints) / 20, 1),
         "catalogue_exhaustion_warning": (
