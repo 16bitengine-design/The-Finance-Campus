@@ -61,7 +61,11 @@ def _environment_for(text: str, section: str) -> str:
         return "office"
     if any(term in value for term in ("street", "phone message", "text message", "phishing", "scammer")):
         return "street"
-    if any(term in value for term in ("home", "household", "family", "rent", "kitchen", "electricity bill")):
+    if any(term in value for term in (
+        "home", "household", "family", "rent", "kitchen", "electricity bill",
+        "repair", "medical", "unexpected bill", "emergency", "saving", "savings",
+        "buffer", "contribution", "income", "budget", "expense", "bill",
+    )):
         return "home"
     if section in {"clear_explanation_of_why_it_matters", "empowering_close"}:
         return "graphic"
@@ -218,80 +222,10 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "color": "yellow", "start_seconds": 1.45, "draw_seconds": .35,
         })
 
-    # Establish a readable physical setting instead of floating symbols.
-    # The shared floor/table geometry anchors props and gives the character a
-    # believable place to interact with the financial objects.
-    environment = [
-        # Tinted room planes give the scene depth before foreground art appears.
-        {"type": "rect", "x": round(width*.025), "y": round(height*.035),
-         "width": round(width*.95), "height": round(height*.695), "color": "navy",
-         "fill": True, "start_seconds": .0, "draw_seconds": .18},
-        {"type": "rect", "x": round(width*.025), "y": round(height*.735),
-         "width": round(width*.95), "height": round(height*.115), "color": "teal",
-         "fill": True, "start_seconds": .08, "draw_seconds": .2},
-        # Window, sill and mullions make the setting read as a real interior.
-        {"type": "rect", "x": round(width*.715), "y": round(height*.12),
-         "width": round(width*.205), "height": round(height*.205), "color": "white",
-         "fill": True, "start_seconds": .28, "draw_seconds": .42},
-        {"type": "line", "x1": round(width*.817), "y1": round(height*.12),
-         "x2": round(width*.817), "y2": round(height*.325), "color": "navy",
-         "start_seconds": .72, "draw_seconds": .22},
-        {"type": "line", "x1": round(width*.715), "y1": round(height*.222),
-         "x2": round(width*.92), "y2": round(height*.222), "color": "navy",
-         "start_seconds": .86, "draw_seconds": .22},
-        {"type": "rect", "x": round(width*.69), "y": round(height*.325),
-         "width": round(width*.255), "height": round(height*.018), "color": "yellow",
-         "fill": True, "start_seconds": 1.0, "draw_seconds": .2},
-        # Foreground table and legs anchor financial props in the room.
-        {"type": "rect", "x": round(width*.405), "y": round(height*.665),
-         "width": round(width*.50), "height": round(height*.045), "color": "yellow",
-         "fill": True, "start_seconds": .95, "draw_seconds": .28},
-        {"type": "line", "x1": round(width*.455), "y1": round(height*.71),
-         "x2": round(width*.455), "y2": round(height*.735), "color": "navy",
-         "start_seconds": 1.2, "draw_seconds": .2},
-        {"type": "line", "x1": round(width*.855), "y1": round(height*.71),
-         "x2": round(width*.855), "y2": round(height*.735), "color": "navy",
-         "start_seconds": 1.3, "draw_seconds": .2},
-        {"type": "line", "x1": round(width*.045), "y1": round(height*.735),
-         "x2": round(width*.955), "y2": round(height*.735), "color": "navy",
-         "start_seconds": .05, "draw_seconds": .55},
-        {"type": "line", "x1": round(width*.42), "y1": round(height*.69),
-         "x2": round(width*.91), "y2": round(height*.69), "color": "navy",
-         "start_seconds": .12, "draw_seconds": .35},
-        {"type": "line", "x1": round(width*.46), "y1": round(height*.69),
-         "x2": round(width*.46), "y2": round(height*.735), "color": "navy",
-         "start_seconds": .42, "draw_seconds": .25},
-        {"type": "line", "x1": round(width*.87), "y1": round(height*.69),
-         "x2": round(width*.87), "y2": round(height*.735), "color": "navy",
-         "start_seconds": .52, "draw_seconds": .25},
-    ]
-    if section == "escalating_real_world_stakes":
-        # A household bill is shown as a document with a due marker, not
-        # another unexplained floating rectangle.
-        environment.extend([
-            {"type": "rect", "x": round(width*.66), "y": round(height*.40),
-             "width": round(width*.12), "height": round(height*.12), "color": "yellow",
-             "start_seconds": 1.35, "draw_seconds": .4},
-            {"type": "line", "x1": round(width*.68), "y1": round(height*.445),
-             "x2": round(width*.755), "y2": round(height*.445), "color": "navy",
-             "start_seconds": 1.8, "draw_seconds": .2},
-            {"type": "line", "x1": round(width*.68), "y1": round(height*.475),
-             "x2": round(width*.735), "y2": round(height*.475), "color": "navy",
-             "start_seconds": 2.0, "draw_seconds": .2},
-        ])
-    elif section in {"hopeful_and_realistic_possibility", "practical_action_viewers_can_take", "empowering_close"}:
-        # A small, grounded savings station makes the goal feel tangible.
-        environment.extend([
-            {"type": "line", "x1": round(width*.58), "y1": round(height*.72),
-             "x2": round(width*.84), "y2": round(height*.72), "color": "teal",
-             "start_seconds": 1.0, "draw_seconds": .3},
-            {"type": "circle", "cx": round(width*.90), "cy": round(height*.66),
-             "r": round(width*.025), "color": "yellow",
-             "start_seconds": 1.25, "draw_seconds": .35},
-        ])
-    for environment_item in environment:
-        environment_item["layer"] = "environment"
-    elements.extend(environment)
+    # Remotion owns the full setting illustration. Do not place generic room
+    # planes, windows or tables over it: those overlays obscured the authored
+    # shop, bank, office, home and street environments in the first production render.
+
 
     # Give the protagonist a specific physical relationship with the key prop.
     # Targets are expressed in storyboard canvas coordinates and are consumed by
