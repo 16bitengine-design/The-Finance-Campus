@@ -18,7 +18,7 @@ npm run studio
 
 FinanceCampusNarratedProduction consumes the final Remotion manifest exported by the Python production pipeline. Its scene timing, character actions, prop interactions, transitions and caption cues are derived from the storyboard after Kokoro narration timing has been applied.
 
-The root composition intentionally registers only FinanceCampusNarratedProduction. There are no sample, monochrome, whiteboard or alternate-style compositions available for production selection.
+The root composition registers FinanceCampusNarratedProduction as the production composition.
 
 ## Release requirements
 
