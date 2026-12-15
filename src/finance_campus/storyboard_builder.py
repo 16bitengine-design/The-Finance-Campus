@@ -230,7 +230,10 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
     )
     found = [(label, kind) for label, terms, kind in expense_items if any(term in value for term in terms)]
     if found and any(term in value for term in ("expenditure", "expenses", "spending", "spend", "budget", "costs")):
-        elements[:] = [item for item in elements if item.get("type") not in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
+        elements[:] = [item for item in elements if item.get("type") not in {"wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
+        for actor in elements:
+            if actor.get("type") in {"person", "character"}:
+                actor["visible"] = False
         cols = 3
         for index, (label, kind) in enumerate(found):
             col, row = index % cols, index // cols
@@ -246,7 +249,10 @@ def _add_subject_visuals(elements: list[dict[str, Any]], text: str, width: int, 
                 "color": "navy", "start_seconds": .55 + index * .22, "draw_seconds": .35,
             })
     if re.search(r"\b(family|families|parents|children|household)\b", value):
-        elements[:] = [item for item in elements if item.get("type") not in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
+        elements[:] = [item for item in elements if item.get("type") not in {"wallet", "money_note", "savings_jar", "coin", "house", "bank", "phone", "shield", "calendar", "chart", "basket", "arrow"}]
+        for actor in elements:
+            if actor.get("type") in {"person", "character"}:
+                actor["visible"] = False
         family = _element("family", width * .32, height * .24, width * .38, height * .42, "coral", .4)
         family["subject_card"] = True
         elements.append(family)
