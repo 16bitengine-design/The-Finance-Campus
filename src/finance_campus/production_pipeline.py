@@ -162,12 +162,25 @@ def produce_video_from_script(
         pipeline_factory=pipeline_factory,
     )
     settings = load_yaml("config/settings.yaml")
-    minimum_duration = float(settings["production"]["minimum_video_duration_seconds"])
+    production_settings = settings["production"]
     narration_duration = float(narration["duration_seconds"])
-    if narration_duration < minimum_duration:
+    if video_format == "short":
+        minimum_duration, maximum_duration = (
+            float(value) for value in production_settings["shorts_target_seconds"]
+        )
+    else:
+        minimum_minutes, maximum_minutes = (
+            float(value) for value in production_settings["long_form_target_minutes"]
+        )
+        minimum_duration, maximum_duration = minimum_minutes * 60, maximum_minutes * 60
+    minimum_duration = max(
+        minimum_duration,
+        float(production_settings["minimum_video_duration_seconds"]),
+    )
+    if not minimum_duration <= narration_duration <= maximum_duration:
         raise ValueError(
-            f"Production rejected narration of {narration_duration:.3f}s; "
-            f"minimum video duration is {minimum_duration:.3f}s"
+            f"Production rejected {video_format} narration of {narration_duration:.3f}s; "
+            f"required range is {minimum_duration:.0f}–{maximum_duration:.0f}s"
         )
     timed_storyboard = json.loads(Path(narration["storyboard_path"]).read_text(encoding="utf-8"))
     timed_storyboard = enrich_storyboard_with_visual_beats(timed_storyboard)
@@ -192,6 +205,11 @@ def produce_video_from_script(
         output_path=destination / "finance-campus-video.mp4",
     )
     media = _probe_video(video_path, video_format=video_format)
+    if media["duration_seconds"] > maximum_duration + max(0.15, 2 / fps):
+        raise RuntimeError(
+            f"Rendered {video_format} video exceeds the maximum duration of "
+            f"{maximum_duration:.0f}s"
+        )
     final_video_report = validate_final_video(
         video_path, video_format=video_format, expected_fps=fps,
         minimum_duration_seconds=minimum_duration,
@@ -314,6 +332,7 @@ def produce_video_from_script(
         },
         "voice": voice,
         "video_format": video_format,
+        "duration_limits_seconds": {"minimum": minimum_duration, "maximum": maximum_duration},
         "renderer_backend": renderer_backend,
         "sources": sources,
         "related_video": related_video,
