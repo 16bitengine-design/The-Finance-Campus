@@ -23,7 +23,6 @@ from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
 from finance_campus.storyboard import validate_storyboard
 from finance_campus.storyboard_builder import build_storyboard
-from finance_campus.video_renderer import render_video
 from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
 from finance_campus.visual_review import create_visual_review_sheet
 
@@ -115,8 +114,8 @@ def produce_video_from_script(
     Publishing is intentionally outside this function and remains disabled until
     separate platform authorization and end-to-end publication checks are approved.
     """
-    if renderer_backend not in {"python", "remotion"}:
-        raise ValueError("renderer_backend must be python or remotion")
+    if renderer_backend != "remotion":
+        raise ValueError("Remotion is the only supported production renderer")
     related_video = attach_related_video(script)
     report = validate_script(script)
     if not report.passed:
@@ -187,23 +186,11 @@ def produce_video_from_script(
     remotion_manifest_path = write_remotion_manifest(
         remotion_manifest, destination / "remotion-render-manifest.json",
     )
-    if renderer_backend == "remotion":
-        video_path = render_remotion_video(
-            remotion_manifest,
-            audio_path=narration["audio_path"],
-            output_path=destination / "finance-campus-video.mp4",
-        )
-    else:
-        video_path = render_video(
-            timed_storyboard,
-            destination / "finance-campus-video.mp4",
-            video_format=video_format,
-            fps=fps,
-            draw_fps=draw_fps,
-            audio_path=narration["audio_path"],
-            captions_path=narration["captions_path"],
-            transition_seconds=transition_seconds,
-        )
+    video_path = render_remotion_video(
+        remotion_manifest,
+        audio_path=narration["audio_path"],
+        output_path=destination / "finance-campus-video.mp4",
+    )
     media = _probe_video(video_path, video_format=video_format)
     final_video_report = validate_final_video(
         video_path, video_format=video_format, expected_fps=fps,
