@@ -40,5 +40,5 @@ def test_operational_settings_reject_non_kokoro_narration():
 
 def test_operational_settings_require_visual_review_until_semantic_qc_exists():
     settings = load_yaml("config/settings.yaml")
-    settings["automation"]["require_routine_human_approval"] = False
+    settings["automation"]["require_human_visual_review_before_release"] = False
     assert any("Human visual review" in error for error in validate_settings(settings))
