@@ -64,15 +64,15 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     idle = scene["actions"][1]["idle_animation"]
     assert idle["start_frame"] == 60
     assert idle["end_frame"] == 120
-    assert idle["cycle_frames"] == 66
+    assert idle["cycle_frames"] == 54
     assert idle["phase_frames"] == 12
     assert scene["environment"] == "graphic"
     assert scene["camera_beats"][0] == {
         "frame": 0, "focus_x": 500.0, "focus_y": 889.0, "zoom": 1.0,
     }
-    assert scene["camera_beats"][1]["frame"] == 66
+    assert scene["camera_beats"][1]["frame"] == 54
     assert scene["camera_beats"][1]["focus_x"] == 200.0
-    assert scene["camera_beats"][1]["zoom"] == 1.10
+    assert scene["camera_beats"][1]["zoom"] == 1.08
     assert len(manifest["captions"]) == 2
     assert manifest["caption_mode"] == "three_word_karaoke"
 
@@ -135,3 +135,20 @@ def test_caption_reader_rejects_phrase_level_fallback_for_karaoke(tmp_path):
     )
     with pytest.raises(ValueError, match="one genuine word-timed token"):
         read_caption_cues(path)
+
+
+def test_camera_beats_keep_the_character_in_frame_with_the_interacted_prop(tmp_path):
+    storyboard, audio, captions = _inputs(tmp_path)
+    storyboard["scenes"][0]["duration_seconds"] = 6.0
+    storyboard["scenes"][0]["narration_audio_seconds"] = 5.5
+    manifest = build_remotion_manifest(
+        storyboard, audio_path=audio, captions_path=captions,
+        video_format="short", fps=30,
+    )
+    beats = manifest["scenes"][0]["camera_beats"]
+    assert beats[1]["frame"] == 54
+    assert beats[1]["focus_x"] == 200.0
+    assert beats[2]["frame"] == 108
+    assert beats[2]["focus_x"] == 395.0
+    assert beats[2]["focus_y"] == 300.0
+    assert beats[2]["zoom"] == 1.11
