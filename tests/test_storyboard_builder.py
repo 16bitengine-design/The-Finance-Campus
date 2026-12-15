@@ -382,9 +382,13 @@ def test_foreground_props_are_relaid_out_without_intersections():
             } and float(item.get("end_seconds", 9999)) > 0.01
         ]
         for index, first in enumerate(props):
-            a = (first["x"], first["y"], first["x"] + first["width"], first["y"] + first["height"])
+            ax = first["x"] - first["width"] / 2 if first["type"] == "coin" else first["x"]
+            ay = first["y"] - first["height"] / 2 if first["type"] == "coin" else first["y"]
+            a = (ax, ay, ax + first["width"], ay + first["height"])
             for second in props[index + 1:]:
-                b = (second["x"], second["y"], second["x"] + second["width"], second["y"] + second["height"])
+                bx = second["x"] - second["width"] / 2 if second["type"] == "coin" else second["x"]
+                by = second["y"] - second["height"] / 2 if second["type"] == "coin" else second["y"]
+                b = (bx, by, bx + second["width"], by + second["height"])
                 assert not (
                     a[0] < b[2] and a[2] > b[0]
                     and a[1] < b[3] and a[3] > b[1]
