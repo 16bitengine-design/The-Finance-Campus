@@ -1,4 +1,4 @@
-from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
+from finance_campus.visual_beats import _character_identity, enrich_storyboard_with_visual_beats
 
 
 def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
@@ -92,3 +92,10 @@ def test_environment_and_text_end_times_are_clamped_after_narration_shrinks():
     elements = result["scenes"][0]["elements"]
     assert next(item for item in elements if item["layer"] == "environment")["end_seconds"] == 2.0
     assert next(item for item in elements if item["type"] == "text")["end_seconds"] == 2.0
+
+
+def test_narration_selects_distinct_recurring_character_roles():
+    assert _character_identity("The shopkeeper greets a customer.", 1)["character_id"] == "finance-campus-shopkeeper"
+    assert _character_identity("A worker receives their salary.", 2)["character_id"] == "finance-campus-worker"
+    assert _character_identity("A parent plans for the family.", 3)["character_id"] == "finance-campus-parent"
+    assert _character_identity("The banker explains a loan.", 0)["character_id"] == "finance-campus-banker"
