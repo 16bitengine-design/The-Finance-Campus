@@ -91,7 +91,7 @@ def test_kokoro_synthesis_writes_valid_audio_captions_and_timed_storyboard(tmp_p
     result = synthesize_storyboard(
         _storyboard(),
         tmp_path,
-        voice="af_heart",
+        voice="am_michael",
         transition_seconds=0.25,
         scene_tail_seconds=0.35,
         draw_fps=24,
@@ -101,7 +101,7 @@ def test_kokoro_synthesis_writes_valid_audio_captions_and_timed_storyboard(tmp_p
     assert audio.samplerate == 24000
     assert audio.channels == 1
     assert audio.duration == pytest.approx(result["duration_seconds"], abs=0.001)
-    assert result["voice_gender"] == "female"
+    assert result["voice_gender"] == "male"
     assert result["scene_count"] == 2
 
     import json
