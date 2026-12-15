@@ -50,6 +50,24 @@ def _visual_types(text: str, section: str) -> tuple[tuple[str, str, str], str, l
     return objects, relationship, []
 
 
+def _environment_for(text: str, section: str) -> str:
+    """Choose a concrete setting from the narrated situation, not section order."""
+    value = text.casefold()
+    if any(term in value for term in ("shop", "market", "grocer", "basket", "food", "prices", "inflation")):
+        return "shop"
+    if any(term in value for term in ("bank", "account", "deposit", "withdraw", "interest rate")):
+        return "bank"
+    if any(term in value for term in ("office", "workplace", "employer", "salary", "payday", "wages")):
+        return "office"
+    if any(term in value for term in ("street", "phone message", "text message", "phishing", "scammer")):
+        return "street"
+    if any(term in value for term in ("home", "household", "family", "rent", "kitchen", "electricity bill")):
+        return "home"
+    if section in {"clear_explanation_of_why_it_matters", "empowering_close"}:
+        return "graphic"
+    return "room"
+
+
 def _element(kind: str, x: float, y: float, width: float, height: float, color: str, start: float) -> dict[str, Any]:
     return {
         "type": kind,
@@ -405,7 +423,7 @@ def build_storyboard(
             "duration_seconds": 5.0,
             "minimum_duration_seconds": 5.0,
             "visual_intent": visual_relationship,
-            "environment": "graphic" if section in {"clear_explanation_of_why_it_matters", "empowering_close"} else "room",
+            "environment": _environment_for(narration, section),
             "visual_objects": list(visual_objects),
             "matched_visual_terms": matched_terms,
             "visual_signature": hashlib.sha256(f"{script['title']}|{section}|{narration}".encode()).hexdigest()[:16],
