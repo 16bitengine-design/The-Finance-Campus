@@ -77,7 +77,7 @@ def _probe_video(path: Path, *, video_format: str) -> dict[str, Any]:
     streams = data.get("streams", [])
     video = next((item for item in streams if item.get("codec_type") == "video"), None)
     audio = next((item for item in streams if item.get("codec_type") == "audio"), None)
-    expected = (1080, 1920) if video_format == "short" else (1920, 1080)
+    expected = (1920, 1080)
     if not video or (video.get("width"), video.get("height")) != expected:
         raise RuntimeError(f"Rendered video dimensions are not {expected[0]}x{expected[1]}")
     if not audio or int(audio.get("sample_rate", 0)) <= 0 or int(audio.get("channels", 0)) < 1:
