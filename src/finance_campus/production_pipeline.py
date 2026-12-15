@@ -98,7 +98,7 @@ def produce_video_from_script(
     output_dir: str | Path,
     *,
     video_format: str = "short",
-    voice: str = "af_heart",
+    voice: str = "am_michael",
     speed: float = 1.0,
     device: str = "auto",
     fps: int = 30,
