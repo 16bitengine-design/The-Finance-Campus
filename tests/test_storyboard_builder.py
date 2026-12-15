@@ -238,6 +238,10 @@ def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
         assert scene["environment"] in allowed_environments
         assert scene["visual_objects"]
         assert not any(item.get("layer") == "environment" for item in scene["elements"])
+        person = next(item for item in scene["elements"] if item["type"] == "person")
+        target = person["interaction_target"]
+        local_target_x = (target["x"] - person["x"]) / person["width"] * 220
+        assert 0 <= local_target_x <= 220
     pressure = scenes[1]
     assert any(item["type"] in {"house", "wallet", "calendar", "money_note"} for item in pressure["elements"])
 
