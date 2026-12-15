@@ -25,9 +25,8 @@ from finance_campus.research_pipeline import refresh_topics
 from finance_campus.script_generator import generate_from_library, generate_pending_scripts
 from finance_campus.script_pipeline import prepare_script
 from finance_campus.script_quality import validate_script
-from finance_campus.storyboard import render_storyboard, validate_storyboard
+from finance_campus.storyboard import validate_storyboard
 from finance_campus.timeline_renderer import render_2d_timeline
-from finance_campus.video_renderer import render_video
 
 
 def _read_json(path: str) -> object:
@@ -37,18 +36,16 @@ def _read_json(path: str) -> object:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="The Finance Campus project tools")
-    parser.add_argument("command", choices=("validate-config", "validate-script", "prepare-script", "refresh-topics", "generate-script", "generate-pending-scripts", "validate-storyboard", "render-storyboard", "render-video", "synthesize-narration", "produce-video", "validate-layered-scene", "render-layered-scene", "render-2d-timeline", "render-3d-project", "validate-character-rig", "render-character", "validate-multi-character-scene", "render-multi-character"))
+    parser.add_argument("command", choices=("validate-config", "validate-script", "prepare-script", "refresh-topics", "generate-script", "generate-pending-scripts", "validate-storyboard", "synthesize-narration", "produce-video", "validate-layered-scene", "render-layered-scene", "render-2d-timeline", "render-3d-project", "validate-character-rig", "render-character", "validate-multi-character-scene", "render-multi-character"))
     parser.add_argument("script_path", nargs="?", help="Input JSON script or storyboard")
-    parser.add_argument("output_path", nargs="?", help="Output path for approved data, SVGs, or MP4")
+    parser.add_argument("output_path", nargs="?", help="Output path for approved data or narration assets")
     parser.add_argument("--format", choices=("short", "long"), default="short", dest="video_format")
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--renderer-backend", choices=("python", "remotion"), default="remotion", help="Select the reference-led Remotion renderer or the legacy Python fallback")
+    parser.add_argument("--renderer-backend", choices=("remotion",), default="remotion", help="The Finance Campus production renderer")
     parser.add_argument("--target", type=int, default=20, help="Number of new topics to attempt")
     parser.add_argument("--topic-id", help="Topic ID to use for generate-script")
     parser.add_argument("--duration", choices=("short", "long"), default="short")
     parser.add_argument("--draw-fps", type=int, default=24)
-    parser.add_argument("--audio", help="Optional narration audio file to mux into the MP4")
-    parser.add_argument("--captions", help="Optional SRT captions file to burn into the video")
     parser.add_argument("--transition-seconds", type=float, default=0.25)
     parser.add_argument("--voice", choices=("af_heart", "am_michael", "bf_emma", "bm_george"), default="af_heart")
     parser.add_argument("--speed", type=float, default=1.0)
@@ -239,11 +236,11 @@ def main() -> int:
             print(f"FAIL script: {error}")
         print("REJECTED: no approved package was written")
         return 1
-    if args.command in {"validate-storyboard", "render-storyboard", "render-video", "synthesize-narration"}:
+    if args.command in {"validate-storyboard", "synthesize-narration"}:
         if not args.script_path:
             parser.error(f"{args.command} requires an input storyboard JSON")
-        if args.command != "validate-storyboard" and not args.output_path:
-            parser.error(f"{args.command} requires an output path")
+        if args.command == "synthesize-narration" and not args.output_path:
+            parser.error("synthesize-narration requires an output path")
         try:
             storyboard = _read_json(args.script_path)
         except (OSError, json.JSONDecodeError) as exc:
@@ -258,28 +255,15 @@ def main() -> int:
             print("PASS storyboard: narration and actual illustrations found in every scene")
             return 0
         try:
-            if args.command == "synthesize-narration":
-                result = synthesize_storyboard(
-                    storyboard, args.output_path, voice=args.voice, speed=args.speed,
-                    device=args.device, transition_seconds=args.transition_seconds,
-                    scene_tail_seconds=args.scene_tail_seconds, draw_fps=args.draw_fps,
-                )
-                print(json.dumps(result, indent=2))
-                return 0
-            if args.command == "render-storyboard":
-                for output in render_storyboard(storyboard, args.output_path):
-                    print(f"RENDERED SVG: {output}")
-            else:
-                output = render_video(
-                    storyboard, args.output_path, video_format=args.video_format,
-                    fps=args.fps, draw_fps=args.draw_fps, audio_path=args.audio,
-                    captions_path=args.captions,
-                    transition_seconds=args.transition_seconds,
-                )
-                print(f"RENDERED MP4: {output} ({args.video_format}, {args.fps} fps)")
+            result = synthesize_storyboard(
+                storyboard, args.output_path, voice=args.voice, speed=args.speed,
+                device=args.device, transition_seconds=args.transition_seconds,
+                scene_tail_seconds=args.scene_tail_seconds, draw_fps=args.draw_fps,
+            )
+            print(json.dumps(result, indent=2))
             return 0
         except (OSError, RuntimeError, ValueError) as exc:
-            print(f"FAIL rendering: {exc}")
+            print(f"FAIL narration: {exc}")
             return 1
     return 0
 
