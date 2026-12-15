@@ -22,7 +22,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
         updated = {**storyboard, "scenes": []}
         for scene in storyboard["scenes"]:
             item = dict(scene)
-            item["duration_seconds"] = 6 if item["id"] == "financial-education-disclaimer" else 8
+            item["duration_seconds"] = 8
             item["narration_audio_seconds"] = 0.5
             updated["scenes"].append(item)
         timed.write_text(json.dumps(updated), encoding="utf-8")
@@ -32,14 +32,14 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
             "storyboard_path": str(timed),
             "voice": "af_heart",
             "duration_seconds": 60.0,
-            "scene_count": 7,
+            "scene_count": 6,
         }
 
     def fake_render(manifest, *, audio_path, output_path):
         path = Path(output_path)
         path.write_bytes(b"fake mp4")
         assert audio_path.endswith("narration.wav")
-        assert manifest["scenes"]
+        assert len(manifest["scenes"]) == 6
         return path
 
     monkeypatch.setattr(production_pipeline, "synthesize_storyboard", fake_synthesis)
