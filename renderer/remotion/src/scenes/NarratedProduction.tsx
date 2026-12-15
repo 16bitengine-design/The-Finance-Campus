@@ -4,6 +4,10 @@ import {
 } from "remotion";
 
 type CaptionCue = { start_seconds: number; end_seconds: number; text: string };
+type GestureBeat = {
+  start_frame: number; peak_frame: number; return_start_frame: number; end_frame: number;
+  target_x: number; target_y: number; gesture?: string;
+};
 type Motion = { from_x: number; from_y: number; to_x: number; to_y: number; start_frame: number; end_frame: number };
 type Action = {
   type: string; layer?: string; x?: number; y?: number; width?: number; height?: number;
@@ -12,7 +16,8 @@ type Action = {
   fill?: boolean; start_frame?: number; end_frame?: number; draw_frames?: number; motion?: Motion;
   character_id?: string; skin_tone?: string; hair_color?: string; hair_style?: string; accessory?: string; outfit_color?: string; interaction?: string;
   interaction_target?: { x: number; y: number };
-  interaction_animation?: { start_frame: number; end_frame: number };
+  interaction_animation?: { start_frame: number; end_frame: number; return_start_frame?: number; return_end_frame?: number };
+  gesture_beats?: GestureBeat[];
   walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
   idle_animation?: { start_frame: number; end_frame: number; cycle_frames: number; phase_frames?: number; amplitude?: number };
 };
@@ -79,14 +84,32 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
   const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
   const target = action.interaction_target;
-  const reachProgress = action.interaction_animation
-    ? interpolate(frame, [action.interaction_animation.start_frame, action.interaction_animation.end_frame], [0, 1], clamp)
-    : 0;
-  const reaching = Boolean(target && action.interaction_animation) ||
+  const activeGesture = action.gesture_beats?.find(
+    (beat) => frame >= beat.start_frame && frame <= beat.end_frame,
+  );
+  const gestureTarget = activeGesture
+    ? { x: activeGesture.target_x, y: activeGesture.target_y }
+    : target;
+  const interaction = action.interaction_animation;
+  const reachProgress = activeGesture
+    ? interpolate(frame, [activeGesture.start_frame, activeGesture.peak_frame,
+        activeGesture.return_start_frame, activeGesture.end_frame], [0, 1, 1, 0], clamp)
+    : interaction
+      ? interaction.return_start_frame !== undefined && interaction.return_end_frame !== undefined
+        ? interpolate(frame, [interaction.start_frame, interaction.end_frame,
+            interaction.return_start_frame, interaction.return_end_frame], [0, 1, 1, 0], clamp)
+        : interpolate(frame, [interaction.start_frame, interaction.end_frame], [0, 1], clamp)
+      : 0;
+  const reaching = Boolean((gestureTarget && (activeGesture || interaction))) ||
     ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
-  const handX = target ? 112 + ((target.x - characterX) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
-  const handY = target ? 286 + ((target.y - characterY) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
-  const targetIsRight = !target || target.x >= characterX + width * 0.5;
+  const targetIsRight = !gestureTarget || gestureTarget.x >= characterX + width * 0.5;
+  const restHandX = targetIsRight ? 166 : 50;
+  const handX = gestureTarget
+    ? restHandX + (((gestureTarget.x - characterX) / width * 220) - restHandX) * reachProgress
+    : (reaching ? 205 : 190);
+  const handY = gestureTarget
+    ? 300 + (((gestureTarget.y - characterY) / height * 420) - 300) * reachProgress
+    : (reaching ? 245 : 300);
   const clampedHandX = Math.max(18, Math.min(205, handX));
   const clampedHandY = Math.max(70, Math.min(355, handY));
   const leftHandX = reaching && !targetIsRight ? clampedHandX : 50;
