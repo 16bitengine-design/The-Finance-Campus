@@ -17,7 +17,7 @@ Create a lively, premium 2D cartoon world with:
 - Expressive original characters, readable faces, confident dark outlines and clear silhouettes.
 - Rounded, slightly exaggerated shapes that remain polished and suitable for a broad teen/adult audience.
 - Richly furnished and story-specific environments: homes, shops, banks, offices, streets, schools, small businesses and community spaces.
-- A bright, balanced palette using sky blue, lavender, teal, navy, coral, orange, yellow, cream, white and purposeful accent colours. Use dark ink outlines for clarity.
+- A bright, balanced palette using sky blue, lavender, navy, teal, coral, yellow, cream, white and ink. Keep accent choices within this approved palette, with dark ink outlines for clarity.
 - Layered backgrounds, foreground props, environmental details, depth and strong composition.
 - Bold, high-contrast display typography integrated into selected story moments. Keep text short and readable; use outlines and shadows only when they improve legibility.
 - Graphic explainer interludes for key numbers, comparisons, processes and financial concepts, visually connected to the character story.
