@@ -95,7 +95,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_x = ((variation % 7) - 3) * width * .012
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "teal", "yellow")[variation % 3]
-    person = _element("person", width * .10 + shift_x, height * .37 + shift_y, width * .36, height * .39, accent, .15)
+    person = _element("person", width * .10, height * .37, width * .36, height * .39, accent, .15)
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
     person["character_id"] = "finance-campus-guide"
