@@ -85,6 +85,65 @@ def _element(kind: str, x: float, y: float, width: float, height: float, color: 
     }
 
 
+
+def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: int) -> None:
+    """Place foreground actors and props in collision-free, readable zones.
+
+    Room architecture is drawn by Remotion behind this layer. Foreground props
+    are fitted into explicit slots to prevent money objects, furniture props and
+    characters from being piled on top of one another.
+    """
+    actors = [item for item in elements if item.get("type") in {"person", "character"}]
+    props = [
+        item for item in elements
+        if item.get("type") in {
+            "wallet", "money_note", "savings_jar", "coin", "house", "bank",
+            "phone", "shield", "calendar", "chart", "basket",
+        }
+    ]
+    # Two narrow columns on the right keep the protagonist's silhouette clear.
+    # Three rows provide six distinct, non-overlapping foreground positions.
+    slots = [
+        (.51, .13), (.73, .13),
+        (.51, .34), (.73, .34),
+        (.51, .55), (.73, .55),
+    ]
+    occupied: list[tuple[float, float, float, float]] = []
+    for actor in actors:
+        ax, ay = float(actor.get("x", 0)), float(actor.get("y", 0))
+        aw, ah = float(actor.get("width", 0)), float(actor.get("height", 0))
+        occupied.append((ax, ay, ax + aw, ay + ah))
+
+    # Preserve narrative order, but assign each prop a separate safe slot.
+    for prop in props:
+        original_w = max(1.0, float(prop.get("width", width * .12)))
+        original_h = max(1.0, float(prop.get("height", height * .10)))
+        aspect = original_w / original_h
+        fitted_w = min(width * .17, height * .12 * aspect)
+        fitted_h = fitted_w / aspect
+        fitted_h = min(fitted_h, height * .12)
+        fitted_w = fitted_h * aspect
+        placed = False
+        for sx, sy in slots:
+            px, py = width * sx, height * sy
+            box = (px, py, px + fitted_w, py + fitted_h)
+            if any(
+                box[0] < other[2] and box[2] > other[0]
+                and box[1] < other[3] and box[3] > other[1]
+                for other in occupied
+            ):
+                continue
+            prop["x"], prop["y"] = round(px), round(py)
+            prop["width"], prop["height"] = round(fitted_w), round(fitted_h)
+            occupied.append(box)
+            placed = True
+            break
+        if not placed:
+            # Too many props for the available safe slots: hide decorative
+            # duplicates rather than allowing visual collisions.
+            prop["end_seconds"] = min(float(prop.get("end_seconds", 9999)), 0.01)
+
+
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
     """Compose a distinct illustrated story beat for each part of the lesson."""
     visual_objects, _, _ = _visual_types(text, section)
@@ -384,6 +443,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         if item["type"] in {"coin", "money_note", "savings_jar"}:
             item["color"] = accent
     elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
+    _resolve_scene_layout(elements, width, height)
     return elements
 
 
