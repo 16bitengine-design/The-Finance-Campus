@@ -294,7 +294,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     # The scene title is deliberately kept above the reserved caption area.
     elements.append({
         "type": "text", "x": round(width*.08), "y": round(height*.83),
-        "text": title, "color": "navy", "start_seconds": 4.45, "draw_seconds": .2,
+        "text": title, "font_size": 44, "color": "navy",
+        "start_seconds": 4.45, "draw_seconds": .2,
     })
     elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
     # Apply the script-specific composition offset to the full illustration group.
@@ -372,6 +373,7 @@ def build_storyboard(
             "x": round(width * 0.08),
             "y": round(height * (0.55 + line_index * 0.075)),
             "text": line,
+            "font_size": 42,
             "color": "navy",
             "start_seconds": 0.4 + line_index * 0.15,
             "draw_seconds": 0.2,
