@@ -178,7 +178,8 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
     return <g transform={`translate(${tx} ${ty})`} {...outline}>
       <circle r={r || 30} fill={YELLOW}/>
       <circle r={(r || 30)*.72} fill={CREAM} stroke={CORAL} strokeWidth="4"/>
-      <text y={(r || 30)*.38} textAnchor="middle" fontSize={(r || 30)*.95} fontWeight="900" fill={NAVY} stroke="none">$</text>
+      <circle r={(r || 30)*.22} fill={CORAL} stroke={NAVY} strokeWidth="3"/>
+      <path d={`M-${(r || 30)*.12} 0 H${(r || 30)*.12}`} stroke={NAVY} strokeWidth="3" strokeLinecap="round"/>
     </g>;
   }
   if (action.type === "person" || action.type === "character") return null;
@@ -203,7 +204,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
       <rect width={w} height={h} rx="10" fill={TEAL}/>
       <rect x="9" y="9" width={w-18} height={h-18} rx="7" fill="none" stroke={NAVY} strokeWidth="4"/>
       <circle cx={w/2} cy={h/2} r={Math.min(w,h)*.23} fill={CREAM} stroke={NAVY} strokeWidth="4"/>
-      <text x={w/2} y={h/2+9} textAnchor="middle" fontSize={Math.min(36,h*.38)} fontWeight="900" fill={NAVY} stroke="none">$</text>
+      <text x={w/2} y={h/2+9} textAnchor="middle" fontSize={Math.min(28,h*.22)} fontWeight="900" fill={NAVY} stroke="none">MONEY</text>
     </g>;
   }
   if (action.type === "savings_jar") {
@@ -319,6 +320,24 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
           <circle cx={width*.91} cy={height*.60} r="18"/>
           <circle cx={width*.18} cy={height*.58} r="9"/>
         </g>
+      </>
+    );
+  }
+  if (environment === "disclaimer") {
+    return (
+      <>
+        <defs>
+          <linearGradient id="disclaimer-backdrop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FFF7E8"/>
+            <stop offset="100%" stopColor="#D9F0F5"/>
+          </linearGradient>
+        </defs>
+        <rect width={width} height={height} fill="url(#disclaimer-backdrop)"/>
+        <circle cx={width*.84} cy={height*.16} r={width*.14} fill="#D8D3F0" opacity=".7"/>
+        <circle cx={width*.12} cy={height*.42} r={width*.10} fill="#F47762" opacity=".12"/>
+        <path d={`M0 ${height*.90} Q${width*.5} ${height*.84} ${width} ${height*.90} V${height} H0Z`} fill="#BFE4F2"/>
+        <rect x={width*.05} y={height*.50} width={width*.90} height={height*.35} rx="28"
+          fill={WHITE} stroke={INK} strokeWidth="6"/>
       </>
     );
   }
