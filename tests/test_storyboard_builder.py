@@ -11,17 +11,16 @@ def _script():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_approved_script_becomes_six_illustrated_scenes_and_disclaimer():
+def test_approved_script_becomes_six_illustrated_scenes_without_disclaimer_card():
     storyboard = build_storyboard(
         _script(),
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    assert len(storyboard["scenes"]) == 7
+    assert len(storyboard["scenes"]) == 6
     assert all(any(item["type"] != "text" for item in scene["elements"]) for scene in storyboard["scenes"])
-    assert storyboard["scenes"][-1]["minimum_duration_seconds"] >= 6
-    assert storyboard["scenes"][-1]["environment"] == "disclaimer"
-    assert storyboard["spoken_disclaimer_text"] in storyboard["scenes"][-1]["narration"]
+    assert all(scene["environment"] != "disclaimer" for scene in storyboard["scenes"])
+    assert all("educational and informational purposes only" not in scene["narration"].casefold() for scene in storyboard["scenes"])
     assert validate_storyboard(storyboard) == []
 
 
@@ -95,20 +94,17 @@ def test_storyboard_connects_cause_effect_and_outcome_with_ordered_draw_cues():
     assert outcome["type"] in {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar"}
     assert outcome["start_seconds"] > arrows[-1]["start_seconds"]
 
-def test_landscape_story_scenes_omit_redundant_headings_but_keep_disclaimer_text():
+def test_story_scenes_omit_redundant_headings_and_disclaimer_overlays():
     storyboard = build_storyboard(
         _script(),
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
     assert storyboard["canvas"] == {"width": 1778, "height": 1000}
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         assert not any(item["type"] == "text" for item in scene["elements"])
-    disclaimer_lines = [
-        item for item in storyboard["scenes"][-1]["elements"] if item["type"] == "text"
-    ]
-    assert len(disclaimer_lines) == 4
-    assert all(item["font_size"] >= 42 for item in disclaimer_lines)
+    assert all(scene["environment"] != "disclaimer" for scene in storyboard["scenes"])
+    assert all(not any(item["type"] == "text" for item in scene["elements"]) for scene in storyboard["scenes"])
 
 
 
