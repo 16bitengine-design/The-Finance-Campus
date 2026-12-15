@@ -203,10 +203,12 @@ def build_remotion_manifest(
                             raise ValueError(f"Scene {index} {motion_key}.phase_seconds must be finite")
                         normalized["phase_frames"] = round(phase_seconds * fps)
                     if motion_key == "interaction_animation" and "return_start_seconds" in normalized:
-                        return_start = min(duration, float(normalized["return_start_seconds"]))
-                        return_end = min(duration, float(normalized.get("return_end_seconds", return_start)))
-                        if not math.isfinite(return_start) or not math.isfinite(return_end):
+                        raw_return_start = float(normalized["return_start_seconds"])
+                        raw_return_end = float(normalized.get("return_end_seconds", raw_return_start))
+                        if not math.isfinite(raw_return_start) or not math.isfinite(raw_return_end):
                             raise ValueError(f"Scene {index} interaction return timing must be finite")
+                        return_start = min(duration, raw_return_start)
+                        return_end = min(duration, raw_return_end)
                         if return_end > return_start:
                             normalized["return_start_seconds"] = return_start
                             normalized["return_end_seconds"] = return_end
