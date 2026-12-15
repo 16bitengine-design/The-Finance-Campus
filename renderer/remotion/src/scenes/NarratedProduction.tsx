@@ -120,7 +120,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   // rather than an isolated arm twitch on an otherwise frozen character.
   const leanAngle = reaching ? -4.5 * reachProgress : 0;
   return (
-    <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420}) rotate(${leanAngle} 110 220)`} opacity={progress}>
+    <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420}) rotate(${leanAngle} 110 220)`} opacity={progress} style={{ filter: "saturate(.72)" }}>
       <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".11"/>
       {/* legs and bright trainers */}
       <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
