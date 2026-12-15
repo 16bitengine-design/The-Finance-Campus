@@ -1,14 +1,13 @@
-from finance_campus.visual_beats import _character_identity, enrich_storyboard_with_visual_beats
+from finance_campus.visual_beats import enrich_storyboard_with_visual_beats
 
 
-def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
+def test_timing_pass_preserves_authored_characters_and_props_without_generic_filler():
     source = {
         "canvas": {"width": 1000, "height": 1778},
         "scenes": [{
             "id": "saving",
             "duration_seconds": 9.0,
             "narration": "A worker gets paid. Bills arrive. Saving first protects the future.",
-            "visual_objects": ["wallet", "savings_jar", "coin"],
             "elements": [
                 {"type": "person", "x": 80, "y": 400, "width": 250, "height": 700,
                  "start_seconds": 0.15, "draw_seconds": 0.5},
@@ -22,23 +21,11 @@ def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
     result = enrich_storyboard_with_visual_beats(source)
     scene = result["scenes"][0]
     assert scene["visual_beat_interval_seconds"] == 2.2
-    assert scene["visual_beat_count"] == 5
+    assert scene["visual_beat_count"] == 1
+    assert len([item for item in scene["elements"] if item["type"] == "person"]) == 1
+    assert [item["type"] for item in scene["elements"]] == ["person", "wallet", "rect"]
+    assert all("end_seconds" not in item for item in scene["elements"])
     assert source["scenes"][0]["elements"][0].get("end_seconds") is None
-    foreground = [item for item in scene["elements"] if item.get("end_seconds")]
-    assert foreground
-    assert all(item["end_seconds"] <= 9.0 for item in foreground)
-    generated = [
-        item for item in foreground
-        if item.get("type") == "person" and item.get("interaction_target")
-    ]
-    assert len(generated) >= 3
-    assert len({item["hair_style"] for item in generated}) >= 3
-    assert len({item["skin_tone"] for item in generated}) >= 3
-    assert any(item.get("accessory") == "glasses" for item in generated)
-    assert all(item.get("interaction_animation") for item in generated)
-    moving_props = [item for item in foreground if item.get("motion")]
-    assert len(moving_props) >= 3
-    assert all(item["motion"]["end_seconds"] > item["motion"]["start_seconds"] for item in moving_props)
 
 
 def test_visual_beat_interval_rejects_unreasonable_values():
@@ -95,8 +82,20 @@ def test_environment_and_text_end_times_are_clamped_after_narration_shrinks():
     assert next(item for item in elements if item["type"] == "text")["end_seconds"] == 2.0
 
 
-def test_narration_selects_distinct_recurring_character_roles():
-    assert _character_identity("The shopkeeper greets a customer.", 1)["character_id"] == "finance-campus-shopkeeper"
-    assert _character_identity("A worker receives their salary.", 2)["character_id"] == "finance-campus-worker"
-    assert _character_identity("A parent plans for the family.", 3)["character_id"] == "finance-campus-parent"
-    assert _character_identity("The banker explains a loan.", 0)["character_id"] == "finance-campus-banker"
+def test_disclaimer_scene_does_not_receive_invented_character_actions():
+    source = {
+        "canvas": {"width": 1000, "height": 1778},
+        "scenes": [{
+            "id": "financial-education-disclaimer",
+            "duration_seconds": 8.0,
+            "narration": "This content is educational only. Consult a qualified professional.",
+            "elements": [
+                {"type": "bank", "x": 370, "y": 142, "width": 260, "height": 498,
+                 "start_seconds": 0.2, "draw_seconds": 0.85},
+                {"type": "text", "text": "Educational content only", "x": 80, "y": 978,
+                 "font_size": 42, "start_seconds": 0.4, "draw_seconds": 0.2},
+            ],
+        }],
+    }
+    result = enrich_storyboard_with_visual_beats(source)
+    assert [item["type"] for item in result["scenes"][0]["elements"]] == ["bank", "text"]
