@@ -29,12 +29,13 @@ def test_long_scene_gets_short_lived_narration_led_character_and_prop_beats():
     assert all(item["end_seconds"] <= 9.0 for item in foreground)
     generated = [
         item for item in foreground
-        if item.get("type") == "person"
+        if item.get("type") == "person" and item.get("interaction_target")
     ]
     assert len(generated) >= 3
     assert len({item["hair_style"] for item in generated}) >= 3
     assert len({item["skin_tone"] for item in generated}) >= 3
     assert any(item.get("accessory") == "glasses" for item in generated)
+    assert all(item.get("interaction_animation") for item in generated)
     moving_props = [item for item in foreground if item.get("motion")]
     assert len(moving_props) >= 3
     assert all(item["motion"]["end_seconds"] > item["motion"]["start_seconds"] for item in moving_props)
