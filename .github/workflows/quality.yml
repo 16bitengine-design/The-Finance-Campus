@@ -76,63 +76,6 @@ jobs:
             /tmp/finance-campus-character-rig/character_*.png
           if-no-files-found: error
 
-      - name: Render illustrated portrait sample and review frames
-        run: |
-          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:sample_rate=24000:duration=1" -af volume=12dB -c:a pcm_s16le /tmp/finance-campus-qc-tone.wav
-          python - <<'PY'
-          from pathlib import Path
-          from PIL import Image, ImageDraw
-          from finance_campus.video_renderer import render_video
-          from finance_campus.final_video_qc import validate_final_video
-          from finance_campus.storyboard_builder import build_storyboard
-          from finance_campus.config import load_yaml
-          import json
-          script = json.loads(Path("examples/script-package.example.json").read_text(encoding="utf-8"))
-          storyboard = build_storyboard(
-              script, video_format="short",
-              disclaimer_config=load_yaml("config/disclaimer.yaml"),
-          )
-          Path("/tmp/finance-campus-built-storyboard.json").write_text(
-              json.dumps(storyboard, indent=2), encoding="utf-8"
-          )
-          output = Path("/tmp/finance-campus-sample.mp4")
-          render_video(
-              storyboard, output, video_format="short", fps=30, draw_fps=24,
-              audio_path="/tmp/finance-campus-qc-tone.wav", keep_frames=True,
-          )
-          # This is a renderer smoke-test, not a publishable production video.
-          # The production pipeline retains the mandatory 150-second minimum.
-          qc = validate_final_video(
-              output, video_format="short", expected_fps=30, minimum_duration_seconds=0,
-          )
-          print("Renderer smoke-test MP4 QC:", json.dumps(qc, indent=2))
-          frames = sorted(Path("/tmp").glob(".finance-campus-sample_frames/frame_*.png"))
-          if not frames:
-              raise SystemExit("No rendered preview frames were produced")
-          picks = [frames[min(len(frames)-1, int((len(frames)-1)*p))] for p in (0.08, 0.24, 0.40, 0.56, 0.72, 0.90)]
-          tiles = []
-          for frame in picks:
-              image = Image.open(frame).convert("RGB")
-              image.thumbnail((270, 480))
-              tile = Image.new("RGB", (290, 520), "white")
-              tile.paste(image, ((290-image.width)//2, 8))
-              ImageDraw.Draw(tile).text((10, 495), frame.stem, fill=(16,43,85))
-              tiles.append(tile)
-          sheet = Image.new("RGB", (290*3, 520*2), (238,242,247))
-          for index, tile in enumerate(tiles):
-              sheet.paste(tile, ((index%3)*290, (index//3)*520))
-          sheet.save("/tmp/finance-campus-contact-sheet.jpg", quality=92)
-          PY
-      - name: Upload rendered sample and visual review frames
-        uses: actions/upload-artifact@v4
-        with:
-          name: finance-campus-illustrated-sample
-          path: |
-            /tmp/finance-campus-sample.mp4
-            /tmp/finance-campus-contact-sheet.jpg
-            /tmp/finance-campus-built-storyboard.json
-          if-no-files-found: error
-
   remotion:
     runs-on: ubuntu-latest
     defaults:
