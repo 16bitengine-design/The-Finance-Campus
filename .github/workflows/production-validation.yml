@@ -4,23 +4,17 @@ on:
   push:
     branches: [main, feature/cinematic-cartoon-visual-identity]
     paths:
-      - 'src/finance_campus/narration.py'
-      - 'src/finance_campus/remotion_manifest.py'
-      - 'src/finance_campus/remotion_renderer.py'
-      - 'src/finance_campus/production_pipeline.py'
-      - 'renderer/remotion/src/scenes/NarratedProduction.tsx'
-      - 'renderer/remotion/src/Root.tsx'
+      - 'src/finance_campus/**'
+      - 'config/**'
+      - 'renderer/remotion/**'
       - 'examples/sample-video-pay-yourself-first.json'
       - '.github/workflows/production-validation.yml'
   pull_request:
     branches: [main]
     paths:
-      - 'src/finance_campus/narration.py'
-      - 'src/finance_campus/remotion_manifest.py'
-      - 'src/finance_campus/remotion_renderer.py'
-      - 'src/finance_campus/production_pipeline.py'
-      - 'renderer/remotion/src/scenes/NarratedProduction.tsx'
-      - 'renderer/remotion/src/Root.tsx'
+      - 'src/finance_campus/**'
+      - 'config/**'
+      - 'renderer/remotion/**'
       - 'examples/sample-video-pay-yourself-first.json'
       - '.github/workflows/production-validation.yml'
   workflow_dispatch:
