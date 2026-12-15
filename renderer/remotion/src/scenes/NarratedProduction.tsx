@@ -553,20 +553,26 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
   );
 };
 
-const Captions: React.FC<{ cues: CaptionCue[]; fps: number }> = ({ cues, fps }) => {
+const Captions: React.FC<{ cues: CaptionCue[]; fps: number; suppressFromFrame?: number }> = ({ cues, fps, suppressFromFrame }) => {
   const frame = useCurrentFrame();
   const seconds = frame / fps;
+  // The disclaimer card already carries the complete readable legal wording.
+  // Suppress karaoke captions there so the same sentence is never duplicated.
+  if (suppressFromFrame !== undefined && frame >= suppressFromFrame) return null;
   const activeIndex = cues.findIndex((item) => seconds >= item.start_seconds && seconds < item.end_seconds);
   if (activeIndex < 0) return null;
   const groupStart = Math.floor(activeIndex / 3) * 3;
   const visible = cues.slice(groupStart, groupStart + 3);
   return (
     <div style={{
-      position: "absolute", left: "6%", right: "6%", bottom: "7%",
+      position: "absolute", left: "6%", right: "6%", bottom: "9%",
+      maxWidth: "88%", margin: "0 auto",
       display: "flex", justifyContent: "center", alignItems: "center",
-      flexWrap: "wrap", gap: 13, padding: "8px 12px",
-      fontFamily: "Arial Black, Arial, sans-serif", fontSize: 48,
-      lineHeight: 1.08, fontWeight: 900, textAlign: "center",
+      flexWrap: "wrap", gap: 10, padding: "13px 22px",
+      background: "rgba(38,55,70,.94)", border: "3px solid #FFFFFF",
+      borderRadius: 20, boxShadow: "0 5px 0 rgba(0,0,0,.18)",
+      fontFamily: "Arial Black, Arial, sans-serif", fontSize: 56,
+      lineHeight: 1.12, fontWeight: 900, textAlign: "center",
       letterSpacing: ".3px",
     }}>
       {visible.map((word, offset) => {
@@ -622,6 +628,10 @@ export const NarratedProduction: React.FC<Props> = ({ manifest, audioSrc }) => (
       );
     })}
     <Audio src={staticFile(audioSrc)} />
-    <Captions cues={manifest.captions} fps={manifest.fps}/>
+    <Captions
+      cues={manifest.captions}
+      fps={manifest.fps}
+      suppressFromFrame={manifest.scenes.find((scene) => scene.environment === "disclaimer")?.start_frame}
+    />
   </AbsoluteFill>
 );
