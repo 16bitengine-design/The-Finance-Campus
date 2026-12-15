@@ -75,7 +75,16 @@ def validate_settings(config: dict[str, Any]) -> list[str]:
                 "allow_paid_hosting", "allow_paid_compute"):
         if cost.get(key) is not False:
             errors.append(f"Zero-cost policy requires cost_policy.{key} to be false")
+    visual = config.get("visual_identity", {})
+    if visual.get("style") != "bright_colourful_2d_cartoon_explainer":
+        errors.append("Visual identity must use the official colourful 2D cartoon explainer style")
     production = config.get("production", {})
+    if production.get("minimum_video_duration_seconds") != 45:
+        errors.append("Minimum production duration must match the 45-second Shorts floor")
+    if production.get("shorts_target_seconds") != [45, 90]:
+        errors.append("Shorts target must remain 45–90 seconds")
+    if production.get("long_form_target_minutes") != [5, 10]:
+        errors.append("Long-form target must remain 5–10 minutes")
     platforms = config.get("platforms", {})
     if production.get("publishing_enabled") is not False:
         errors.append("Publishing must remain disabled until platform adapters and release tests pass")
@@ -87,6 +96,8 @@ def validate_settings(config: dict[str, Any]) -> list[str]:
         errors.append("Automatic publishing cannot be enabled before platform release validation")
     if automation.get("auto_publication_verification") is not False:
         errors.append("Automatic publication verification is not implemented yet")
+    if automation.get("require_routine_human_approval") is not False:
+        errors.append("Routine stage-by-stage human approval must remain disabled")
     if automation.get("require_human_visual_review_before_release") is not True:
         errors.append("Human visual review must remain required until semantic visual QC is validated")
     return errors
