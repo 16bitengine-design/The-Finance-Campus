@@ -36,7 +36,7 @@ def _inputs(tmp_path):
                 {"type": "wallet", "x": 500, "y": 300, "width": 180, "height": 100,
                  "start_seconds": 1.5,
                  "idle_animation": {"start_seconds": 2.0, "end_seconds": 4.0,
-                                    "cycle_seconds": 2.2, "phase_seconds": 0.4,
+                                    "cycle_seconds": 1.8, "phase_seconds": 0.4,
                                     "amplitude": 3.0}},
             ],
         }]
