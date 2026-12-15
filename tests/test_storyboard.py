@@ -1,5 +1,3 @@
-import pytest
-
 from finance_campus.storyboard import validate_storyboard
 
 
