@@ -32,6 +32,15 @@ def _inputs(tmp_path):
                         "from_x": 100, "from_y": 100, "to_x": 300, "to_y": 100,
                         "start_seconds": 1.0, "end_seconds": 2.0,
                     },
+                    "interaction_animation": {
+                        "start_seconds": 1.0, "end_seconds": 2.0,
+                        "return_start_seconds": 2.2, "return_end_seconds": 2.5,
+                    },
+                    "gesture_beats": [{
+                        "start_seconds": 2.6, "peak_seconds": 2.9,
+                        "return_start_seconds": 3.0, "end_seconds": 3.2,
+                        "target_x": 600, "target_y": 450, "gesture": "reach",
+                    }],
                 },
                 {"type": "wallet", "x": 500, "y": 300, "width": 180, "height": 100,
                  "start_seconds": 1.5,
@@ -60,6 +69,11 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert scene["actions"][0]["draw_frames"] == 15
     assert scene["actions"][0]["motion"]["start_frame"] == 30
     assert scene["actions"][0]["motion"]["end_frame"] == 60
+    assert scene["actions"][0]["interaction_animation"]["return_start_frame"] == 66
+    assert scene["actions"][0]["interaction_animation"]["return_end_frame"] == 75
+    gesture = scene["actions"][0]["gesture_beats"][0]
+    assert (gesture["start_frame"], gesture["peak_frame"], gesture["return_start_frame"], gesture["end_frame"]) == (78, 87, 90, 96)
+    assert (gesture["target_x"], gesture["target_y"], gesture["gesture"]) == (600, 450, "reach")
     assert scene["actions"][0]["pose"] == "worried"
     idle = scene["actions"][1]["idle_animation"]
     assert idle["start_frame"] == 60
