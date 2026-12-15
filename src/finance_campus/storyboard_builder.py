@@ -269,9 +269,13 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "phone", "shield", "calendar", "chart", "basket",
         }
     ]
-    gesture_props.sort(key=lambda item: float(item.get("start_seconds", 0)))
-    for gesture_index, prop in enumerate(gesture_props[-2:]):
-        gesture_start = 4.4 + gesture_index * 2.2
+    gesture_props.sort(key=lambda item: (
+        (float(item.get("x", 0)) + float(item.get("width", 0)) / 2 - target_x) ** 2
+        + (float(item.get("y", 0)) + float(item.get("height", 0)) / 2 - target_y) ** 2
+    ))
+    if gesture_props:
+        prop = gesture_props[0]
+        gesture_start = 4.4
         person.setdefault("gesture_beats", []).append({
             "start_seconds": gesture_start,
             "peak_seconds": gesture_start + 0.5,
