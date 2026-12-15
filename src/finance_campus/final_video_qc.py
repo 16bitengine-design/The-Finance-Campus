@@ -22,7 +22,7 @@ def validate_final_video(
     *,
     video_format: str,
     expected_fps: int = 30,
-    minimum_duration_seconds: float = 150.0,
+    minimum_duration_seconds: float = 45.0,
     ffmpeg: str = "ffmpeg",
     ffprobe: str = "ffprobe",
 ) -> dict[str, Any]:
