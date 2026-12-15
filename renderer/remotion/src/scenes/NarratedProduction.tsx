@@ -71,13 +71,18 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
   const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
-  const reaching = ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
   const target = action.interaction_target;
   const reachProgress = action.interaction_animation
     ? interpolate(frame, [action.interaction_animation.start_frame, action.interaction_animation.end_frame], [0, 1], clamp)
     : 0;
+  const reaching = Boolean(target && action.interaction_animation) ||
+    ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
   const handX = target ? 112 + ((target.x - characterX) / width * 220 - 112) * reachProgress : (reaching ? 205 : 190);
   const handY = target ? 286 + ((target.y - characterY) / height * 420 - 286) * reachProgress : (reaching ? 245 : 300);
+  const leftHandX = reaching ? handX : 50;
+  const leftHandY = reaching ? handY : 300;
+  const rightHandX = reaching ? 176 : 166;
+  const rightHandY = reaching ? 305 : 300;
   return (
     <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420})`} opacity={progress}>
       <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".16"/>
@@ -95,14 +100,14 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
       <path d="M93 190 L110 225 L127 190 L133 309 L87 309Z" fill={CREAM} stroke={INK} strokeWidth="5"/>
       <path d="M109 225 L109 300" stroke={CORAL} strokeWidth="5"/>
       {/* arms with animated gesture/reach */}
-      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, handX)} ${Math.min(365, handY)}`}
+      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)}`}
         fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
-      <path d={`M152 211 Q184 231 179 273 L${Math.min(215, handX+5)} ${Math.min(365, handY+4)}`}
+      <path d={`M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
         fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
-      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, handX)} ${Math.min(365, handY)} M152 211 Q184 231 179 273 L${Math.min(215, handX+5)} ${Math.min(365, handY+4)}`}
+      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)} M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
         fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
-      <circle cx={handX} cy={handY} r="15" fill={skin} stroke={INK} strokeWidth="6"/>
-      <circle cx={Math.min(215, handX+5)} cy={Math.min(365, handY+4)} r="14" fill={skin} stroke={INK} strokeWidth="6"/>
+      <circle cx={leftHandX} cy={leftHandY} r="15" fill={skin} stroke={INK} strokeWidth="6"/>
+      <circle cx={rightHandX} cy={rightHandY} r="14" fill={skin} stroke={INK} strokeWidth="6"/>
       {/* neck and oversized expressive face */}
       <rect x="94" y="160" width="32" height="44" rx="12" fill={skin} stroke={INK} strokeWidth="6"/>
       <circle cx="110" cy="111" r="78" fill={skin} stroke={INK} strokeWidth="8"/>
