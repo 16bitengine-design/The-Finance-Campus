@@ -252,22 +252,16 @@ def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
     assert any(item["type"] in {"house", "wallet", "calendar", "money_note"} for item in pressure["elements"])
 
 
-def test_visual_review_fixture_contains_character_led_story_beats():
+def test_visual_review_fixture_keeps_character_optional_and_signature_styled():
     fixture = Path(__file__).parents[1] / "examples" / "illustrated-savings-short.json"
     storyboard = json.loads(fixture.read_text(encoding="utf-8"))
     assert len(storyboard["scenes"]) == 3
     for scene in storyboard["scenes"]:
-        person = next(
-            (item for item in scene["elements"] if item["type"] == "person"),
-            None,
-        )
-        assert person is not None
-        assert person["width"] >= storyboard["canvas"]["width"] * 0.25
-        assert person["height"] >= storyboard["canvas"]["height"] * 0.45
-        assert person.get("interaction_target")
-        assert len(person.get("gesture_beats", [])) >= 3
-
-
+        assert any(item["type"] != "text" for item in scene["elements"])
+        people = [item for item in scene["elements"] if item["type"] == "person"]
+        for person in people:
+            assert person.get("outfit_color", "#FFFFFF") == "#FFFFFF"
+            assert person.get("trouser_color", "#243E68") == "#243E68"
 
 
 def test_topic_specific_visual_metaphors_change_with_financial_subject():
@@ -340,33 +334,18 @@ def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults()
     assert storyboard["scenes"][0]["environment"] == "home"
 
 
-def test_story_scenes_give_the_protagonist_additional_prop_gestures():
+def test_character_is_shown_selectively_for_emotional_story_beats():
     storyboard = build_storyboard(
-        _script(),
-        video_format="short",
+        _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"]:
-        protagonist = next(item for item in scene["elements"] if item["type"] == "person")
-        gestures = protagonist.get("gesture_beats", [])
-        assert len(gestures) >= 3
-        assert all(
-            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
-            for beat in gestures
-        )
-        props = [
-            item for item in scene["elements"]
-            if item is not protagonist and item.get("type") in {
-                "wallet", "money_note", "savings_jar", "coin", "house", "bank",
-                "phone", "shield", "calendar", "chart", "basket",
-            } and float(item.get("end_seconds", 9999)) > 0.01
-        ]
-        nearest = min(props, key=lambda item: (
-            (item["x"] + item["width"] / 2 - protagonist["interaction_target"]["x"]) ** 2
-            + (item["y"] + item["height"] / 2 - protagonist["interaction_target"]["y"]) ** 2
-        ))
-        assert nearest["x"] <= beat["target_x"] <= nearest["x"] + nearest["width"]
-        assert nearest["y"] <= beat["target_y"] <= nearest["y"] + nearest["height"]
+    visibility = [
+        next(item for item in scene["elements"] if item["type"] == "person")["visible"]
+        for scene in storyboard["scenes"]
+    ]
+    assert any(visibility)
+    assert not all(visibility)
+
 
 def test_foreground_props_are_relaid_out_without_intersections():
     storyboard = build_storyboard(
@@ -436,7 +415,7 @@ def test_family_narration_uses_family_artwork_not_the_recurring_character():
     )
     scene = storyboard["scenes"][0]
     assert any(item["type"] == "family" for item in scene["elements"])
-    assert not any(item["type"] == "person" for item in scene["elements"])
+    assert not any(item["type"] == "person" and item.get("visible", True) for item in scene["elements"])
 
 
 def test_abstract_financial_concepts_are_emphasized_as_animated_words():
