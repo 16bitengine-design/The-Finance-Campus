@@ -10,7 +10,7 @@ type Action = {
   cx?: number; cy?: number; r?: number; x1?: number; y1?: number; x2?: number; y2?: number;
   text?: string; color?: string; label?: string; pose?: string; expression?: string;
   fill?: boolean; start_frame?: number; end_frame?: number; draw_frames?: number; motion?: Motion;
-  character_id?: string; skin_tone?: string; hair_color?: string; outfit_color?: string; interaction?: string;
+  character_id?: string; skin_tone?: string; hair_color?: string; hair_style?: string; accessory?: string; outfit_color?: string; interaction?: string;
   interaction_target?: { x: number; y: number };
   interaction_animation?: { start_frame: number; end_frame: number };
   walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
@@ -56,6 +56,7 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
   const outfit = action.outfit_color ?? colorOf(action.color, BLUE);
   const skin = action.skin_tone ?? "#9A6248";
   const hair = action.hair_color ?? "#34251F";
+  const hairStyle = action.hair_style ?? "short";
   const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
     ["worried", "concerned", "anxious"].includes(action.expression ?? "");
   const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
@@ -94,8 +95,26 @@ const Character: React.FC<{ action: Action; frame: number; progress: number }> =
       {/* neck and oversized expressive face */}
       <rect x="94" y="160" width="32" height="44" rx="12" fill={skin} stroke={INK} strokeWidth="6"/>
       <circle cx="110" cy="111" r="78" fill={skin} stroke={INK} strokeWidth="8"/>
-      <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
-        fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      {hairStyle === "afro" ? (
+        <path d="M27 112 Q10 66 42 42 Q55 8 91 26 Q123 2 151 28 Q190 21 195 65 Q210 88 190 117 Q164 69 132 73 Q91 52 55 92Z"
+          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      ) : hairStyle === "bun" ? (
+        <g><circle cx="163" cy="38" r="27" fill={hair} stroke={INK} strokeWidth="7"/>
+          <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
+            fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/></g>
+      ) : hairStyle === "headwrap" ? (
+        <g><path d="M29 108 Q33 30 110 30 Q186 30 191 108 Q160 72 110 72 Q62 72 29 108Z"
+          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+          <path d="M35 77 Q110 12 185 77 L177 91 Q110 44 43 91Z" fill={CORAL} stroke={INK} strokeWidth="6"/></g>
+      ) : (
+        <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
+          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      )}
+      {action.accessory === "glasses" && <g fill="none" stroke={INK} strokeWidth="6">
+        <rect x="59" y="111" width="48" height="34" rx="12"/>
+        <rect x="115" y="111" width="48" height="34" rx="12"/>
+        <path d="M107 126 H115 M59 123 L45 118 M163 123 L177 118"/>
+      </g>}
       <path d={worried ? "M66 101 Q82 87 98 101 M123 101 Q140 87 155 101" : "M66 100 Q82 108 98 100 M123 100 Q140 108 155 100"}
         fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
       <ellipse cx="83" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
