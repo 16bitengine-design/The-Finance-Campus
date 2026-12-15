@@ -107,15 +107,12 @@ def produce_video_from_script(
     transition_seconds: float = 0.25,
     scene_tail_seconds: float = 0.35,
     pipeline_factory: Any = None,
-    renderer_backend: str = "remotion",
 ) -> dict[str, Any]:
     """Validate, storyboard, narrate, render and quality-gate one approved script.
 
     Publishing is intentionally outside this function and remains disabled until
     separate platform authorization and end-to-end publication checks are approved.
     """
-    if renderer_backend != "remotion":
-        raise ValueError("Remotion is the only supported production renderer")
     related_video = attach_related_video(script)
     report = validate_script(script)
     if not report.passed:
@@ -333,7 +330,7 @@ def produce_video_from_script(
         "voice": voice,
         "video_format": video_format,
         "duration_limits_seconds": {"minimum": minimum_duration, "maximum": maximum_duration},
-        "renderer_backend": renderer_backend,
+        "renderer_backend": "remotion",
         "sources": sources,
         "related_video": related_video,
         "narration": narration,
