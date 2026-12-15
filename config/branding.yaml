@@ -14,7 +14,7 @@ brand:
     navy: "#243E68"
   visual_identity:
     primary_style: "bright 2D cartoon explainer animation with expressive characters, furnished environments and colorful financial storytelling"
-    illustration: "off-screen Kokoro narration with original cartoon characters that act out the lesson, expressive faces and gestures, illustrated financial props, furnished pastel-blue settings, graphic interludes and bold outlined display words; never show a static presenter or narrator avatar"
+    illustration: "off-screen Kokoro narration with original cartoon characters that act out the lesson, expressive faces and gestures, illustrated financial props, varied story-specific environments, graphic interludes and bold outlined display words; never show a static presenter or narrator avatar"
     recurring_characters: true
     visible_presenter: false
     narration_mode: off-screen voice only
