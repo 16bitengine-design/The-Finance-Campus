@@ -34,14 +34,14 @@ audio:
     - "female"
 visual_identity:
   style: "bright_colourful_2d_cartoon_explainer"
-  reference_video_language: "source-derived visual language: expressive original cartoon characters in furnished pastel rooms; thick dark outlines; large readable props; alternating bright room scenes and deep-blue graphic interludes; bold white, yellow, coral and green outlined kinetic words and numbers; playful visual wipes; rapid story-led scene changes"
+  reference_video_language: "expressive original cartoon characters in varied story-specific environments; thick dark outlines; large readable props; balanced sky blue, lavender, navy, teal, coral, yellow, cream and white; bold outlined emphasis words and numbers; playful visual wipes; rapid story-led scene changes"
   palette:
-    room_background: ["pale_sky_blue", "soft_lavender", "warm_off_white"]
-    graphic_background: ["deep_navy", "indigo", "slate_blue"]
-    outlines: ["deep_ink", "near_black"]
-    accents: ["bright_yellow", "coral_red", "leaf_green", "royal_blue", "teal"]
-    typography: ["white", "yellow", "coral", "green", "deep_ink_outline"]
-  environments: "bright furnished cartoon rooms with windows, shelves, books, sofas, lamps and desks, alternating with bold deep-blue graphic stages"
+    room_background: ["sky_blue", "lavender", "cream"]
+    graphic_background: ["navy", "blue", "lavender"]
+    outlines: ["ink"]
+    accents: ["yellow", "coral", "teal", "blue"]
+    typography: ["white", "yellow", "coral", "teal", "ink_outline"]
+  environments: "story-specific homes, shops, banks, offices, streets, schools, community spaces and graphic explainer stages; vary the setting and composition to fit each narrated lesson"
   character_design: "distinctive original expressive 2D cartoon cast with readable faces, thick ink outlines, memorable silhouettes, clear costumes and purposeful gestures; do not reproduce any reference mascot or character"
   animation:
     synchronize_actions_to_narration: true
@@ -53,7 +53,7 @@ visual_identity:
     animate_props_with_visible_origin_and_destination: true
     use_camera_moves_and_scene_continuity: true
     max_visually_unchanged_seconds: 3
-    target_visual_beat_seconds: [1, 2.5]
+    target_visual_beat_seconds: [1, 2]
     require_frequent_scene_or_composition_changes: true
     use_graphic_interludes_for_key_numbers_and_concepts: true
     use_bold_outlined_kinetic_emphasis_words: true
