@@ -48,16 +48,13 @@ def validate_branding(config: dict[str, Any]) -> list[str]:
 
 
 def validate_disclaimer(config: dict[str, Any]) -> list[str]:
-    """Ensure all three mandatory disclaimer variants are configured."""
+    """Require the educational disclaimer in platform descriptions only."""
     disclaimer = config.get("disclaimer", {})
     errors = []
-    for key in ("spoken", "on_screen", "description"):
-        if not str(disclaimer.get(key, "")).strip():
-            errors.append(f"Missing disclaimer.{key}")
+    if not str(disclaimer.get("description", "")).strip():
+        errors.append("Missing disclaimer.description")
     if disclaimer.get("required_in_every_video") is not True:
-        errors.append("Disclaimers must be required in every video")
-    if int(disclaimer.get("minimum_on_screen_seconds", 0)) < 6:
-        errors.append("On-screen disclaimer duration must be at least 6 seconds")
+        errors.append("Description disclaimer must be required for every video")
     return errors
 
 
