@@ -30,7 +30,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
             "audio_path": str(audio),
             "captions_path": str(captions),
             "storyboard_path": str(timed),
-            "voice": "af_heart",
+            "voice": "am_michael",
             "duration_seconds": 60.0,
             "scene_count": 6,
         }
