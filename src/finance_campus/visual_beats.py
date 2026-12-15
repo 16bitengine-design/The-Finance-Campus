@@ -67,25 +67,23 @@ def enrich_storyboard_with_visual_beats(
         elements = scene.setdefault("elements", [])
         bounded_elements = []
         for element in elements:
-            if element.get("layer") == "environment" or element.get("type") == "text":
-                bounded_elements.append(element)
-                continue
             start = float(element.get("start_seconds", 0))
             # Timed narration can shorten a scene relative to its draft storyboard.
-            # Drop foreground actions that now begin outside the final scene.
+            # Every layer, including persistent environments and timed text, must
+            # obey the final scene boundary before the renderer manifest is built.
             if start >= duration:
                 continue
             existing_end = element.get("end_seconds")
-            proposed_end = (
-                float(existing_end) if existing_end is not None
-                else max(start + beat_seconds, 2.4)
-            )
-            bounded_end = min(duration, proposed_end)
-            if bounded_end > start:
-                element["end_seconds"] = bounded_end
-            else:
-                element.pop("end_seconds", None)
-            # Keep nested motion inside the same final scene window.
+            if existing_end is not None:
+                proposed_end = float(existing_end)
+                bounded_end = min(duration, proposed_end)
+                if bounded_end > start:
+                    element["end_seconds"] = bounded_end
+                else:
+                    element.pop("end_seconds", None)
+            elif element.get("layer") != "environment" and element.get("type") != "text":
+                element["end_seconds"] = min(duration, max(start + beat_seconds, 2.4))
+            # Keep every nested animation inside the same final scene window.
             for motion_key in ("motion", "interaction_animation", "walk_cycle", "open_animation"):
                 motion = element.get(motion_key)
                 if not isinstance(motion, dict):
