@@ -361,7 +361,7 @@ def test_story_scenes_give_the_protagonist_additional_prop_gestures():
             if item is not protagonist and item.get("type") in {
                 "wallet", "money_note", "savings_jar", "coin", "house", "bank",
                 "phone", "shield", "calendar", "chart", "basket",
-            }
+            } and float(item.get("end_seconds", 9999)) > 0.01
         ]
         nearest = min(props, key=lambda item: (
             (item["x"] + item["width"] / 2 - protagonist["interaction_target"]["x"]) ** 2
@@ -407,4 +407,3 @@ def test_protagonist_has_body_movement_in_every_story_scene():
         assert person["motion"]["to_x"] != person["motion"]["from_x"]
         assert person["walk_cycle"]["end_seconds"] > person["walk_cycle"]["start_seconds"]
         assert person["interaction_target"]
-
