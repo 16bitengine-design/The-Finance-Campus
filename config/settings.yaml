@@ -36,7 +36,7 @@ visual_identity:
   style: "bright_colourful_2d_cartoon_explainer"
   reference_video_language: "expressive original cartoon characters in varied story-specific environments; thick dark outlines; large readable props; balanced sky blue, lavender, navy, teal, coral, yellow, cream and white; bold outlined emphasis words and numbers; playful visual wipes; rapid story-led scene changes"
   palette:
-    room_background: ["sky_blue", "lavender", "cream"]
+    environment_background: ["sky_blue", "lavender", "cream"]
     graphic_background: ["navy", "blue", "lavender"]
     outlines: ["ink"]
     accents: ["yellow", "coral", "teal", "blue"]
