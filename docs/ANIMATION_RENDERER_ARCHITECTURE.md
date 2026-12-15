@@ -4,7 +4,7 @@
 
 Remotion is the only registered production composition and the default rendering backend. The project has one authoritative visual system: the colourful 2D cartoon explainer described in docs/BRIGHT_2D_CARTOON_VISUAL_SYSTEM.md.
 
-No legacy renderer, sample composition, whiteboard effect, monochrome treatment or alternative art direction may be selected implicitly or used as a fallback. Any experimental renderer must remain outside the production path and must not be described as release-ready.
+Production runs use only the approved Remotion composition and the official visual contract. Experimental renderer work remains isolated and is never selectable by the production workflow.
 
 ## End-to-end data flow
 
