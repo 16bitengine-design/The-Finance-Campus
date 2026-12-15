@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame,
 } from "remotion";
 
 type CaptionCue = { start_seconds: number; end_seconds: number; text: string };
@@ -509,9 +509,9 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
     { frame: 0, focus_x: coordinateWidth / 2, focus_y: coordinateHeight / 2, zoom: 1 },
   ];
   const cameraFrames = beats.map((beat) => beat.frame);
-  const cameraX = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_x), clamp);
-  const cameraY = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_y), clamp);
-  const cameraZoom = interpolate(frame, cameraFrames, beats.map((beat) => beat.zoom), clamp);
+  const cameraX = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_x), { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const cameraY = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_y), { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const cameraZoom = interpolate(frame, cameraFrames, beats.map((beat) => beat.zoom), { ...clamp, easing: Easing.inOut(Easing.quad) });
   const viewWidth = coordinateWidth / cameraZoom;
   const viewHeight = coordinateHeight / cameraZoom;
   const viewX = Math.max(0, Math.min(coordinateWidth - viewWidth, cameraX - viewWidth / 2));
