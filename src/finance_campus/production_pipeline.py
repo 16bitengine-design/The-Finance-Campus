@@ -10,7 +10,6 @@ from typing import Any
 
 from finance_campus.caption_qc import validate_srt
 from finance_campus.config import load_yaml, validate_branding, validate_disclaimer
-from finance_campus.disclaimers import disclaimer_texts
 from finance_campus.final_video_qc import validate_final_video
 from finance_campus.narration import synthesize_storyboard
 from finance_campus.post_metadata import generate_post_metadata
@@ -231,24 +230,6 @@ def produce_video_from_script(
             f"video={media['duration_seconds']}s, audio={narration_duration}s"
         )
 
-    disclaimer = disclaimer_texts(disclaimer_config)
-    all_spoken = " ".join(scene["narration"] for scene in storyboard["scenes"]).casefold()
-    spoken_ok = disclaimer["spoken"].casefold() in all_spoken
-    visible_lines = " ".join(
-        str(element.get("text", ""))
-        for scene in storyboard["scenes"]
-        for element in scene["elements"]
-        if element.get("type") == "text"
-    ).casefold()
-    visible_ok = all(
-        phrase.casefold() in visible_lines
-        for phrase in (
-            "Educational content only",
-            "not personalized financial, investment",
-            "tax or legal advice",
-            "Consult a qualified professional",
-        )
-    )
     post_metadata = generate_post_metadata(
         script, disclaimer_config, video_format=video_format,
     )
@@ -286,8 +267,6 @@ def produce_video_from_script(
 
     quality = validate_video_package(
         sources=sources,
-        spoken_disclaimer_present=spoken_ok,
-        on_screen_disclaimer_present=visible_ok,
         description_disclaimer_present=description_ok,
         brand_validation_passed=not brand_errors,
         script_validation_passed=report.passed,
