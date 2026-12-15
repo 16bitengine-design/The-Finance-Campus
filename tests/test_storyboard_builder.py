@@ -104,6 +104,11 @@ def test_portrait_scene_titles_stay_above_the_caption_safe_zone():
     for scene in storyboard["scenes"][:-1]:
         title = next(item for item in scene["elements"] if item["type"] == "text")
         assert title["y"] <= height * 0.85
+        assert title["font_size"] >= 44
+    disclaimer_lines = [
+        item for item in storyboard["scenes"][-1]["elements"] if item["type"] == "text"
+    ]
+    assert all(item["font_size"] >= 42 for item in disclaimer_lines)
 
 
 
@@ -221,26 +226,19 @@ def test_hopeful_and_practical_scenes_include_walking_choreography():
         assert character["walk_cycle"]["cycle_seconds"] > 0
 
 
-def test_story_scenes_are_anchored_with_environment_and_contextual_props():
+def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
     storyboard = build_storyboard(
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
     scenes = storyboard["scenes"][:-1]
+    allowed_environments = {"home", "shop", "bank", "office", "street", "room", "graphic"}
     for scene in scenes:
-        lines = [item for item in scene["elements"] if item["type"] == "line"]
-        assert len(lines) >= 3
-        assert any(
-            item["type"] == "line"
-            and item["y1"] == item["y2"]
-            and item["y1"] >= storyboard["canvas"]["height"] * .68
-            for item in lines
-        )
+        assert scene["environment"] in allowed_environments
+        assert scene["visual_objects"]
+        assert not any(item.get("layer") == "environment" for item in scene["elements"])
     pressure = scenes[1]
-    assert any(
-        item["type"] == "rect" and item.get("color") == "yellow"
-        for item in pressure["elements"]
-    )
+    assert any(item["type"] in {"house", "wallet", "calendar", "money_note"} for item in pressure["elements"])
 
 
 def test_visual_review_fixture_contains_character_led_story_beats():
@@ -284,17 +282,14 @@ def test_topic_specific_visual_metaphors_change_with_financial_subject():
         assert validate_storyboard(storyboard) == []
 
 
-def test_story_scenes_include_filled_room_planes_window_and_work_surface():
+def test_scene_backgrounds_are_not_masked_by_repeated_room_geometry():
     storyboard = build_storyboard(
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
     for scene in storyboard["scenes"][:-1]:
-        filled = [item for item in scene["elements"] if item["type"] == "rect" and item.get("fill")]
-        assert len(filled) >= 4
-        assert any(item["color"] == "navy" for item in filled)
-        assert any(item["color"] == "white" for item in filled)
-        assert any(item["color"] == "yellow" for item in filled)
+        assert scene["environment"] in {"home", "shop", "bank", "office", "street", "room", "graphic"}
+        assert all(item.get("layer") != "environment" for item in scene["elements"])
 
 
 
@@ -319,12 +314,12 @@ def test_social_pressure_scenes_add_an_original_supporting_character():
     )
 
 
-def test_storyboard_authors_graphic_interludes_for_explanation_and_close():
+def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults():
     storyboard = build_storyboard(
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    assert storyboard["scenes"][2]["environment"] == "graphic"
+    assert storyboard["scenes"][2]["environment"] == "home"
     # A concrete setting mentioned in the closing narration overrides the generic graphic default.
     assert storyboard["scenes"][5]["environment"] == "bank"
     assert storyboard["scenes"][0]["environment"] == "home"
