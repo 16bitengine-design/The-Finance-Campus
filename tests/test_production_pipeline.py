@@ -65,7 +65,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
     )
 
     manifest = production_pipeline.produce_video_from_script(
-        _script(), tmp_path, pipeline_factory=object(), renderer_backend="remotion",
+        _script(), tmp_path, pipeline_factory=object(),
     )
     assert manifest["status"] == "awaiting_visual_review"
     assert manifest["technical_quality_approved"] is True
