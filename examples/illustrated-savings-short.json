@@ -295,13 +295,16 @@
       ]
     }
   ],
-  "visual_style": "dark_cinematic_amber_psychological_storytelling",
+  "visual_style": "bright_colourful_2d_cartoon_explainer",
   "visual_palette": [
-    "near_black",
-    "charcoal",
-    "deep_brown",
-    "amber",
+    "sky_blue",
+    "lavender",
+    "navy",
+    "teal",
+    "coral",
     "yellow",
-    "warm_white"
+    "cream",
+    "white",
+    "ink"
   ]
 }
