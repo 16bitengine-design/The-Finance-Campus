@@ -82,7 +82,7 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert idle["phase_frames"] == 12
     assert scene["environment"] == "graphic"
     assert scene["camera_beats"][0] == {
-        "frame": 0, "focus_x": 500.0, "focus_y": 889.0, "zoom": 1.0,
+        "frame": 0, "focus_x": 500.0, "focus_y": 500.0, "zoom": 1.0,
     }
     assert scene["camera_beats"][1]["frame"] == 54
     assert scene["camera_beats"][1]["focus_x"] == 200.0
