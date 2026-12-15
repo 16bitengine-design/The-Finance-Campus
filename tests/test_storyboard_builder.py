@@ -95,12 +95,13 @@ def test_storyboard_connects_cause_effect_and_outcome_with_ordered_draw_cues():
     assert outcome["type"] in {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar"}
     assert outcome["start_seconds"] > arrows[-1]["start_seconds"]
 
-def test_portrait_story_scenes_omit_redundant_headings_but_keep_disclaimer_text():
+def test_landscape_story_scenes_omit_redundant_headings_but_keep_disclaimer_text():
     storyboard = build_storyboard(
         _script(),
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
+    assert storyboard["canvas"] == {"width": 1778, "height": 1000}
     for scene in storyboard["scenes"][:-1]:
         assert not any(item["type"] == "text" for item in scene["elements"])
     disclaimer_lines = [
