@@ -208,7 +208,7 @@ def build_remotion_manifest(
         camera_beats = _camera_beats(
             actions, duration_frames=scene_frames, fps=fps,
             coordinate_width=coordinate_width, coordinate_height=coordinate_height,
-            interval_seconds=float(scene.get("visual_beat_interval_seconds", 2.2)),
+            interval_seconds=float(scene.get("visual_beat_interval_seconds", 1.8)),
         )
         tracks.append({
             "id": str(scene.get("id", f"scene-{index + 1}")),
