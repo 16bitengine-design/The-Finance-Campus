@@ -128,10 +128,10 @@ def build_remotion_manifest(
     if not audio.is_file() or audio.stat().st_size == 0:
         raise ValueError("Narration audio file is missing or empty")
 
-    width, height = (1080, 1920) if video_format == "short" else (1920, 1080)
+    width, height = (1920, 1080)
     canvas = storyboard.get("canvas", {})
     coordinate_width = int(canvas.get("width", 1000))
-    coordinate_height = int(canvas.get("height", 1778 if video_format == "short" else 1000))
+    coordinate_height = int(canvas.get("height", 1000))
     if coordinate_width <= 0 or coordinate_height <= 0:
         raise ValueError("Storyboard canvas dimensions must be positive")
     cursor_frames = 0
