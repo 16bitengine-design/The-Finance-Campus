@@ -142,7 +142,7 @@ const Prop: React.FC<{ action: Action; frame: number }> = ({ action, frame }) =>
   if (action.type === "text") {
     return <g>
       <text x={x} y={y+5} textAnchor="start" fontFamily="Arial Black, Arial, sans-serif"
-        fontSize={Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={INK}
+        fontSize={action.font_size ?? Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={INK}
         stroke={WHITE} strokeWidth="9" paintOrder="stroke">{action.text}</text>
       <text x={x} y={y} textAnchor="start" fontFamily="Arial Black, Arial, sans-serif"
         fontSize={Math.max(28, Math.min(62, w/5))} fontWeight="900" fill={accent}
@@ -281,19 +281,29 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
       <>
         <defs>
           <linearGradient id="graphic-backdrop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#203D70"/><stop offset="100%" stopColor="#132747"/>
+            <stop offset="0%" stopColor="#FFF7E8"/>
+            <stop offset="100%" stopColor="#D9F0F5"/>
           </linearGradient>
-          <radialGradient id="graphic-glow">
-            <stop offset="0%" stopColor="#5E9FD0" stopOpacity=".45"/>
-            <stop offset="100%" stopColor="#5E9FD0" stopOpacity="0"/>
-          </radialGradient>
+          <linearGradient id="graphic-panel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF"/>
+            <stop offset="100%" stopColor="#D8D3F0"/>
+          </linearGradient>
         </defs>
         <rect width={width} height={height} fill="url(#graphic-backdrop)"/>
-        <ellipse cx={width*.5} cy={height*.42} rx={width*.65} ry={height*.48} fill="url(#graphic-glow)"/>
-        <g fill="#FFFFFF" opacity=".22">
-          {Array.from({length: 18}, (_, i) => <circle key={i} cx={(i*137+43)%width} cy={(i*211+71)%height} r={4+(i%4)*2}/>)}
+        <circle cx={width*.84} cy={height*.16} r={width*.17} fill="#FFD34E" opacity=".38"/>
+        <circle cx={width*.12} cy={height*.74} r={width*.22} fill="#F47762" opacity=".16"/>
+        <path d={`M0 ${height*.84} Q${width*.5} ${height*.76} ${width} ${height*.84} V${height} H0Z`} fill="#BFE4F2"/>
+        <g stroke={INK} strokeWidth="8" strokeLinejoin="round">
+          <rect x={width*.12} y={height*.18} width={width*.76} height={height*.48} rx="34" fill="url(#graphic-panel)"/>
+          <circle cx={width*.30} cy={height*.42} r={width*.085} fill="#FFD34E"/>
+          <circle cx={width*.70} cy={height*.42} r={width*.085} fill="#F47762"/>
+          <path d={`M${width*.40} ${height*.42} H${width*.58} M${width*.53} ${height*.36} L${width*.60} ${height*.42} L${width*.53} ${height*.48}`} fill="none" stroke={TEAL} strokeWidth="14" strokeLinecap="round"/>
         </g>
-        <path d={`M0 ${height*.82} Q${width*.5} ${height*.74} ${width} ${height*.82} V${height} H0Z`} fill="#10213B" opacity=".45"/>
+        <g fill={LAVENDER} opacity=".8">
+          <circle cx={width*.09} cy={height*.20} r="13"/>
+          <circle cx={width*.91} cy={height*.60} r="18"/>
+          <circle cx={width*.18} cy={height*.58} r="9"/>
+        </g>
       </>
     );
   }
