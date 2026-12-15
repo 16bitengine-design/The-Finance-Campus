@@ -345,8 +345,19 @@ def test_story_scenes_give_the_protagonist_additional_prop_gestures():
     for scene in storyboard["scenes"][:-1]:
         protagonist = next(item for item in scene["elements"] if item["type"] == "person")
         gestures = protagonist.get("gesture_beats", [])
-        assert gestures
-        assert all(
-            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
-            for beat in gestures
-        )
+        assert len(gestures) == 1
+        beat = gestures[0]
+        assert beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
+        props = [
+            item for item in scene["elements"]
+            if item is not protagonist and item.get("type") in {
+                "wallet", "money_note", "savings_jar", "coin", "house", "bank",
+                "phone", "shield", "calendar", "chart", "basket",
+            }
+        ]
+        nearest = min(props, key=lambda item: (
+            (item["x"] + item["width"] / 2 - protagonist["interaction_target"]["x"]) ** 2
+            + (item["y"] + item["height"] / 2 - protagonist["interaction_target"]["y"]) ** 2
+        ))
+        assert nearest["x"] <= beat["target_x"] <= nearest["x"] + nearest["width"]
+        assert nearest["y"] <= beat["target_y"] <= nearest["y"] + nearest["height"]
