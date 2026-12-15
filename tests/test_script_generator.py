@@ -1,8 +1,8 @@
 import pytest
 
 from finance_campus.script_generator import generate_script
-from finance_campus.topic_blueprints import TOPIC_BLUEPRINTS
 from finance_campus.script_quality import validate_script
+from finance_campus.topic_blueprints import TOPIC_BLUEPRINTS
 
 
 def topic():
