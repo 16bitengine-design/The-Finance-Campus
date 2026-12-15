@@ -173,6 +173,23 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
             "y": round(float(primary["y"]) + float(primary["height"]) * .58),
         }
         primary["interaction_target"] = target
+        # Props are moved into their final collision-free slots above. Resolve
+        # the gesture target only after that placement, using the closest
+        # visible prop to the guide's intended interaction point.
+        nearest_prop = min(
+            visible_props,
+            key=lambda item: (
+                (float(item.get("x", 0)) + float(item.get("width", 0)) / 2 - target["x"]) ** 2
+                + (float(item.get("y", 0)) + float(item.get("height", 0)) / 2 - target["y"]) ** 2
+            ),
+        )
+        gesture_target = {
+            "x": round(float(nearest_prop.get("x", 0)) + float(nearest_prop.get("width", 0)) / 2),
+            "y": round(float(nearest_prop.get("y", 0)) + float(nearest_prop.get("height", 0)) / 2),
+        }
+        for beat in primary.get("gesture_beats", []):
+            beat["target_x"] = gesture_target["x"]
+            beat["target_y"] = gesture_target["y"]
 
 
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
