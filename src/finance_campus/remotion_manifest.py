@@ -123,7 +123,7 @@ def build_remotion_manifest(
                 else:
                     action["end_seconds"] = end_value
                     action["end_frame"] = round(end_value * fps)
-            for motion_key in ("motion", "interaction_animation", "walk_cycle", "open_animation"):
+            for motion_key in ("motion", "interaction_animation", "walk_cycle", "open_animation", "idle_animation"):
                 motion = action.get(motion_key)
                 if isinstance(motion, dict):
                     normalized = dict(motion)
