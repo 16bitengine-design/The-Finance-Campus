@@ -11,7 +11,7 @@ from typing import Any
 WIDTH = 1000
 HEIGHT = 562
 ALLOWED_TYPES = {"circle", "rect", "line", "arrow", "text", "person", "bank", "wallet", "house", "coin", "money_note", "savings_jar", "phone", "shield", "calendar", "chart", "basket", "electricity", "transport", "medicine", "family"}
-ILLUSTRATION_TYPES = {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar", "phone", "shield", "calendar", "chart", "basket"}
+ILLUSTRATION_TYPES = {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar", "phone", "shield", "calendar", "chart", "basket", "electricity", "transport", "medicine", "family"}
 ALLOWED_COLORS = {
     "ink": "#263746",
     "navy": "#243E68",
