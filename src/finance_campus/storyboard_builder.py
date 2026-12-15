@@ -1,4 +1,4 @@
-"""Turn an approved financial script into a psychological-finance cinematic storyboard."""
+"""Turn an approved financial script into a colourful illustrated cartoon storyboard."""
 from __future__ import annotations
 
 import hashlib
@@ -90,7 +90,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     variation = int(signature[:8], 16)
     shift_x = ((variation % 7) - 3) * width * .012
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
-    accent = ("navy", "green", "gold")[variation % 3]
+    accent = ("navy", "teal", "yellow")[variation % 3]
     person = _element("person", width * .08 + shift_x, height * .30 + shift_y, width * .30, height * .43, accent, .15)
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
@@ -109,10 +109,10 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["pose"], person["expression"] = character_direction.get(
         section, ("neutral", "calm"),
     )
-    paycheck = _element("money_note", width * .48, height * .20, width * .30, height * .17, "green", .75)
+    paycheck = _element("money_note", width * .48, height * .20, width * .30, height * .17, "teal", .75)
     wallet = _element("wallet", width * .58, height * .49, width * .29, height * .19, "navy", 1.55)
     jar = _element("savings_jar", width * .60, height * .38, width * .27, height * .31, "green", 1.75)
-    coin = _element("coin", width * .43, height * .28, width * .09, height * .055, "gold", 1.15)
+    coin = _element("coin", width * .43, height * .28, width * .09, height * .055, "yellow", 1.15)
     house = _element("house", width * .58, height * .20, width * .31, height * .27, "navy", 1.1)
     expense = _element("money_note", width * .58, height * .54, width * .25, height * .13, "gold", 2.0)
 
@@ -389,7 +389,7 @@ def build_storyboard(
     """Build six illustrated teaching scenes plus a spoken/visible disclaimer scene.
 
     This is a deterministic visual mapper, not a generative AI illustrator. It
-    chooses appropriate hand-drawn financial objects from each approved section.
+    chooses appropriate illustrated financial objects from each approved section.
     """
     if video_format not in {"short", "long"}:
         raise ValueError("video_format must be 'short' or 'long'")
@@ -399,23 +399,9 @@ def build_storyboard(
     for index, (section, title) in enumerate(SECTION_ORDER):
         narration = str(script["sections"][section]).strip()
         (visual_objects, visual_relationship, matched_terms) = _visual_types(narration, section)
-        normalized = narration.casefold()
-        if any(term in normalized for term in ("comparison", "status", "keeping up", "approval")):
-            psychological_angle = "status_pressure_and_social_comparison"
-        elif any(term in normalized for term in ("impulse", "temptation", "buy now", "emotional spending")):
-            psychological_angle = "impulse_control_and_emotional_spending"
-        elif any(term in normalized for term in ("debt", "loan", "repayment", "borrow")):
-            psychological_angle = "debt_stress_and_avoidance"
-        elif any(term in normalized for term in ("fear", "scarcity", "insecurity", "worry")):
-            psychological_angle = "scarcity_mindset_and_financial_fear"
-        elif any(term in normalized for term in ("habit", "discipline", "consistent", "routine")):
-            psychological_angle = "habits_discipline_and_self_trust"
-        else:
-            psychological_angle = "money_beliefs_and_personal_agency"
         scenes.append({
             "visual_style": "bright_2d_cartoon_explainer",
-            "palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
-            "psychological_angle": psychological_angle,
+            "palette": ["sky_blue", "lavender", "navy", "teal", "coral", "yellow", "cream", "white", "ink"],
             "character_performance_required": True,
             "narration_synchronized_action_required": True,
             "id": section.replace("_", "-"),
@@ -466,8 +452,6 @@ def build_storyboard(
     return {
         "visual_style": "bright_2d_cartoon_explainer",
         "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "charcoal"],
-        "narrative_voice": "preacher_motivator_statesperson_hero_villain_strategist_general_entrepreneur",
-        "psychological_finance": True,
         "title": str(script["title"]).strip(),
         "canvas": {"width": width, "height": height},
         "scenes": scenes,
