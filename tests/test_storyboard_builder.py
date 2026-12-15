@@ -205,11 +205,13 @@ def test_character_interactions_have_timed_eased_reach_choreography():
     )
     for scene in storyboard["scenes"][:-1]:
         character = next(item for item in scene["elements"] if item["type"] == "person")
-        animation = character["interaction_animation"]
-        target = character["interaction_target"]
-        assert animation["start_seconds"] < animation["end_seconds"]
-        assert animation["easing"] == "ease_out"
-        assert (animation["from_x"], animation["from_y"]) != (target["x"], target["y"])
+        gestures = character["gesture_beats"]
+        assert len(gestures) >= 3
+        assert all(
+            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
+            for beat in gestures
+        )
+        assert character["interaction_target"]
 
 
 def test_hopeful_and_practical_scenes_include_walking_choreography():
@@ -263,9 +265,7 @@ def test_visual_review_fixture_contains_character_led_story_beats():
         assert person["width"] >= storyboard["canvas"]["width"] * 0.25
         assert person["height"] >= storyboard["canvas"]["height"] * 0.45
         assert person.get("interaction_target")
-        assert person.get("interaction_animation", {}).get("end_seconds") > person.get(
-            "interaction_animation", {}
-        ).get("start_seconds")
+        assert len(person.get("gesture_beats", [])) >= 3
 
 
 
@@ -349,9 +349,11 @@ def test_story_scenes_give_the_protagonist_additional_prop_gestures():
     for scene in storyboard["scenes"][:-1]:
         protagonist = next(item for item in scene["elements"] if item["type"] == "person")
         gestures = protagonist.get("gesture_beats", [])
-        assert len(gestures) == 1
-        beat = gestures[0]
-        assert beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
+        assert len(gestures) >= 3
+        assert all(
+            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
+            for beat in gestures
+        )
         props = [
             item for item in scene["elements"]
             if item is not protagonist and item.get("type") in {
