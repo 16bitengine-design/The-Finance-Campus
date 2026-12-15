@@ -331,6 +331,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
             "y": shared_target_y,
         }
         supporting["interaction_animation"] = {
+            "from_x": round(supporting["x"] + supporting["width"]),
+            "from_y": round(supporting["y"] + supporting["height"] * .32),
             "start_seconds": 2.25,
             "end_seconds": 3.15,
             "return_start_seconds": 3.45,
