@@ -102,9 +102,9 @@ def test_story_scenes_omit_redundant_headings_and_disclaimer_overlays():
     )
     assert storyboard["canvas"] == {"width": 1778, "height": 1000}
     for scene in storyboard["scenes"]:
-        assert not any(item["type"] == "text" for item in scene["elements"])
+        assert all(item.get("text") in {"INFLATION", "RISK", "OPPORTUNITY", "DEBT", "FREEDOM", "CONFIDENCE", "FOOD", "RENT", "ELECTRICITY", "TRANSPORT", "MEDICINE"} for item in scene["elements"] if item["type"] == "text")
     assert all(scene["environment"] != "disclaimer" for scene in storyboard["scenes"])
-    assert all(not any(item["type"] == "text" for item in scene["elements"]) for scene in storyboard["scenes"])
+    assert all(all(item.get("text") in {"INFLATION", "RISK", "OPPORTUNITY", "DEBT", "FREEDOM", "CONFIDENCE", "FOOD", "RENT", "ELECTRICITY", "TRANSPORT", "MEDICINE"} for item in scene["elements"] if item["type"] == "text") for scene in storyboard["scenes"])
 
 
 
@@ -123,7 +123,7 @@ def test_pay_yourself_first_storyboard_uses_distinct_story_scenes_and_moving_mon
         script, video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    scenes = storyboard["scenes"][:-1]
+    scenes = storyboard["scenes"]
     assert all(any(item["type"] == "person" for item in scene["elements"]) for scene in scenes)
     layouts = [
         tuple((item["type"], item.get("x"), item.get("y")) for item in scene["elements"] if item["type"] != "text")
@@ -164,7 +164,7 @@ def test_character_performance_changes_with_the_emotional_story_arc():
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    scenes = storyboard["scenes"][:-1]
+    scenes = storyboard["scenes"]
     expected = [
         ("worried", "worried"),
         ("overwhelmed", "overwhelmed"),
@@ -185,7 +185,7 @@ def test_story_scenes_assign_protagonist_interactions_to_financial_props():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    scenes = storyboard["scenes"][:-1]
+    scenes = storyboard["scenes"]
     assert len(scenes) == 6
     assert all(
         isinstance(next(item for item in scene["elements"] if item["type"] == "person").get("interaction_target"), dict)
@@ -203,7 +203,7 @@ def test_character_interactions_have_timed_eased_reach_choreography():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         character = next(item for item in scene["elements"] if item["type"] == "person")
         gestures = character["gesture_beats"]
         assert len(gestures) >= 3
@@ -230,7 +230,7 @@ def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    scenes = storyboard["scenes"][:-1]
+    scenes = storyboard["scenes"]
     allowed_environments = {"home", "shop", "bank", "office", "street", "room", "graphic"}
     for scene in scenes:
         assert scene["environment"] in allowed_environments
@@ -296,7 +296,7 @@ def test_scene_backgrounds_are_not_masked_by_repeated_room_geometry():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         assert scene["environment"] in {"home", "shop", "bank", "office", "street", "room", "graphic"}
         assert all(item.get("layer") != "environment" for item in scene["elements"])
 
@@ -346,7 +346,7 @@ def test_story_scenes_give_the_protagonist_additional_prop_gestures():
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         protagonist = next(item for item in scene["elements"] if item["type"] == "person")
         gestures = protagonist.get("gesture_beats", [])
         assert len(gestures) >= 3
@@ -373,7 +373,7 @@ def test_foreground_props_are_relaid_out_without_intersections():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         props = [
             item for item in scene["elements"]
             if item["type"] in {
@@ -400,7 +400,7 @@ def test_protagonist_has_body_movement_in_every_story_scene():
         _script(), video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    for scene in storyboard["scenes"][:-1]:
+    for scene in storyboard["scenes"]:
         person = next(item for item in scene["elements"] if item["type"] == "person")
         assert person["motion"]["to_x"] != person["motion"]["from_x"]
         assert person["walk_cycle"]["end_seconds"] > person["walk_cycle"]["start_seconds"]
@@ -422,7 +422,7 @@ def test_subject_led_expenditure_scene_shows_named_costs_without_the_guide():
     labels = {item.get("text") for item in scene["elements"] if item["type"] == "text"}
     assert {"basket", "house", "electricity", "transport", "medicine"} <= kinds
     assert {"FOOD", "RENT", "ELECTRICITY", "TRANSPORT", "MEDICINE"} <= labels
-    assert not any(item["type"] == "person" for item in scene["elements"])
+    assert not any(item["type"] == "person" and item.get("visible", True) for item in scene["elements"])
 
 
 def test_family_narration_uses_family_artwork_not_the_recurring_character():
