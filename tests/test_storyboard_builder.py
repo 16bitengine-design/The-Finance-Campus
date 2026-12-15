@@ -238,7 +238,7 @@ def test_story_scenes_are_anchored_with_environment_and_contextual_props():
         )
     pressure = scenes[1]
     assert any(
-        item["type"] == "rect" and item.get("color") == "gold"
+        item["type"] == "rect" and item.get("color") == "yellow"
         for item in pressure["elements"]
     )
 
@@ -294,7 +294,7 @@ def test_story_scenes_include_filled_room_planes_window_and_work_surface():
         assert len(filled) >= 4
         assert any(item["color"] == "navy" for item in filled)
         assert any(item["color"] == "white" for item in filled)
-        assert any(item["color"] == "gold" for item in filled)
+        assert any(item["color"] == "yellow" for item in filled)
 
 
 
