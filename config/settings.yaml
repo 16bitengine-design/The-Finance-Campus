@@ -29,6 +29,8 @@ platforms:
 audio:
   provider: "kokoro"
   allow_provider_replacement: false
+  default_voice: "am_michael"
+  default_voice_gender: "male"
   voice_profiles:
     - "male"
     - "female"
