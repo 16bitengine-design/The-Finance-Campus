@@ -319,7 +319,13 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
   const lifetime = action.end_frame === undefined ? 1 : interpolate(frame, [Math.max(start, action.end_frame - 4), action.end_frame], [1, 0], clamp);
   if (action.end_frame !== undefined && frame >= action.end_frame) return null;
-  const pop = interpolate(frame, [start, start + duration * 0.5, start + duration], [.82, 1.06, 1], clamp);
+  const pop = interpolate(
+    frame,
+    [start, start + duration * .42, start + duration * .72, start + duration],
+    [.58, 1.13, .97, 1],
+    { ...clamp, easing: Easing.out(Easing.back(1.35)) },
+  );
+  const impact = interpolate(frame, [start, start + 5, start + 13], [1, .22, 0], clamp);
   const ox = action.x ?? action.cx ?? action.x1 ?? 0;
   const oy = action.y ?? action.cy ?? action.y1 ?? 0;
   const idle = action.idle_animation;
@@ -332,7 +338,15 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const centerY = oy + (action.height ?? 0) / 2;
   return action.type === "person" || action.type === "character"
     ? <Character action={action} frame={frame} progress={reveal * lifetime}/>
-    : <g opacity={reveal * lifetime} transform={`translate(0 ${-idleOffset}) rotate(${idleRotate} ${centerX} ${centerY}) translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}><Prop action={action} frame={frame}/></g>;
+    : <g opacity={reveal * lifetime}
+      transform={`translate(0 ${-idleOffset}) rotate(${idleRotate} ${centerX} ${centerY}) translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}
+      style={{ filter: "drop-shadow(0 9px 8px rgba(38,55,70,.16))" }}>
+        <Prop action={action} frame={frame}/>
+        {frame >= start && frame <= start + 13 && action.type !== "text" && action.type !== "line" && action.type !== "arrow" &&
+          <g transform={`translate(${centerX} ${centerY}) scale(${1 + impact * .18})`} fill="none" stroke={colorOf(action.color, YELLOW)} strokeWidth="5" strokeLinecap="round" opacity={impact}>
+            <path d="M0 -34 V-52 M34 0 H52 M-34 0 H-52 M24 -24 L37 -37 M-24 -24 L-37 -37"/>
+          </g>}
+      </g>;
 };
 
 const RoomBackground: React.FC<{ width: number; height: number; environment?: string }> = ({ width, height, environment }) => {
@@ -527,6 +541,45 @@ const RoomBackground: React.FC<{ width: number; height: number; environment?: st
     </>
   );
 };
+
+const EmotionPop: React.FC<{ scene: SceneTrack }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const person = scene.actions.find((item) => item.type === "person" || item.type === "character");
+  if (!person) return null;
+  const emotion = (person.expression ?? person.pose ?? "").toLowerCase();
+  const cues: Record<string, { emoji: string; label: string }> = {
+    worried: { emoji: "😟", label: "WORRIED" },
+    overwhelmed: { emoji: "😵‍💫", label: "OVERWHELMED" },
+    anxious: { emoji: "😰", label: "ANXIOUS" },
+    concerned: { emoji: "😕", label: "CONCERNED" },
+    thinking: { emoji: "🤔", label: "THINKING" },
+    calm: { emoji: "😌", label: "CALM" },
+    determined: { emoji: "💪", label: "DETERMINED" },
+    relieved: { emoji: "😮‍💨", label: "RELIEVED" },
+    celebrating: { emoji: "🎉", label: "CELEBRATING" },
+    confident: { emoji: "😎", label: "CONFIDENT" },
+    happy: { emoji: "😊", label: "HAPPY" },
+  };
+  const cue = cues[emotion] ?? cues[person.pose ?? ""] ?? null;
+  if (!cue) return null;
+  const start = Math.max(0, (person.start_frame ?? 0) + 7);
+  const local = Math.max(0, frame - start);
+  const entrance = interpolate(frame, [start, start + 8, start + 15], [0, 1.16, 1], clamp);
+  const float = Math.sin(local / 8) * 5;
+  const x = Math.min(scene.actions.length ? 1600 : 1600, Math.max(100, (person.x ?? 0) + (person.width ?? 250) * .68));
+  const y = Math.max(75, (person.y ?? 0) - 20);
+  return (
+    <g opacity={interpolate(frame, [start, start + 5], [0, 1], clamp)}
+      transform={`translate(${x} ${y + float}) scale(${entrance})`}>
+      <ellipse cx="0" cy="0" rx="54" ry="48" fill="#FFFFFF" stroke={INK} strokeWidth="5"/>
+      <path d="M-18 39 L-30 57 L4 43" fill="#FFFFFF" stroke={INK} strokeWidth="5" strokeLinejoin="round"/>
+      <text x="0" y="16" textAnchor="middle" fontSize="48">{cue.emoji}</text>
+      <text x="0" y="78" textAnchor="middle" fontSize="17" fontWeight="900" fill={INK}
+        stroke="#FFFFFF" strokeWidth="4" paintOrder="stroke" letterSpacing="1">{cue.label}</text>
+    </g>
+  );
+};
+
 const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coordinateHeight: number }> = ({ scene, coordinateWidth, coordinateHeight }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 5], [0, 1], clamp);
@@ -537,7 +590,10 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
   const cameraFrames = beats.map((beat) => beat.frame);
   const cameraX = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_x), { ...clamp, easing: Easing.inOut(Easing.quad) });
   const cameraY = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_y), { ...clamp, easing: Easing.inOut(Easing.quad) });
-  const cameraZoom = interpolate(frame, cameraFrames, beats.map((beat) => beat.zoom), { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const authoredZoom = interpolate(frame, cameraFrames, beats.map((beat) => beat.zoom), { ...clamp, easing: Easing.inOut(Easing.quad) });
+  // A restrained cinematic push-in gives every beat a little life between authored focus changes.
+  const pushIn = 1 + Math.sin((frame / Math.max(1, scene.duration_frames)) * Math.PI) * .035;
+  const cameraZoom = authoredZoom * pushIn;
   const viewWidth = coordinateWidth / cameraZoom;
   const viewHeight = coordinateHeight / cameraZoom;
   const viewX = Math.max(0, Math.min(coordinateWidth - viewWidth, cameraX - viewWidth / 2));
