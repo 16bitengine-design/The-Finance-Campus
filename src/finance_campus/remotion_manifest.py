@@ -127,12 +127,19 @@ def build_remotion_manifest(
                 motion = action.get(motion_key)
                 if isinstance(motion, dict):
                     normalized = dict(motion)
-                    for field in ("start_seconds", "end_seconds"):
-                        if field in normalized:
-                            value = float(normalized[field])
-                            if not math.isfinite(value) or value < 0 or value > duration:
-                                raise ValueError(f"Scene {index} {motion_key}.{field} is outside the scene")
-                            normalized[field.replace("_seconds", "_frame")] = round(value * fps)
+                    motion_start = float(normalized.get("start_seconds", local_start))
+                    motion_end = float(normalized.get("end_seconds", duration))
+                    if not math.isfinite(motion_start) or not math.isfinite(motion_end):
+                        raise ValueError(f"Scene {index} {motion_key} has non-finite timing")
+                    motion_start = max(0.0, motion_start)
+                    motion_end = min(duration, motion_end)
+                    if motion_start >= duration or motion_end <= motion_start:
+                        action.pop(motion_key, None)
+                        continue
+                    normalized["start_seconds"] = motion_start
+                    normalized["end_seconds"] = motion_end
+                    normalized["start_frame"] = round(motion_start * fps)
+                    normalized["end_frame"] = round(motion_end * fps)
                     if motion_key == "walk_cycle" and "cycle_seconds" in normalized:
                         cycle_seconds = float(normalized.pop("cycle_seconds"))
                         if not math.isfinite(cycle_seconds) or cycle_seconds <= 0:
