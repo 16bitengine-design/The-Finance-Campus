@@ -5,7 +5,6 @@ import hashlib
 import re
 from typing import Any
 
-from finance_campus.disclaimers import disclaimer_texts
 
 SECTION_ORDER = (
     ("relatable_financial_problem", "The money problem"),
@@ -569,47 +568,12 @@ def build_storyboard(
             "elements": _scene_elements(narration, section, title, width, height),
         })
 
-    disclaimer = disclaimer_texts(disclaimer_config)
-    on_screen = disclaimer["on_screen"]
-    # Break the canonical wording into readable, separately drawn lines.
-    lines = [
-        "Educational content only —",
-        "not personalized financial, investment,",
-        "tax or legal advice.",
-        "Consult a qualified professional.",
-    ]
-    normalized_lines = " ".join(lines).casefold()
-    normalized_required = " ".join(on_screen.split()).casefold()
-    if normalized_required not in normalized_lines:
-        raise ValueError("On-screen disclaimer configuration does not match the visible disclaimer layout")
-    disclaimer_elements: list[dict[str, Any]] = [
-        _element("bank", width * 0.37, height * 0.08, width * 0.26, height * 0.28, "navy", 0.2),
-    ]
-    for line_index, line in enumerate(lines):
-        disclaimer_elements.append({
-            "type": "text",
-            "x": round(width * 0.08),
-            "y": round(height * (0.55 + line_index * 0.075)),
-            "text": line,
-            "font_size": 42,
-            "color": "navy",
-            "start_seconds": 0.4 + line_index * 0.15,
-            "draw_seconds": 0.2,
-        })
-    scenes.append({
-        "id": "financial-education-disclaimer",
-        "environment": "disclaimer",
-        "narration": disclaimer["spoken"],
-        "duration_seconds": 6.0,
-        "minimum_duration_seconds": max(6.0, float(disclaimer_config["disclaimer"].get("minimum_on_screen_seconds", 6))),
-        "elements": disclaimer_elements,
-    })
+    # No disclaimer card or spoken disclaimer is added to the creative timeline.
+    # The canonical disclaimer is appended to YouTube/TikTok descriptions.
     return {
         "visual_style": "bright_2d_cartoon_explainer",
         "visual_palette": ["sky_blue", "navy", "teal", "coral", "yellow", "cream", "white", "ink"],
         "title": str(script["title"]).strip(),
         "canvas": {"width": width, "height": height},
         "scenes": scenes,
-        "on_screen_disclaimer_text": on_screen,
-        "spoken_disclaimer_text": disclaimer["spoken"],
     }
