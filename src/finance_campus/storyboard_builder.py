@@ -164,23 +164,15 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     if actors and visible_props:
         primary = actors[0]
         target_prop = visible_props[0]
-        # Place the hand target where the first adjacent prop overlaps the
-        # guide's natural reach envelope. Clamp both axes to the prop bounds so
-        # the rendered hand actually touches the object without stretching.
-        target_x = float(primary["x"]) + float(primary["width"]) * .92
-        target_y = float(primary["y"]) + float(primary["height"]) * .58
+        # Keep the arm's base interaction point inside the guide's
+        # reachable envelope. The separate gesture beat below is already
+        # anchored to the nearest visible prop, so do not overwrite it with a
+        # distant prop centre (which can stretch the arm across the scene).
         target = {
-            "x": round(max(float(target_prop["x"]), min(
-                target_x, float(target_prop["x"]) + float(target_prop["width"])
-            ))),
-            "y": round(max(float(target_prop["y"]), min(
-                target_y, float(target_prop["y"]) + float(target_prop["height"])
-            ))),
+            "x": round(float(primary["x"]) + float(primary["width"]) * .92),
+            "y": round(float(primary["y"]) + float(primary["height"]) * .58),
         }
         primary["interaction_target"] = target
-        for beat in primary.get("gesture_beats", []):
-            beat["target_x"] = target["x"]
-            beat["target_y"] = target["y"]
 
 
 def _scene_elements(text: str, section: str, title: str, width: int, height: int) -> list[dict[str, Any]]:
