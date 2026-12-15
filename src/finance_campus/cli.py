@@ -49,6 +49,7 @@ def main() -> int:
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--scene-tail-seconds", type=float, default=0.35)
     parser.add_argument("--asset-root", help="Root directory containing transparent PNG scene layers")
+    parser.add_argument("--audio", help="Optional audio file for character mouth synchronization")
     args = parser.parse_args()
     if args.command in {"validate-layered-scene", "render-layered-scene"}:
         if not args.script_path:
