@@ -95,20 +95,18 @@ def test_storyboard_connects_cause_effect_and_outcome_with_ordered_draw_cues():
     assert outcome["type"] in {"person", "bank", "wallet", "house", "coin", "money_note", "savings_jar"}
     assert outcome["start_seconds"] > arrows[-1]["start_seconds"]
 
-def test_portrait_scene_titles_stay_above_the_caption_safe_zone():
+def test_portrait_story_scenes_omit_redundant_headings_but_keep_disclaimer_text():
     storyboard = build_storyboard(
         _script(),
         video_format="short",
         disclaimer_config=load_yaml("config/disclaimer.yaml"),
     )
-    height = storyboard["canvas"]["height"]
     for scene in storyboard["scenes"][:-1]:
-        title = next(item for item in scene["elements"] if item["type"] == "text")
-        assert title["y"] <= height * 0.85
-        assert title["font_size"] >= 44
+        assert not any(item["type"] == "text" for item in scene["elements"])
     disclaimer_lines = [
         item for item in storyboard["scenes"][-1]["elements"] if item["type"] == "text"
     ]
+    assert len(disclaimer_lines) == 4
     assert all(item["font_size"] >= 42 for item in disclaimer_lines)
 
 
