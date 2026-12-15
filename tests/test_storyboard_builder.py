@@ -20,6 +20,7 @@ def test_approved_script_becomes_six_illustrated_scenes_and_disclaimer():
     assert len(storyboard["scenes"]) == 7
     assert all(any(item["type"] != "text" for item in scene["elements"]) for scene in storyboard["scenes"])
     assert storyboard["scenes"][-1]["minimum_duration_seconds"] >= 6
+    assert storyboard["scenes"][-1]["environment"] == "disclaimer"
     assert storyboard["spoken_disclaimer_text"] in storyboard["scenes"][-1]["narration"]
     assert validate_storyboard(storyboard) == []
 
