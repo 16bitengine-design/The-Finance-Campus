@@ -127,7 +127,7 @@ def build_remotion_manifest(
                         cycle_seconds = float(normalized.pop("cycle_seconds"))
                         if not math.isfinite(cycle_seconds) or cycle_seconds <= 0:
                             raise ValueError(f"Scene {index} walk_cycle.cycle_seconds must be positive")
-                        normalized["cycle_frames"] = max(1, round(cycle_seconds * fps))
+                        normalized["cycle_frames"] = max(1, math.ceil(cycle_seconds * fps))
                     action[motion_key] = normalized
             actions.append(action)
         scene_frames = round(duration * fps)
