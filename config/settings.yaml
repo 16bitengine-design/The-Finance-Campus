@@ -111,6 +111,7 @@ cost_policy:
 automation:
   operating_mode: "staged_automation_pending_release_validation"
   require_routine_human_approval: false
+  require_human_visual_review_before_release: true
   auto_research: true
   auto_topic_selection: true
   auto_script_generation: true
@@ -120,7 +121,7 @@ automation:
   auto_rendering: true
   auto_quality_control: true
   auto_publish_after_all_gates_pass: false
-  auto_publication_verification: true
+  auto_publication_verification: false
   auto_retry_recoverable_failures: true
   prevent_duplicate_publications: true
   notify_on_blocking_failures: true
