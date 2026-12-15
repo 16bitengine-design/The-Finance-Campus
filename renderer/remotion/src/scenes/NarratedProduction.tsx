@@ -16,9 +16,11 @@ type Action = {
   walk_cycle?: { start_frame: number; end_frame: number; cycle_frames: number; stride: number };
   idle_animation?: { start_frame: number; end_frame: number; cycle_frames: number; phase_frames?: number; amplitude?: number };
 };
+type CameraBeat = { frame: number; focus_x: number; focus_y: number; zoom: number };
 type SceneTrack = {
   id: string; start_frame: number; duration_frames: number;
   narration: string; visual_intent?: string; environment?: string; actions: Action[];
+  camera_beats?: CameraBeat[];
 };
 type Manifest = {
   schema_version: number; fps: number; width: number; height: number;
@@ -503,9 +505,20 @@ const SceneTrackView: React.FC<{ scene: SceneTrack; coordinateWidth: number; coo
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 5], [0, 1], clamp);
   const fadeOut = interpolate(frame, [scene.duration_frames-5, scene.duration_frames], [1, 0], clamp);
+  const beats = scene.camera_beats?.length ? scene.camera_beats : [
+    { frame: 0, focus_x: coordinateWidth / 2, focus_y: coordinateHeight / 2, zoom: 1 },
+  ];
+  const cameraFrames = beats.map((beat) => beat.frame);
+  const cameraX = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_x), clamp);
+  const cameraY = interpolate(frame, cameraFrames, beats.map((beat) => beat.focus_y), clamp);
+  const cameraZoom = interpolate(frame, cameraFrames, beats.map((beat) => beat.zoom), clamp);
+  const viewWidth = coordinateWidth / cameraZoom;
+  const viewHeight = coordinateHeight / cameraZoom;
+  const viewX = Math.max(0, Math.min(coordinateWidth - viewWidth, cameraX - viewWidth / 2));
+  const viewY = Math.max(0, Math.min(coordinateHeight - viewHeight, cameraY - viewHeight / 2));
   return (
     <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
-      <svg viewBox={`0 0 ${coordinateWidth} ${coordinateHeight}`} preserveAspectRatio="xMidYMid meet"
+      <svg viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`} preserveAspectRatio="xMidYMid meet"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <RoomBackground width={coordinateWidth} height={coordinateHeight} environment={scene.environment}/>
         {(scene.environment === "graphic"
