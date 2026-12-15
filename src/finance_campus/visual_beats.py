@@ -14,8 +14,9 @@ def enrich_storyboard_with_visual_beats(
     """Preserve authored story actions and clamp every lifetime to the final scene.
 
     The storyboard builder owns character casting, prop selection, composition and
-    choreography. This timing pass must never invent repeated generic characters or
-    props: it only protects authored actions from overrunning the final Kokoro timing.
+    choreography. This pass preserves those authored choices, clamps their timing,
+    and adds restrained, continuous character/prop motion so long narration beats do
+    not freeze after their initial draw.
     """
     if not math.isfinite(beat_seconds) or not 1.0 <= beat_seconds <= 3.0:
         raise ValueError("beat_seconds must be between 1 and 3 seconds")
@@ -56,13 +57,18 @@ def enrich_storyboard_with_visual_beats(
                 motion["start_seconds"] = motion_start
                 motion["end_seconds"] = motion_end
 
+            if element.get("type") in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "phone", "bank", "shield", "calendar", "chart", "basket"}:
+                phase = (len(bounded_elements) % 4) * 0.19
+                element["idle_animation"] = {
+                    "start_seconds": min(duration, start + max(0.45, float(element.get("draw_seconds", 0.6)))),
+                    "end_seconds": duration,
+                    "cycle_seconds": beat_seconds,
+                    "phase_seconds": phase,
+                    "amplitude": 5.0 if element.get("type") in {"person", "character"} else 3.0,
+                }
             bounded_elements.append(element)
 
         scene["elements"] = bounded_elements
-        authored_beats = {
-            math.floor(float(item.get("start_seconds", 0)) / beat_seconds)
-            for item in bounded_elements
-        }
         scene["visual_beat_interval_seconds"] = beat_seconds
-        scene["visual_beat_count"] = len(authored_beats)
+        scene["visual_beat_count"] = max(1, math.ceil(duration / beat_seconds))
     return result
