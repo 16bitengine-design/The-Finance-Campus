@@ -24,7 +24,7 @@ USER_AGENT = "TheFinanceCampusResearchBot/1.0 (educational research; contact via
 
 # Publisher domains allowed as research references in production packages.
 APPROVED_RESEARCH_DOMAINS = frozenset({
-    "consumerfinance.gov", "fdic.gov", "investor.gov", "sec.gov",
+    "consumerfinance.gov", "mymoney.gov", "fdic.gov", "investor.gov", "sec.gov",
     "bou.or.ug", "cma.go.ug", "umra.go.ug", "ira.go.ug", "ura.go.ug",
     "nssfug.org", "worldbank.org", "imf.org", "oecd.org", "bis.org",
     "finra.org", "fca.org.uk", "bankofengland.co.uk", "canada.ca",
