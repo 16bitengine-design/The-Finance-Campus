@@ -298,12 +298,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         supporting["expression"] = "worried"
         elements.append(supporting)
 
-    # The scene title is deliberately kept above the reserved caption area.
-    elements.append({
-        "type": "text", "x": round(width*.08), "y": round(height*.83),
-        "text": title, "font_size": 44, "color": "navy",
-        "start_seconds": 4.45, "draw_seconds": .2,
-    })
+    # Scene headings are omitted; synchronized narration captions carry the words.
     elements.sort(key=lambda item: float(item.get("start_seconds", 0)))
     # Apply the script-specific composition offset to the full illustration group.
     for item in elements:
