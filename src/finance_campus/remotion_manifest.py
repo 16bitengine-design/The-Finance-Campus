@@ -58,7 +58,7 @@ def _camera_beats(
     """Create narration-paced reframing beats around the scene's authored visuals."""
     if not math.isfinite(interval_seconds) or not 1.0 <= interval_seconds <= 3.0:
         interval_seconds = 1.8
-    focus_types = {"person", "character", "wallet", "money_note", "savings_jar", "coin",
+    focus_types = {"wallet", "money_note", "savings_jar", "coin",
                    "house", "phone", "bank", "shield", "calendar", "chart", "basket"}
     candidates = []
     for action in actions:
@@ -142,6 +142,8 @@ def build_remotion_manifest(
         speech = float(scene.get("narration_audio_seconds", 0))
         if not math.isfinite(duration) or duration <= 0:
             raise ValueError(f"Scene {index} has invalid duration_seconds")
+        if duration > 3.0:
+            raise ValueError(f"Scene {index} exceeds the 3-second maximum")
         if not math.isfinite(speech) or speech <= 0 or speech > duration + 0.001:
             raise ValueError(f"Scene {index} has invalid narration_audio_seconds")
         elements = scene.get("elements")
