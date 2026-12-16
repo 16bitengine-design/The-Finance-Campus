@@ -58,6 +58,24 @@ def _sentence_groups(text: str, *, min_words: int = 12, max_words: int = 24) -> 
     return groups
 
 
+def _short_visual_groups(text: str, *, max_words: int = 6) -> list[str]:
+    """Split narration into compact, readable beats for scenes no longer than 3s."""
+    words = text.split()
+    groups: list[str] = []
+    current: list[str] = []
+    for word in words:
+        current.append(word)
+        if len(current) >= max_words or (len(current) >= 3 and re.search(r"[.!?]$", word)):
+            groups.append(" ".join(current))
+            current = []
+    if current:
+        if groups and len(current) <= 2:
+            groups[-1] += " " + " ".join(current)
+        else:
+            groups.append(" ".join(current))
+    return groups
+
+
 def _audio_array(value: Any) -> np.ndarray:
     if hasattr(value, "detach"):
         value = value.detach().cpu().numpy()
@@ -236,49 +254,63 @@ def synthesize_storyboard(
     transition_gap = round(transition_seconds * draw_fps) / draw_fps
     tail_gap = round(scene_tail_seconds * draw_fps) / draw_fps
 
-    for scene_index, scene in enumerate(storyboard["scenes"]):
+    visual_segments = [
+        (scene, group, beat_index)
+        for scene in storyboard["scenes"]
+        for beat_index, group in enumerate(_short_visual_groups(str(scene["narration"])))
+    ]
+    for scene_index, (scene, group, beat_index) in enumerate(visual_segments):
         scene_copy = dict(scene)
-        groups = _sentence_groups(str(scene["narration"]))
-        scene_parts: list[np.ndarray] = []
-        scene_offset = 0.0
-        for group in groups:
-            audio, word_timings = _synthesize_chunk_with_timestamps(pipeline, group, voice, speed)
-            duration = len(audio) / SAMPLE_RATE
-            scene_parts.append(audio)
-            if word_timings:
-                for caption_text, start, end in _group_timed_words(word_timings):
-                    captions.append(
-                        f"{cue_number}\n{_timestamp(timeline + scene_offset + start)} --> "
-                        f"{_timestamp(timeline + scene_offset + end)}\n"
-                        f"{_caption_lines(caption_text)}\n"
-                    )
-                    cue_number += 1
+        scene_copy["id"] = f"{scene.get('id', 'scene')}-beat-{beat_index + 1:02d}"
+        scene_copy["narration"] = group
+        scene_copy["elements"] = [dict(item) for item in scene.get("elements", [])]
+        for element in scene_copy["elements"]:
+            if element.get("type") in {"person", "character"}:
+                element.update({"start_seconds": 0.15, "draw_seconds": 0.01, "end_seconds": 1.95})
+                for key in ("motion", "interaction_animation", "walk_cycle", "idle_animation",
+                            "gesture_beats", "interaction_target", "story_interaction_target"):
+                    element.pop(key, None)
             else:
-                # Fallback remains phrase-level because inventing word timings
-                # would make karaoke highlighting inaccurate. The Remotion
-                # manifest gate rejects this fallback for karaoke renders.
+                element["start_seconds"] = min(float(element.get("start_seconds", 0)), 2.65)
+                if "end_seconds" in element:
+                    element["end_seconds"] = min(float(element["end_seconds"]), 2.85)
+
+        audio, word_timings = _synthesize_chunk_with_timestamps(pipeline, group, voice, speed)
+        speech_duration = len(audio) / SAMPLE_RATE
+        if speech_duration + tail_gap > 3.0:
+            raise RuntimeError(
+                f"Visual beat {scene_copy['id']} exceeds the 3-second scene limit "
+                f"({speech_duration + tail_gap:.2f}s); shorten this narration beat."
+            )
+        if word_timings:
+            for caption_text, start, end in _group_timed_words(word_timings):
                 captions.append(
-                    f"{cue_number}\n{_timestamp(timeline + scene_offset)} --> "
-                    f"{_timestamp(timeline + scene_offset + duration)}\n"
-                    f"{_caption_lines(group)}\n"
+                    f"{cue_number}\\n{_timestamp(timeline + start)} --> "
+                    f"{_timestamp(timeline + end)}\\n{_caption_lines(caption_text)}\\n"
                 )
                 cue_number += 1
-            scene_offset += duration
-        speech = np.concatenate(scene_parts)
-        speech_duration = len(speech) / SAMPLE_RATE
+        else:
+            captions.append(
+                f"{cue_number}\\n{_timestamp(timeline)} --> "
+                f"{_timestamp(timeline + speech_duration)}\\n{_caption_lines(group)}\\n"
+            )
+            cue_number += 1
+
         minimum_duration = float(scene.get("minimum_duration_seconds", 0.0))
         if not math.isfinite(minimum_duration) or minimum_duration < 0:
             raise ValueError(f"Scene {scene['id']} has invalid minimum_duration_seconds")
         visual_duration = math.ceil(max(speech_duration + tail_gap, minimum_duration) * draw_fps) / draw_fps
+        if visual_duration > 3.0:
+            raise RuntimeError(f"Visual beat {scene_copy['id']} exceeds the 3-second scene limit")
         actual_tail = max(0.0, visual_duration - speech_duration)
-        audio_parts.append(speech)
+        audio_parts.append(audio)
         if actual_tail:
             audio_parts.append(np.zeros(round(actual_tail * SAMPLE_RATE), dtype=np.float32))
         scene_copy["duration_seconds"] = visual_duration
         scene_copy["narration_audio_seconds"] = round(speech_duration, 3)
         updated["scenes"].append(scene_copy)
         timeline += visual_duration
-        if scene_index < len(storyboard["scenes"]) - 1 and transition_gap:
+        if scene_index < len(visual_segments) - 1 and transition_gap:
             audio_parts.append(np.zeros(round(transition_gap * SAMPLE_RATE), dtype=np.float32))
             timeline += transition_gap
 
