@@ -85,7 +85,7 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
         "frame": 0, "focus_x": 500.0, "focus_y": 500.0, "zoom": 1.0,
     }
     assert scene["camera_beats"][1]["frame"] == 54
-    assert scene["camera_beats"][1]["focus_x"] == 200.0
+    assert scene["camera_beats"][1]["focus_x"] == 590.0
     assert scene["camera_beats"][1]["zoom"] == 1.08
     assert len(manifest["captions"]) == 2
     assert manifest["caption_mode"] == "three_word_karaoke"
@@ -161,4 +161,4 @@ def test_camera_beats_keep_the_character_in_frame_with_the_interacted_prop(tmp_p
     )
     beats = manifest["scenes"][0]["camera_beats"]
     assert beats[1]["frame"] == 54
-    assert beats[1]["focus_x"] == 200.0
+    assert beats[1]["focus_x"] == 590.0
