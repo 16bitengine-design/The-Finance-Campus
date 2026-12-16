@@ -13,8 +13,8 @@ def test_manifest_converts_visual_action_end_seconds_to_frames(tmp_path):
         "canvas": {"width": 1000, "height": 1778},
         "scenes": [{
             "id": "beat",
-            "duration_seconds": 4,
-            "narration_audio_seconds": 3,
+            "duration_seconds": 3,
+            "narration_audio_seconds": 2.8,
             "elements": [
                 {"type": "wallet", "x": 10, "y": 20, "start_seconds": 0.5,
                  "draw_seconds": 0.2, "end_seconds": 2.5},
