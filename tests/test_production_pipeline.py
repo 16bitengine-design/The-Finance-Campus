@@ -22,7 +22,7 @@ def test_production_pipeline_runs_all_stages_and_fails_closed(monkeypatch, tmp_p
         updated = {**storyboard, "scenes": []}
         for scene in storyboard["scenes"]:
             item = dict(scene)
-            item["duration_seconds"] = 8
+            item["duration_seconds"] = 3
             item["narration_audio_seconds"] = 0.5
             updated["scenes"].append(item)
         timed.write_text(json.dumps(updated), encoding="utf-8")
