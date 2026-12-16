@@ -285,14 +285,14 @@ def synthesize_storyboard(
         if word_timings:
             for caption_text, start, end in _group_timed_words(word_timings):
                 captions.append(
-                    f"{cue_number}\\n{_timestamp(timeline + start)} --> "
-                    f"{_timestamp(timeline + end)}\\n{_caption_lines(caption_text)}\\n"
+                    f"{cue_number}\n{_timestamp(timeline + start)} --> "
+                    f"{_timestamp(timeline + end)}\n{_caption_lines(caption_text)}\n"
                 )
                 cue_number += 1
         else:
             captions.append(
-                f"{cue_number}\\n{_timestamp(timeline)} --> "
-                f"{_timestamp(timeline + speech_duration)}\\n{_caption_lines(group)}\\n"
+                f"{cue_number}\n{_timestamp(timeline)} --> "
+                f"{_timestamp(timeline + speech_duration)}\n{_caption_lines(group)}\n"
             )
             cue_number += 1
 
