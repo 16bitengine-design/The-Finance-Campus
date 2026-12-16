@@ -203,8 +203,6 @@ def _character_is_needed(text: str, section: str) -> bool:
         "confident", "confidence", "proud", "excited", "frustrated", "anxious",
         "embarrassed", "disappointed", "tempted", "temptation",
     )
-    if section in {"escalating_real_world_stakes", "hopeful_and_realistic_possibility"}:
-        return True
     value = text.casefold()
     return any(re.search(rf"\b{re.escape(cue)}\b", value) for cue in cues)
 
@@ -276,6 +274,8 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     shift_y = (((variation >> 4) % 5) - 2) * height * .009
     accent = ("navy", "teal", "yellow")[variation % 3]
     person = _element("person", width * .08, height * .18, height * .34, height * .65, accent, .15)
+    person["draw_seconds"] = .01
+    person["end_seconds"] = 1.95
     # Original recurring Finance Campus guide; deliberately distinct from the
     # reference video's mascot and built from our own vector shapes in Remotion.
     person["character_id"] = "finance-campus-guide"
@@ -292,9 +292,7 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
         "practical_action_viewers_can_take": ("determined", "determined"),
         "empowering_close": ("celebrating", "calm"),
     }
-    person["pose"], person["expression"] = character_direction.get(
-        section, ("neutral", "calm"),
-    )
+    person["pose"], person["expression"] = ("worried", "worried")
     paycheck = _element("money_note", width * .44, height * .40, width * .22, height * .16, "teal", .75)
     wallet = _element("wallet", width * .70, height * .57, width * .20, height * .13, "navy", 1.55)
     jar = _element("savings_jar", width * .44, height * .50, width * .22, height * .20, "teal", 1.75)
@@ -416,159 +414,10 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     # shop, bank, office, home and street environments in the first production render.
 
 
-    # Give the protagonist a specific physical relationship with the key prop.
-    # Targets are expressed in storyboard canvas coordinates and are consumed by
-    # the renderer when drawing the character's arm and hand.
-    interaction_targets = {
-        "relatable_financial_problem": ("receives_paycheck", width * .44, height * .48),
-        "escalating_real_world_stakes": ("reaches_for_bill", width * .44, height * .635),
-        "clear_explanation_of_why_it_matters": ("moves_money_to_savings", width * .44, height * .58),
-        "hopeful_and_realistic_possibility": ("reaches_savings_jar", width * .44, height * .58),
-        "practical_action_viewers_can_take": ("deposits_money", width * .44, height * .46),
-        "empowering_close": ("protects_savings", width * .44, height * .56),
-    }
-    interaction, target_x, target_y = interaction_targets.get(
-        section, ("neutral", width * .5, height * .5),
-    )
-    person["interaction"] = interaction
-    # Preserve the authored narrative intent separately from the character's
-    # physical hand anchor. The renderer uses the hand anchor for choreography;
-    # the final layout uses the story target to choose the most relevant prop.
-    person["story_interaction_target"] = {
-        "x": round(target_x + shift_x),
-        "y": round(target_y + shift_y),
-    }
-    person["interaction_target"] = {
-        "x": round(float(person["x"]) + float(person["width"]) * .92),
-        "y": round(float(person["y"]) + float(person["height"]) * .58),
-    }
-    # The guide performs several distinct, timed actions during each scene;
-    # this replaces the old single reach that left long stretches visually idle.
-
-    gesture_props = [
-        item for item in elements
-        if item is not person and item.get("type") in {
-            "wallet", "money_note", "savings_jar", "coin", "house", "bank",
-            "phone", "shield", "calendar", "chart", "basket",
-        }
-    ]
-    gesture_props.sort(key=lambda item: (
-        (float(item.get("x", 0)) + float(item.get("width", 0)) / 2 - target_x) ** 2
-        + (float(item.get("y", 0)) + float(item.get("height", 0)) / 2 - target_y) ** 2
-    ))
-    if gesture_props:
-        for beat_index, gesture_start in enumerate((0.95, 2.65, 4.45)):
-            prop = gesture_props[min(beat_index, len(gesture_props) - 1)]
-            person.setdefault("gesture_beats", []).append({
-                "start_seconds": gesture_start,
-                "peak_seconds": gesture_start + 0.32,
-                "return_start_seconds": gesture_start + 0.58,
-                "end_seconds": gesture_start + 0.92,
-                "target_x": round(float(prop.get("x", 0)) + float(prop.get("width", 0)) / 2),
-                "target_y": round(float(prop.get("y", 0)) + float(prop.get("height", 0)) / 2),
-                "gesture": "point" if prop.get("type") in {"chart", "phone", "calendar", "bank"} else "reach",
-            })
-    if section in {"hopeful_and_realistic_possibility", "practical_action_viewers_can_take"}:
-        walk_from_x = round(person["x"])
-        person["motion"] = {
-            "from_x": walk_from_x,
-            "from_y": round(person["y"]),
-            "to_x": round(walk_from_x + width * .07),
-            "to_y": round(person["y"]),
-            "start_seconds": .35,
-            "end_seconds": 2.25,
-            "easing": "ease_in_out",
-        }
-        person["walk_cycle"] = {
-            "start_seconds": .8,
-            "end_seconds": 2.4,
-            "cycle_seconds": .52,
-            "stride": .075,
-        }
-
-    # Every scene gives the guide a visible, purposeful body movement.
-    # This is layered with the reach/gesture beats so the character does not
-    # remain a static cut-out while only props and captions change.
-    if "motion" not in person:
-        person["motion"] = {
-            "from_x": round(person["x"]),
-            "from_y": round(person["y"]),
-            "to_x": round(person["x"] + width * .025),
-            "to_y": round(person["y"]),
-            "start_seconds": .35,
-            "end_seconds": 2.25,
-            "easing": "ease_in_out",
-        }
-        person["walk_cycle"] = {
-            "start_seconds": .45,
-            "end_seconds": 1.75,
-            "cycle_seconds": .48,
-            "stride": .065,
-        }
-
-    # Add a supporting actor only when the narration describes social influence
-    # or another person's behaviour; otherwise keep the scene focused.
-    social_cues = (
-        "friend", "friends", "family", "people", "everyone", "others",
-        "social", "comparison", "pressure", "partner", "children",
-        "colleague", "colleagues", "employer", "boss",
-    )
-    if _character_is_needed(text, section) and any(term in text.casefold() for term in social_cues):
-        supporting = _element(
-            "person", width * .68, height * .28, height * .20, height * .38,
-            "yellow", .55,
-        )
-        supporting["character_id"] = "finance-campus-supporting-character"
-        supporting["skin_tone"] = "#6F4938"
-        supporting["hair_color"] = "#4A3026"
-        supporting["outfit_color"] = "#FFFFFF"
-        supporting["trouser_color"] = "#243E68"
-        supporting["visible"] = _character_is_needed(text, section)
-        supporting["pose"] = "concerned"
-        supporting["expression"] = "worried"
-        # Give the second character an active role in the scene: they lean into
-        # the shared decision, gesture toward the same story prop, then settle.
-        shared_target_x = round(width * .56 + shift_x)
-        shared_target_y = round(height * .55 + shift_y)
-        supporting["interaction"] = "responds_to_shared_decision"
-        supporting["interaction_target"] = {
-            "x": shared_target_x,
-            "y": shared_target_y,
-        }
-        supporting["interaction_animation"] = {
-            "from_x": round(supporting["x"] + supporting["width"]),
-            "from_y": round(supporting["y"] + supporting["height"] * .32),
-            "start_seconds": 2.25,
-            "end_seconds": 3.15,
-            "return_start_seconds": 3.45,
-            "return_end_seconds": 4.15,
-            "easing": "ease_out",
-        }
-        supporting["gesture_beats"] = [{
-            "start_seconds": 4.45,
-            "peak_seconds": 4.9,
-            "return_start_seconds": 5.1,
-            "end_seconds": 5.55,
-            "target_x": shared_target_x,
-            "target_y": shared_target_y,
-            "gesture": "point",
-        }]
-        supporting["motion"] = {
-            "from_x": round(supporting["x"]),
-            "from_y": round(supporting["y"]),
-            "to_x": round(supporting["x"] - width * .018),
-            "to_y": round(supporting["y"]),
-            "start_seconds": .8,
-            "end_seconds": 1.8,
-            "easing": "ease_in_out",
-        }
-        supporting["walk_cycle"] = {
-            "start_seconds": .8,
-            "end_seconds": 1.8,
-            "cycle_seconds": .5,
-            "stride": .05,
-        }
-        elements.append(supporting)
+    # The guide is a still emotional cue, not an acting character.
+    for key in ("motion", "walk_cycle", "interaction_target", "story_interaction_target",
+                "interaction_animation", "gesture_beats", "idle_animation"):
+        person.pop(key, None)
 
     # Scene headings are omitted; synchronized narration captions carry the words.
     _add_subject_visuals(elements, text, width, height)
@@ -631,12 +480,12 @@ def build_storyboard(
         scenes.append({
             "visual_style": "bright_2d_cartoon_explainer",
             "palette": ["sky_blue", "lavender", "navy", "teal", "coral", "yellow", "cream", "white", "ink"],
-            "character_performance_required": True,
+            "character_performance_required": False,
             "narration_synchronized_action_required": True,
             "id": section.replace("_", "-"),
             "narration": narration,
-            "duration_seconds": 5.0,
-            "minimum_duration_seconds": 5.0,
+            "duration_seconds": 3.0,
+            "minimum_duration_seconds": 0.0,
             "visual_intent": visual_relationship,
             "environment": _environment_for(narration, section),
             "visual_objects": list(visual_objects),
