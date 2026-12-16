@@ -200,7 +200,7 @@ def _character_is_needed(text: str, section: str) -> bool:
         "worried", "worry", "fear", "afraid", "stress", "stressed", "pressure",
         "overwhelmed", "struggle", "struggling", "confused", "confusion",
         "surprised", "shock", "regret", "relief", "relieved", "hope", "hopeful",
-        "confident", "confidence", "proud", "excited", "frustrated", "anxious",
+        "confident", "confidence", "proud", "excited", "happy", "joy", "frustrated", "anxious",
         "embarrassed", "disappointed", "tempted", "temptation",
     )
     value = text.casefold()
@@ -284,15 +284,17 @@ def _scene_elements(text: str, section: str, title: str, width: int, height: int
     person["outfit_color"] = "#FFFFFF"
     person["trouser_color"] = "#243E68"
     person["visible"] = _character_is_needed(text, section)
-    character_direction = {
-        "relatable_financial_problem": ("worried", "worried"),
-        "escalating_real_world_stakes": ("overwhelmed", "overwhelmed"),
-        "clear_explanation_of_why_it_matters": ("thinking", "calm"),
-        "hopeful_and_realistic_possibility": ("reaching", "calm"),
-        "practical_action_viewers_can_take": ("determined", "determined"),
-        "empowering_close": ("celebrating", "calm"),
-    }
-    person["pose"], person["expression"] = ("worried", "worried")
+    emotional_cues = (
+        (("stress", "stressed", "pressure", "overwhelmed", "struggling", "anxious", "fear"), ("worried", "worried")),
+        (("disappointed", "regret", "loss", "failed", "failure"), ("disappointed", "disappointed")),
+        (("confused", "wonder", "wondering", "uncertain", "question", "think"), ("thinking", "thinking")),
+        (("happy", "joy", "celebrate", "success", "proud", "relieved", "hopeful"), ("happy", "happy")),
+        (("surprised", "shock", "unexpected"), ("surprised", "surprised")),
+    )
+    person["pose"], person["expression"] = next(
+        (pose for cues, pose in emotional_cues if any(cue in text.casefold() for cue in cues)),
+        ("neutral", "calm"),
+    )
     paycheck = _element("money_note", width * .44, height * .40, width * .22, height * .16, "teal", .75)
     wallet = _element("wallet", width * .70, height * .57, width * .20, height * .13, "navy", 1.55)
     jar = _element("savings_jar", width * .44, height * .50, width * .22, height * .20, "teal", 1.75)
