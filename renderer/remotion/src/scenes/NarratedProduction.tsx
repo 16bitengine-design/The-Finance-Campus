@@ -312,6 +312,7 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const start = action.start_frame ?? 0;
   const duration = action.draw_frames ?? 16;
   const reveal = interpolate(frame, [start, start + duration], [0, 1], clamp);
+  if (frame < start) return null;
   const lifetime = action.end_frame === undefined ? 1 : interpolate(frame, [Math.max(start, action.end_frame - 4), action.end_frame], [1, 0], clamp);
   if (action.end_frame !== undefined && frame >= action.end_frame) return null;
   const pop = interpolate(
