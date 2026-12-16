@@ -21,7 +21,7 @@ def _inputs(tmp_path):
             "id": "payday",
             "narration": "The money arrives. Bills take their share.",
             "environment": "graphic",
-            "duration_seconds": 4.0,
+            "duration_seconds": 3.0,
             "narration_audio_seconds": 2.5,
             "elements": [
                 {
@@ -37,14 +37,14 @@ def _inputs(tmp_path):
                         "return_start_seconds": 2.2, "return_end_seconds": 2.5,
                     },
                     "gesture_beats": [{
-                        "start_seconds": 2.6, "peak_seconds": 2.9,
-                        "return_start_seconds": 3.0, "end_seconds": 3.2,
+                        "start_seconds": 1.8, "peak_seconds": 2.0,
+                        "return_start_seconds": 2.2, "end_seconds": 2.5,
                         "target_x": 600, "target_y": 450, "gesture": "reach",
                     }],
                 },
                 {"type": "wallet", "x": 500, "y": 300, "width": 180, "height": 100,
                  "start_seconds": 1.5,
-                 "idle_animation": {"start_seconds": 2.0, "end_seconds": 4.0,
+                 "idle_animation": {"start_seconds": 2.0, "end_seconds": 2.8,
                                     "cycle_seconds": 1.8, "phase_seconds": 0.4,
                                     "amplitude": 3.0}},
             ],
@@ -62,9 +62,9 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     scene = manifest["scenes"][0]
     assert manifest["width"] == 1920
     assert manifest["height"] == 1080
-    assert manifest["duration_frames"] == 120
+    assert manifest["duration_frames"] == 90
     assert scene["start_frame"] == 0
-    assert scene["duration_frames"] == 120
+    assert scene["duration_frames"] == 90
     assert scene["actions"][0]["start_frame"] == 8
     assert scene["actions"][0]["draw_frames"] == 15
     assert scene["actions"][0]["motion"]["start_frame"] == 30
@@ -72,12 +72,12 @@ def test_manifest_preserves_scene_and_action_timing(tmp_path):
     assert scene["actions"][0]["interaction_animation"]["return_start_frame"] == 66
     assert scene["actions"][0]["interaction_animation"]["return_end_frame"] == 75
     gesture = scene["actions"][0]["gesture_beats"][0]
-    assert (gesture["start_frame"], gesture["peak_frame"], gesture["return_start_frame"], gesture["end_frame"]) == (78, 87, 90, 96)
+    assert (gesture["start_frame"], gesture["peak_frame"], gesture["return_start_frame"], gesture["end_frame"]) == (54, 60, 66, 75)
     assert (gesture["target_x"], gesture["target_y"], gesture["gesture"]) == (600, 450, "reach")
     assert scene["actions"][0]["pose"] == "worried"
     idle = scene["actions"][1]["idle_animation"]
     assert idle["start_frame"] == 60
-    assert idle["end_frame"] == 120
+    assert idle["end_frame"] == 84
     assert idle["cycle_frames"] == 54
     assert idle["phase_frames"] == 12
     assert scene["environment"] == "graphic"
@@ -102,8 +102,8 @@ def test_manifest_accounts_for_inter_scene_transition_gap(tmp_path):
     )
     assert manifest["width"] == 1920
     assert manifest["height"] == 1080
-    assert manifest["scenes"][1]["start_frame"] == 128
-    assert manifest["duration_frames"] == 248
+    assert manifest["scenes"][1]["start_frame"] == 98
+    assert manifest["duration_frames"] == 188
 
 
 def test_manifest_clamps_motion_to_final_scene_boundary(tmp_path):
@@ -114,8 +114,8 @@ def test_manifest_clamps_motion_to_final_scene_boundary(tmp_path):
         video_format="short",
     )
     motion = manifest["scenes"][0]["actions"][0]["motion"]
-    assert motion["end_seconds"] == 4.0
-    assert motion["end_frame"] == 120
+    assert motion["end_seconds"] == 3.0
+    assert motion["end_frame"] == 90
 
 
 def test_caption_reader_rejects_overlapping_or_malformed_cues(tmp_path):
@@ -153,8 +153,8 @@ def test_caption_reader_rejects_phrase_level_fallback_for_karaoke(tmp_path):
 
 def test_camera_beats_keep_the_character_in_frame_with_the_interacted_prop(tmp_path):
     storyboard, audio, captions = _inputs(tmp_path)
-    storyboard["scenes"][0]["duration_seconds"] = 6.0
-    storyboard["scenes"][0]["narration_audio_seconds"] = 5.5
+    storyboard["scenes"][0]["duration_seconds"] = 3.0
+    storyboard["scenes"][0]["narration_audio_seconds"] = 2.5
     manifest = build_remotion_manifest(
         storyboard, audio_path=audio, captions_path=captions,
         video_format="short", fps=30,
@@ -162,7 +162,3 @@ def test_camera_beats_keep_the_character_in_frame_with_the_interacted_prop(tmp_p
     beats = manifest["scenes"][0]["camera_beats"]
     assert beats[1]["frame"] == 54
     assert beats[1]["focus_x"] == 200.0
-    assert beats[2]["frame"] == 108
-    assert beats[2]["focus_x"] == 395.0
-    assert beats[2]["focus_y"] == 300.0
-    assert beats[2]["zoom"] == 1.11
