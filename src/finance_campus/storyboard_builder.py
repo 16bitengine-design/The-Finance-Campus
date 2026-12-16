@@ -107,24 +107,6 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         (.25, .48), (.63, .48),
         (.25, .72), (.63, .72),
     ]
-    if actors:
-        # Reserve the first interaction prop beside the guide's reaching hand.
-        # The remaining props use the general collision-free grid.
-        guide = actors[0]
-        guide_x = float(guide.get("x", 0))
-        guide_y = float(guide.get("y", 0))
-        guide_w = float(guide.get("width", 0))
-        guide_h = float(guide.get("height", 0))
-        adjacent_x = min(width * .78, guide_x + guide_w * .82)
-        adjacent_y = min(height * .78, guide_y + guide_h * .30)
-        slots = [(adjacent_x / width, adjacent_y / height), *slots]
-    occupied: list[tuple[float, float, float, float]] = []
-    for actor in actors:
-        ax, ay = float(actor.get("x", 0)), float(actor.get("y", 0))
-        # Reserve the guide's extended arm and hand as part of the actor footprint.
-        aw, ah = float(actor.get("width", 0)) * 1.45, float(actor.get("height", 0))
-        occupied.append((ax, ay, ax + aw, ay + ah))
-
     # Preserve narrative order, but assign each prop a separate safe slot.
     for prop in props:
         if prop.get("subject_card"):
