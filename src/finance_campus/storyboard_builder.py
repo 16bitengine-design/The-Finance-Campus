@@ -92,7 +92,6 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
     are fitted into explicit slots to prevent money objects, furniture props and
     characters from being piled on top of one another.
     """
-    actors = [item for item in elements if item.get("type") in {"person", "character"} and item.get("visible", True)]
     props = [
         item for item in elements
         if item.get("type") in {
