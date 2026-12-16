@@ -51,147 +51,84 @@ const colors: Record<string, string> = {
 };
 const colorOf = (name?: string, fallback = YELLOW) => colors[name ?? ""] ?? fallback;
 
-const Character: React.FC<{ action: Action; frame: number; progress: number }> = ({ action, frame, progress }) => {
+const Character: React.FC<{ action: Action; frame: number; progress: number }> = ({ action, progress }) => {
   if (action.visible === false) return null;
   const x = action.x ?? 100, y = action.y ?? 100;
   const width = action.width ?? 240, height = action.height ?? 440;
-  const local = Math.max(0, frame - (action.start_frame ?? 0));
-  const idle = action.idle_animation;
-  const idleFrame = idle ? Math.max(0, frame - idle.start_frame + (idle.phase_frames ?? 0)) : 0;
-  const idleActive = Boolean(idle && frame >= idle.start_frame && frame <= idle.end_frame);
-  const idleBob = idleActive && idle ? Math.sin((idleFrame / Math.max(1, idle.cycle_frames)) * Math.PI * 2) * (idle.amplitude ?? 5) : 0;
-  const bob = Math.sin(local / 8) * 2 + idleBob;
-  const characterMotion = action.motion;
-  const motionProgress = characterMotion
-    ? interpolate(frame, [characterMotion.start_frame, characterMotion.end_frame], [0, 1], clamp)
-    : 0;
-  const characterX = characterMotion
-    ? characterMotion.from_x + (characterMotion.to_x - characterMotion.from_x) * motionProgress
-    : x;
-  const characterY = characterMotion
-    ? characterMotion.from_y + (characterMotion.to_y - characterMotion.from_y) * motionProgress
-    : y;
-  const walk = action.walk_cycle
-    ? interpolate(frame, [action.walk_cycle.start_frame, action.walk_cycle.end_frame], [0, 1], clamp)
-    : 0;
-  const walking = Boolean(action.walk_cycle) && frame >= (action.walk_cycle?.start_frame ?? Infinity) &&
-    frame <= (action.walk_cycle?.end_frame ?? -Infinity);
-  const legSwing = walking ? Math.sin(walk * Math.PI * 2 * 2) * 13 : 0;
-  const outfit = action.outfit_color ?? "#FFFFFF";
-  const trousers = action.trouser_color ?? "#243E68";
-  const skin = action.skin_tone ?? "#9B8174";
-  const hair = action.hair_color ?? "#463C37";
-  const hairStyle = action.hair_style ?? "short";
-  const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(action.pose ?? "") ||
-    ["worried", "concerned", "anxious"].includes(action.expression ?? "");
-  const happy = ["relieved", "determined", "celebrating", "confident"].includes(action.pose ?? "");
-  const thinking = ["thinking", "confused"].includes(action.pose ?? "") || action.expression === "thinking";
-  const shocked = ["surprised", "shocked", "overwhelmed"].includes(action.pose ?? "") || action.expression === "surprised";
-  const determined = ["determined", "confident"].includes(action.pose ?? "") || action.expression === "determined";
-  const mouthPath = worried ? "M88 164 Q110 145 132 164"
-    : shocked ? "M100 151 Q110 174 120 151"
-    : thinking ? "M94 163 Q110 157 126 163"
-    : happy ? "M82 151 Q110 187 138 151"
-    : determined ? "M91 160 H129"
-    : "M91 163 Q110 170 129 163";
-  const browPath = worried ? "M66 101 Q82 87 98 101 M123 101 Q140 87 155 101"
-    : shocked ? "M66 91 Q82 78 98 91 M123 91 Q140 78 155 91"
-    : determined ? "M66 102 L98 96 M123 96 L155 102"
-    : thinking ? "M66 99 Q82 94 98 101 M123 101 Q140 94 155 99"
-    : "M66 100 Q82 108 98 100 M123 100 Q140 108 155 100";
-  const target = action.interaction_target;
-  const activeGesture = action.gesture_beats?.find(
-    (beat) => frame >= beat.start_frame && frame <= beat.end_frame,
-  );
-  const gestureTarget = activeGesture
-    ? { x: activeGesture.target_x, y: activeGesture.target_y }
-    : target;
-  const interaction = action.interaction_animation;
-  const reachProgress = activeGesture
-    ? interpolate(frame, [activeGesture.start_frame, activeGesture.peak_frame,
-        activeGesture.return_start_frame, activeGesture.end_frame], [0, 1, 1, 0], clamp)
-    : interaction
-      ? interaction.return_start_frame !== undefined && interaction.return_end_frame !== undefined
-        ? interpolate(frame, [interaction.start_frame, interaction.end_frame,
-            interaction.return_start_frame, interaction.return_end_frame], [0, 1, 1, 0], clamp)
-        : interpolate(frame, [interaction.start_frame, interaction.end_frame], [0, 1], clamp)
-      : 0;
-  const reaching = Boolean((gestureTarget && (activeGesture || interaction))) ||
-    ["reaching", "receives_paycheck", "reaches_for_bill", "moves_money_to_savings", "deposits_money"].includes(action.pose ?? action.interaction ?? "");
-  const targetIsRight = !gestureTarget || gestureTarget.x >= characterX + width * 0.5;
-  const restHandX = targetIsRight ? 166 : 50;
-  const handX = gestureTarget
-    ? restHandX + (((gestureTarget.x - characterX) / width * 220) - restHandX) * reachProgress
-    : (reaching ? 205 : 190);
-  const handY = gestureTarget
-    ? 300 + (((gestureTarget.y - characterY) / height * 420) - 300) * reachProgress
-    : (reaching ? 245 : 300);
-  const clampedHandX = Math.max(18, Math.min(245, handX));
-  const clampedHandY = Math.max(70, Math.min(355, handY));
-  const leftHandX = reaching && !targetIsRight ? clampedHandX : 50;
-  const leftHandY = reaching && !targetIsRight ? clampedHandY : 300;
-  const rightHandX = reaching && targetIsRight ? clampedHandX : 166;
-  const rightHandY = reaching && targetIsRight ? clampedHandY : 300;
-  // A small forward lean makes the reach read as a whole-body decision,
-  // rather than an isolated arm twitch on an otherwise frozen character.
-  const leanAngle = reaching ? -4.5 * reachProgress : 0;
+  const skin = action.skin_tone ?? "#965F45";
+  const hair = action.hair_color ?? "#30221E";
+  const pose = action.pose ?? action.expression ?? "neutral";
+  const worried = ["worried", "overwhelmed", "concerned", "anxious"].includes(pose);
+  const disappointed = ["disappointed", "sad", "regret"].includes(pose);
+  const happy = ["happy", "joy", "relieved", "celebrating", "confident"].includes(pose);
+  const thinking = ["thinking", "confused", "wondering", "curious"].includes(pose);
+  const surprised = ["surprised", "shocked"].includes(pose);
+  const brow = worried
+    ? "M61 101 Q79 78 99 99 M121 99 Q142 78 160 101"
+    : disappointed
+      ? "M61 105 Q79 116 99 105 M121 105 Q142 116 160 105"
+      : surprised
+        ? "M61 88 Q80 75 99 88 M121 88 Q142 75 160 88"
+        : thinking
+          ? "M61 101 Q80 92 99 100 M121 100 Q142 92 160 101"
+          : happy
+            ? "M61 103 Q80 111 99 101 M121 101 Q142 111 160 103"
+            : "M61 103 Q80 106 99 103 M121 103 Q142 106 160 103";
+  const mouth = worried
+    ? "M84 169 Q110 145 136 169"
+    : disappointed
+      ? "M84 171 Q110 151 136 171"
+      : surprised
+        ? "M98 155 Q110 185 122 155"
+        : thinking
+          ? "M94 166 Q110 159 126 166"
+          : happy
+            ? "M78 153 Q110 194 142 153"
+            : "M88 164 Q110 173 132 164";
   return (
-    <g transform={`translate(${characterX} ${characterY + bob}) scale(${width / 220} ${height / 420}) rotate(${leanAngle} 110 220)`} opacity={progress} style={{ filter: "saturate(.72)" }}>
-      <ellipse cx="110" cy="407" rx="77" ry="10" fill={INK} opacity=".11"/>
-      {/* legs and bright trainers */}
-      <path d={`M82 300 Q78 344 ${80-legSwing} 390 L${104-legSwing} 390 L119 326 L132 390 L${157+legSwing} 390 L151 300Z`}
-        fill={trousers} stroke={INK} strokeWidth="4.5" strokeLinejoin="round"/>
-      <path d={`M${80-legSwing} 386 Q61 390 58 404 Q61 416 105 414 L111 405 L104 390Z`}
-        fill={WHITE} stroke={INK} strokeWidth="7"/>
-      <path d={`M${132+legSwing} 386 Q153 390 158 404 Q156 416 174 414 L178 405 L157 390Z`}
-        fill={WHITE} stroke={INK} strokeWidth="7"/>
-      <path d="M70 405 H104 M145 405 H171" stroke={CORAL} strokeWidth="4" strokeLinecap="round"/>
-      {/* torso, shirt and jacket */}
-      <path d="M68 190 Q110 172 152 190 L166 307 Q110 329 54 307Z"
-        fill={outfit} stroke={INK} strokeWidth="3.5" strokeLinejoin="round"/>
-      <path d="M93 190 L110 225 L127 190 L133 309 L87 309Z" fill={CREAM} stroke={INK} strokeWidth="5"/>
-      <path d="M109 225 L109 300" stroke={CORAL} strokeWidth="5"/>
-      {/* arms with animated gesture/reach */}
-      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)}`}
-        fill="none" stroke={outfit} strokeWidth="18" strokeLinecap="round"/>
-      <path d={`M152 211 Q184 231 179 273 L${Math.min(250, rightHandX)} ${Math.min(365, rightHandY)}`}
-        fill="none" stroke={outfit} strokeWidth="24" strokeLinecap="round"/>
-      <path d={`M68 211 Q38 230 43 274 L${Math.max(10, leftHandX)} ${Math.min(365, leftHandY)} M152 211 Q184 231 179 273 L${Math.min(215, rightHandX)} ${Math.min(365, rightHandY)}`}
-        fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
-      <circle cx={leftHandX} cy={leftHandY} r="15" fill={skin} stroke={INK} strokeWidth="6"/>
-      <circle cx={rightHandX} cy={rightHandY} r="14" fill={skin} stroke={INK} strokeWidth="6"/>
-      {/* neck and oversized expressive face */}
-      <rect x="94" y="160" width="32" height="44" rx="12" fill={skin} stroke={INK} strokeWidth="6"/>
-      <circle cx="110" cy="111" r="78" fill={skin} stroke={INK} strokeWidth="8"/>
-      {hairStyle === "afro" ? (
-        <path d="M27 112 Q10 66 42 42 Q55 8 91 26 Q123 2 151 28 Q190 21 195 65 Q210 88 190 117 Q164 69 132 73 Q91 52 55 92Z"
-          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
-      ) : hairStyle === "bun" ? (
-        <g><circle cx="163" cy="38" r="27" fill={hair} stroke={INK} strokeWidth="7"/>
-          <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
-            fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/></g>
-      ) : hairStyle === "headwrap" ? (
-        <g><path d="M29 108 Q33 30 110 30 Q186 30 191 108 Q160 72 110 72 Q62 72 29 108Z"
-          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
-          <path d="M35 77 Q110 12 185 77 L177 91 Q110 44 43 91Z" fill={CORAL} stroke={INK} strokeWidth="6"/></g>
+    <g transform={`translate(${x} ${y}) scale(${width / 220} ${height / 420})`} opacity={progress}
+      style={{ filter: "drop-shadow(0 8px 5px rgba(24,42,62,.18))" }}>
+      {/* Still, full-body guide with a larger readable face and clean silhouette. */}
+      <ellipse cx="110" cy="407" rx="70" ry="9" fill={INK} opacity=".12"/>
+      <path d="M78 292 L75 385 Q75 397 91 397 L106 397 L115 326 L128 397 L150 397 Q164 397 160 382 L145 292Z"
+        fill={NAVY} stroke={INK} strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M76 383 Q56 390 57 405 Q60 416 109 414 L111 405 L106 391Z"
+        fill={WHITE} stroke={INK} strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M129 391 L130 405 Q133 416 178 414 Q181 400 159 390Z"
+        fill={WHITE} stroke={INK} strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M72 203 Q110 183 148 203 L162 303 Q110 322 58 303Z"
+        fill={WHITE} stroke={INK} strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M91 199 L110 226 L129 199" fill="none" stroke="#D9E4EC" strokeWidth="6" strokeLinejoin="round"/>
+      <path d="M110 226 V297" stroke="#D9E4EC" strokeWidth="4"/>
+      <path d="M71 214 Q42 233 47 282 L56 304" fill="none" stroke={INK} strokeWidth="22" strokeLinecap="round"/>
+      <path d="M149 214 Q178 233 173 282 L164 304" fill="none" stroke={INK} strokeWidth="22" strokeLinecap="round"/>
+      <path d="M71 214 Q42 233 47 282 L56 304" fill="none" stroke={WHITE} strokeWidth="15" strokeLinecap="round"/>
+      <path d="M149 214 Q178 233 173 282 L164 304" fill="none" stroke={WHITE} strokeWidth="15" strokeLinecap="round"/>
+      <circle cx="56" cy="305" r="12" fill={skin} stroke={INK} strokeWidth="5"/>
+      <circle cx="164" cy="305" r="12" fill={skin} stroke={INK} strokeWidth="5"/>
+      <rect x="96" y="166" width="28" height="42" rx="12" fill={skin} stroke={INK} strokeWidth="5"/>
+      <ellipse cx="110" cy="111" rx="79" ry="83" fill={skin} stroke={INK} strokeWidth="7"/>
+      <path d="M31 111 Q29 37 91 27 Q151 9 184 56 Q196 77 189 116 Q170 78 141 74 Q103 50 67 84 Q48 96 31 111Z"
+        fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+      <path d="M45 73 Q65 35 104 42 M113 39 Q151 33 171 65" fill="none" stroke="#5A4034" strokeWidth="5" strokeLinecap="round"/>
+      <path d={brow} fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
+      {surprised ? (
+        <g><ellipse cx="81" cy="126" rx="11" ry="15" fill={WHITE} stroke={INK} strokeWidth="3"/>
+          <ellipse cx="139" cy="126" rx="11" ry="15" fill={WHITE} stroke={INK} strokeWidth="3"/></g>
       ) : (
-        <path d="M34 106 Q35 30 109 30 Q180 30 188 105 Q164 68 133 72 Q92 52 56 91Z"
-          fill={hair} stroke={INK} strokeWidth="7" strokeLinejoin="round"/>
+        <g><ellipse cx="82" cy="127" rx="9" ry="12" fill={WHITE} stroke={INK} strokeWidth="3"/>
+          <ellipse cx="138" cy="127" rx="9" ry="12" fill={WHITE} stroke={INK} strokeWidth="3"/></g>
       )}
-      {action.accessory === "glasses" && <g fill="none" stroke={INK} strokeWidth="6">
-        <rect x="59" y="111" width="48" height="34" rx="12"/>
-        <rect x="115" y="111" width="48" height="34" rx="12"/>
-        <path d="M107 126 H115 M59 123 L45 118 M163 123 L177 118"/>
+      <circle cx={thinking ? 87 : 84} cy="128" r="4.5" fill={INK}/>
+      <circle cx={thinking ? 143 : 136} cy="128" r="4.5" fill={INK}/>
+      <path d={mouth} fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round"/>
+      {worried && <path d="M49 82 Q43 93 48 101 M171 82 Q177 93 172 101" fill="none" stroke="#6AAFD0" strokeWidth="5" strokeLinecap="round"/>}
+      {happy && <path d="M20 75 L9 62 M200 75 L211 62 M21 135 L8 139 M199 135 L212 139" stroke="#F3B93F" strokeWidth="7" strokeLinecap="round"/>}
+      {disappointed && <path d="M51 150 Q41 162 49 174 M169 150 Q179 162 171 174" fill="none" stroke="#6AAFD0" strokeWidth="4" strokeLinecap="round"/>}
+      {thinking && <g fill="none" stroke={YELLOW} strokeWidth="6" strokeLinecap="round">
+        <path d="M184 34 Q194 23 204 34 M204 34 L204 48"/>
+        <circle cx="205" cy="59" r="3" fill={YELLOW}/>
       </g>}
-      <path d={browPath}
-        fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
-      <ellipse cx="83" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
-      <ellipse cx="138" cy="124" rx="9" ry="13" fill={WHITE} stroke={INK} strokeWidth="3"/>
-      <circle cx="85" cy="126" r="4.5" fill={INK}/><circle cx="140" cy="126" r="4.5" fill={INK}/>
-      <path d={mouthPath}
-        fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round"/>
-      {worried && <path d="M49 83 L65 89 M155 89 L171 82" stroke={INK} strokeWidth="5" strokeLinecap="round"/>}
-      {happy && <path d="M24 70 L12 58 M194 70 L207 58" stroke={YELLOW} strokeWidth="8" strokeLinecap="round"/>}
     </g>
   );
 };
