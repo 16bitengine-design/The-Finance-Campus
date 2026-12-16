@@ -332,7 +332,7 @@ const ActionLayer: React.FC<{ action: Action }> = ({ action }) => {
   const centerX = ox + (action.width ?? 0) / 2;
   const centerY = oy + (action.height ?? 0) / 2;
   return action.type === "person" || action.type === "character"
-    ? <Character action={action} frame={frame} progress={reveal * lifetime}/>
+    ? <Character action={action} frame={frame} progress={1}/>
     : <g opacity={reveal * lifetime}
       transform={`translate(0 ${-idleOffset}) rotate(${idleRotate} ${centerX} ${centerY}) translate(${ox} ${oy}) scale(${pop}) translate(${-ox} ${-oy})`}
       style={{ filter: "drop-shadow(0 9px 8px rgba(38,55,70,.16))" }}>
