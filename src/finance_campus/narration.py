@@ -266,6 +266,7 @@ def synthesize_storyboard(
         scene_copy["elements"] = [dict(item) for item in scene.get("elements", [])]
         for element in scene_copy["elements"]:
             if element.get("type") in {"person", "character"}:
+                element["visible"] = bool(element.get("visible", True)) and beat_index == 0
                 element.update({"start_seconds": 0.15, "draw_seconds": 0.01, "end_seconds": 1.95})
                 for key in ("motion", "interaction_animation", "walk_cycle", "idle_animation",
                             "gesture_beats", "interaction_target", "story_interaction_target"):
