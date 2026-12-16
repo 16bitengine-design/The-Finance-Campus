@@ -57,8 +57,7 @@ def validate_storyboard(data: Any) -> list[str]:
         duration = scene.get("duration_seconds")
         if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not math.isfinite(duration) or duration <= 0:
             errors.append(f"{prefix}.duration_seconds must be a positive finite number")
-        elif duration > 3.0:
-            errors.append(f"{prefix}.duration_seconds must not exceed 3 seconds")
+
         elements = scene.get("elements")
         if not isinstance(elements, list) or not elements:
             errors.append(f"{prefix}.elements must be a non-empty list")
