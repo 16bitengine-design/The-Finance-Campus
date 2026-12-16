@@ -158,71 +158,37 @@ def test_video_specific_visual_signature_changes_with_script_content():
     assert first["scenes"][0]["visual_signature"] != second["scenes"][0]["visual_signature"]
 
 
-def test_character_performance_changes_with_the_emotional_story_arc():
-    storyboard = build_storyboard(
-        _script(),
-        video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    scenes = storyboard["scenes"]
-    expected = [
-        ("worried", "worried"),
-        ("overwhelmed", "overwhelmed"),
-        ("thinking", "calm"),
-        ("reaching", "calm"),
-        ("determined", "determined"),
-        ("celebrating", "calm"),
-    ]
-    actual = []
-    for scene in scenes:
-        character = next(item for item in scene["elements"] if item["type"] == "person")
-        actual.append((character["pose"], character["expression"]))
-    assert actual == expected
+def test_character_face_expression_is_selected_from_emotional_narration():
+    script = _script()
+    script["sections"]["relatable_financial_problem"] = "The family feels stressed and overwhelmed by rising bills."
+    storyboard = build_storyboard(script, video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    guide = next(item for item in storyboard["scenes"][0]["elements"] if item["type"] == "person")
+    assert guide["visible"] is True
+    assert guide["pose"] == "worried"
+    assert guide["expression"] == "worried"
 
 
-def test_story_scenes_assign_protagonist_interactions_to_financial_props():
-    storyboard = build_storyboard(
-        _script(), video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    scenes = storyboard["scenes"]
-    assert len(scenes) == 6
-    assert all(
-        isinstance(next(item for item in scene["elements"] if item["type"] == "person").get("interaction_target"), dict)
-        for scene in scenes
-    )
-    interactions = [
-        next(item for item in scene["elements"] if item["type"] == "person")["interaction"]
-        for scene in scenes
-    ]
-    assert len(set(interactions)) == 6
-
-
-def test_character_interactions_have_timed_eased_reach_choreography():
-    storyboard = build_storyboard(
-        _script(), video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
+def test_guide_is_a_static_emotional_cue_with_a_short_lifetime():
+    storyboard = build_storyboard(_script(), video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
     for scene in storyboard["scenes"]:
-        character = next(item for item in scene["elements"] if item["type"] == "person")
-        gestures = character["gesture_beats"]
-        assert len(gestures) >= 3
-        assert all(
-            beat["start_seconds"] < beat["peak_seconds"] < beat["return_start_seconds"] < beat["end_seconds"]
-            for beat in gestures
-        )
-        assert character["interaction_target"]
+        guide = next(item for item in scene["elements"] if item["type"] == "person")
+        assert guide["end_seconds"] <= 2
+        assert not any(key in guide for key in ("motion", "walk_cycle", "gesture_beats", "interaction_animation", "interaction_target"))
 
 
-def test_hopeful_and_practical_scenes_include_walking_choreography():
-    storyboard = build_storyboard(
-        _script(), video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    for scene in storyboard["scenes"][3:5]:
-        character = next(item for item in scene["elements"] if item["type"] == "person")
-        assert character["motion"]["to_x"] > character["motion"]["from_x"]
-        assert character["walk_cycle"]["cycle_seconds"] > 0
+def test_guide_visibility_is_limited_to_emotional_story_beats():
+    storyboard = build_storyboard(_script(), video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    visibility = [next(item for item in scene["elements"] if item["type"] == "person")["visible"] for scene in storyboard["scenes"]]
+    assert any(visibility)
+    assert not all(visibility)
+
+
+def test_guide_is_never_assigned_walking_or_body_choreography():
+    storyboard = build_storyboard(_script(), video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    for scene in storyboard["scenes"]:
+        guide = next(item for item in scene["elements"] if item["type"] == "person")
+        assert "walk_cycle" not in guide
+        assert "motion" not in guide
 
 
 def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
@@ -374,17 +340,11 @@ def test_foreground_props_are_relaid_out_without_intersections():
                 ), f"Foreground props overlap in {scene['id']}: {first['type']} and {second['type']}"
 
 
-def test_protagonist_has_body_movement_in_every_story_scene():
-    storyboard = build_storyboard(
-        _script(), video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
+def test_no_character_body_animation_is_authored():
+    storyboard = build_storyboard(_script(), video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
     for scene in storyboard["scenes"]:
-        person = next(item for item in scene["elements"] if item["type"] == "person")
-        assert person["motion"]["to_x"] != person["motion"]["from_x"]
-        assert person["walk_cycle"]["end_seconds"] > person["walk_cycle"]["start_seconds"]
-        assert person["interaction_target"]
-
+        for person in (item for item in scene["elements"] if item["type"] == "person"):
+            assert not any(key in person for key in ("motion", "walk_cycle", "idle_animation", "gesture_beats", "interaction_animation"))
 
 
 def test_subject_led_expenditure_scene_shows_named_costs_without_the_guide():
