@@ -25,6 +25,8 @@ def enrich_storyboard_with_visual_beats(
         duration = float(scene.get("duration_seconds", 0))
         if not math.isfinite(duration) or duration <= 0:
             continue
+        if duration > 3.0:
+            raise ValueError(f"Scene {scene.get('id', '<unknown>')} exceeds the 3-second maximum")
         elements = scene.setdefault("elements", [])
         bounded_elements = []
         for element in elements:
@@ -57,7 +59,7 @@ def enrich_storyboard_with_visual_beats(
                 motion["start_seconds"] = motion_start
                 motion["end_seconds"] = motion_end
 
-            if element.get("type") in {"person", "character", "wallet", "money_note", "savings_jar", "coin", "house", "phone", "bank", "shield", "calendar", "chart", "basket"}:
+            if element.get("type") in {"wallet", "money_note", "savings_jar", "coin", "house", "phone", "bank", "shield", "calendar", "chart", "basket"}:
                 phase = (len(bounded_elements) % 4) * 0.19
                 element["idle_animation"] = {
                     "start_seconds": min(duration, start + max(0.45, float(element.get("draw_seconds", 0.6)))),
