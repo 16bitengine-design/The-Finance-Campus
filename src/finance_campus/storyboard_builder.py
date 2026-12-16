@@ -106,6 +106,7 @@ def _resolve_scene_layout(elements: list[dict[str, Any]], width: int, height: in
         (.25, .48), (.63, .48),
         (.25, .72), (.63, .72),
     ]
+    occupied: list[tuple[float, float, float, float]] = []
     # Preserve narrative order, but assign each prop a separate safe slot.
     for prop in props:
         if prop.get("subject_card"):
