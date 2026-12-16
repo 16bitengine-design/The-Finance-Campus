@@ -271,7 +271,7 @@ def synthesize_storyboard(
                             "gesture_beats", "interaction_target", "story_interaction_target"):
                     element.pop(key, None)
             else:
-                element["start_seconds"] = min(float(element.get("start_seconds", 0)), 2.65)
+                element["start_seconds"] = min(float(element.get("start_seconds", 0)), 0.45)
                 if "end_seconds" in element:
                     element["end_seconds"] = min(float(element["end_seconds"]), 2.85)
 
