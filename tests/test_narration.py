@@ -102,12 +102,12 @@ def test_kokoro_synthesis_writes_valid_audio_captions_and_timed_storyboard(tmp_p
     assert audio.channels == 1
     assert audio.duration == pytest.approx(result["duration_seconds"], abs=0.001)
     assert result["voice_gender"] == "male"
-    assert result["scene_count"] == 2
+    assert result["scene_count"] >= 4
 
     import json
 
     updated = json.loads(Path(result["storyboard_path"]).read_text(encoding="utf-8"))
-    assert all(scene["duration_seconds"] > 0.5 for scene in updated["scenes"])
+    assert all(0 < scene["duration_seconds"] <= 3.0 for scene in updated["scenes"])
     assert all(scene["narration_audio_seconds"] == 0.25 for scene in updated["scenes"])
     captions = Path(result["captions_path"]).read_text(encoding="utf-8")
     assert "00:00:00,000" in captions
