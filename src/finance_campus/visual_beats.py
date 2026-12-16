@@ -25,8 +25,6 @@ def enrich_storyboard_with_visual_beats(
         duration = float(scene.get("duration_seconds", 0))
         if not math.isfinite(duration) or duration <= 0:
             continue
-        if duration > 3.0:
-            raise ValueError(f"Scene {scene.get('id', '<unknown>')} exceeds the 3-second maximum")
         elements = scene.setdefault("elements", [])
         bounded_elements = []
         for element in elements:
