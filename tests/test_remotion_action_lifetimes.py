@@ -40,11 +40,11 @@ def test_manifest_converts_walk_cycle_duration_to_frames(tmp_path):
         "canvas": {"width": 1000, "height": 1778},
         "scenes": [{
             "id": "walk",
-            "duration_seconds": 4,
-            "narration_audio_seconds": 3,
+            "duration_seconds": 3,
+            "narration_audio_seconds": 2.8,
             "elements": [{
                 "type": "person", "x": 10, "y": 20,
-                "start_seconds": 0.5, "draw_seconds": 0.2, "end_seconds": 3.5,
+                "start_seconds": 0.5, "draw_seconds": 0.2, "end_seconds": 2.5,
                 "walk_cycle": {
                     "start_seconds": 0.5, "end_seconds": 2.5,
                     "cycle_seconds": 0.55, "stride": 0.06,
