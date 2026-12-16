@@ -146,7 +146,7 @@ def test_video_specific_visual_signature_changes_with_script_content():
 
 def test_character_face_expression_is_selected_from_emotional_narration():
     script = _script()
-    script["sections"]["relatable_financial_problem"] = "The family feels stressed and overwhelmed by rising bills."
+    script["sections"]["relatable_financial_problem"] = "A worker feels stressed and overwhelmed by rising bills."
     storyboard = build_storyboard(script, video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
     guide = next(item for item in storyboard["scenes"][0]["elements"] if item["type"] == "person")
     assert guide["visible"] is True
@@ -232,15 +232,15 @@ def test_scene_backgrounds_are_not_masked_by_repeated_room_geometry():
 
 
 
-def test_social_pressure_adds_a_static_supporting_character_only_when_emotion_is_named():
+def test_social_pressure_keeps_the_guide_static_and_expression_led():
     script = _script()
-    script["sections"]["relatable_financial_problem"] = "Friends pressure a worker to spend money, leaving them worried."
+    script["sections"]["relatable_financial_problem"] = "A worker feels worried when friends pressure them to spend money."
     storyboard = build_storyboard(script, video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
     people = [item for item in storyboard["scenes"][0]["elements"] if item["type"] == "person"]
-    assert len(people) >= 2
-    assert all(person["end_seconds"] <= 2 for person in people)
-    assert all(not any(key in person for key in ("motion", "walk_cycle", "gesture_beats")) for person in people)
-
+    assert len(people) == 1
+    assert people[0]["visible"] is True
+    assert people[0]["pose"] == "worried"
+    assert people[0]["end_seconds"] <= 2
 
 def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults():
     storyboard = build_storyboard(
