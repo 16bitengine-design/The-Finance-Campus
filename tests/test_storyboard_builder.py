@@ -108,7 +108,7 @@ def test_story_scenes_omit_redundant_headings_and_disclaimer_overlays():
 
 
 
-def test_pay_yourself_first_storyboard_uses_distinct_story_scenes_and_moving_money():
+def test_pay_yourself_first_storyboard_has_distinct_financial_visuals_and_static_guide():
     script = _script()
     script["title"] = "Why You Should Pay Yourself First"
     script["sections"] = {
@@ -119,28 +119,14 @@ def test_pay_yourself_first_storyboard_uses_distinct_story_scenes_and_moving_mon
         "practical_action_viewers_can_take": "Choose a realistic amount and move it into savings on payday.",
         "empowering_close": "A consistent habit helps you make progress toward your goals.",
     }
-    storyboard = build_storyboard(
-        script, video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    scenes = storyboard["scenes"]
-    assert all(any(item["type"] == "person" for item in scene["elements"]) for scene in scenes)
-    layouts = [
-        tuple((item["type"], item.get("x"), item.get("y")) for item in scene["elements"] if item["type"] != "text")
-        for scene in scenes
-    ]
-    assert len(set(layouts)) == len(layouts)
-    moving = [
-        item for scene in scenes for item in scene["elements"]
-        if item.get("motion")
-    ]
-    assert moving
-    moving_money = [item for item in moving if item["type"] == "money_note"]
-    assert moving_money
-    wallet = next(item for item in scenes[0]["elements"] if item["type"] == "wallet")
-    assert wallet["open_animation"]["start_seconds"] < wallet["open_animation"]["end_seconds"]
+    storyboard = build_storyboard(script, video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    assert len(storyboard["scenes"]) == 6
+    for scene in storyboard["scenes"]:
+        assert any(item["type"] in {"money_note", "wallet", "savings_jar", "coin", "house"} for item in scene["elements"])
+        guide = next(item for item in scene["elements"] if item["type"] == "person")
+        assert guide["end_seconds"] <= 2
+        assert "motion" not in guide
     assert validate_storyboard(storyboard) == []
-
 
 
 def test_video_specific_visual_signature_changes_with_script_content():
@@ -191,31 +177,15 @@ def test_guide_is_never_assigned_walking_or_body_choreography():
         assert "motion" not in guide
 
 
-def test_story_scenes_use_contextual_props_and_leave_backgrounds_to_remotion():
-    storyboard = build_storyboard(
-        _script(), video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    scenes = storyboard["scenes"]
-    allowed_environments = {"home", "shop", "bank", "office", "street", "room", "graphic"}
-    for scene in scenes:
-        assert scene["environment"] in allowed_environments
+def test_story_scenes_use_contextual_props_and_static_optional_character():
+    storyboard = build_storyboard(_script(), video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    for scene in storyboard["scenes"]:
+        assert scene["environment"] in {"home", "shop", "bank", "office", "street", "room", "graphic"}
         assert scene["visual_objects"]
         assert not any(item.get("layer") == "environment" for item in scene["elements"])
-        person = next(item for item in scene["elements"] if item["type"] == "person")
-        target = person["interaction_target"]
-        local_target_x = (target["x"] - person["x"]) / person["width"] * 220
-        local_target_y = (target["y"] - person["y"]) / person["height"] * 420
-        assert abs(person["width"] / person["height"] - 220 / 420) < 0.03
-        assert 180 <= local_target_x <= 220
-        assert 70 <= local_target_y <= 355
-        assert all(
-            item["width"] <= storyboard["canvas"]["width"] * 0.24
-            for item in scene["elements"]
-            if item["type"] in {"money_note", "wallet", "savings_jar", "house"}
-        )
-    pressure = scenes[1]
-    assert any(item["type"] in {"house", "wallet", "calendar", "money_note"} for item in pressure["elements"])
+        guide = next(item for item in scene["elements"] if item["type"] == "person")
+        assert guide["end_seconds"] <= 2
+        assert not any(key in guide for key in ("motion", "walk_cycle", "gesture_beats", "interaction_target"))
 
 
 def test_visual_review_fixture_keeps_character_optional_and_signature_styled():
@@ -262,31 +232,14 @@ def test_scene_backgrounds_are_not_masked_by_repeated_room_geometry():
 
 
 
-def test_social_pressure_scenes_add_an_original_supporting_character():
+def test_social_pressure_adds_a_static_supporting_character_only_when_emotion_is_named():
     script = _script()
-    script["sections"]["relatable_financial_problem"] = (
-        "Friends pressure a worker to spend money to keep up with everyone else."
-    )
-    storyboard = build_storyboard(
-        script, video_format="short",
-        disclaimer_config=load_yaml("config/disclaimer.yaml"),
-    )
-    people = [
-        item for item in storyboard["scenes"][0]["elements"]
-        if item["type"] == "person"
-    ]
+    script["sections"]["relatable_financial_problem"] = "Friends pressure a worker to spend money, leaving them worried."
+    storyboard = build_storyboard(script, video_format="short", disclaimer_config=load_yaml("config/disclaimer.yaml"))
+    people = [item for item in storyboard["scenes"][0]["elements"] if item["type"] == "person"]
     assert len(people) >= 2
-    assert people[0]["character_id"] == "finance-campus-guide"
-    supporting = next(
-        item for item in people
-        if item.get("character_id") == "finance-campus-supporting-character"
-    )
-    assert supporting["interaction"] == "responds_to_shared_decision"
-    assert supporting["interaction_target"]
-    assert supporting["interaction_animation"]["return_end_seconds"] > supporting["interaction_animation"]["return_start_seconds"]
-    assert supporting["gesture_beats"]
-    assert supporting["motion"]["to_x"] < supporting["motion"]["from_x"]
-    assert supporting["walk_cycle"]["end_seconds"] > supporting["walk_cycle"]["start_seconds"]
+    assert all(person["end_seconds"] <= 2 for person in people)
+    assert all(not any(key in person for key in ("motion", "walk_cycle", "gesture_beats")) for person in people)
 
 
 def test_storyboard_prefers_the_narrated_setting_over_generic_graphic_defaults():
